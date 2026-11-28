@@ -1,111 +1,24 @@
 (function () {
     'use strict';
 
-    const STYLE_ID = 'fh-media-player-runtime-style';
     const CLOSE_DURATION = 380;
 
-    const AUDIO_EXTENSIONS = /\.(mp3|m4a|aac|wav|ogg|opus|flac|wma)$/i;
-    const VIDEO_EXTENSIONS = /\.(mp4|3gp|webm|mkv|avi|ogv|m4v|mov|mpeg|mpg)$/i;
+    const AUDIO_EXTENSIONS =
+        /\.(mp3|m4a|aac|wav|ogg|opus|flac|wma)$/i;
+
+    const VIDEO_EXTENSIONS =
+        /\.(mp4|3gp|webm|mkv|avi|ogv|m4v|mov|mpeg|mpg)$/i;
+
     const PDF_EXTENSIONS = /\.pdf$/i;
-    const IMAGE_EXTENSIONS = /\.(jpg|jpeg|png|gif|webp|avif|bmp)$/i;
 
-    /* ===== Runtime Styles ===== */
-    function injectRuntimeStyles() {
-        let style = document.getElementById(STYLE_ID);
+    const IMAGE_EXTENSIONS =
+        /\.(jpg|jpeg|png|gif|webp|avif|bmp)$/i;
 
-        if (!style) {
-            style = document.createElement('style');
-            style.id = STYLE_ID;
-            document.head.appendChild(style);
-        }
 
-        style.textContent = `
-            @keyframes fh-pulse-animation {
-                0% { box-shadow: 0 0 4px var(--shadow-pink); }
-                100% { box-shadow: 0 0 10px var(--shadow-brown); }
-            }
+    /* =========================================
+       DUPLICATE LISTENER PROTECTION
+    ========================================= */
 
-            @keyframes fh-bar-breathe {
-                0%, 100% {
-                    transform: scaleY(1);
-                    opacity: .4;
-                }
-                50% {
-                    transform: scaleY(1.4);
-                    opacity: .8;
-                }
-            }
-
-            @keyframes fh-bar-dance {
-                0% { transform: scaleY(.4); }
-                100% { transform: scaleY(1.2); }
-            }
-
-            @keyframes fh-bar-loading {
-                0% {
-                    transform: translateY(-3px);
-                    background-color: var(--pink-2);
-                }
-                100% {
-                    transform: translateY(3px);
-                    background-color: var(--brown-1);
-                }
-            }
-
-            @keyframes fh-capsule-pulse {
-                0% { box-shadow: 0 0 2px var(--shadow-pink); }
-                100% { box-shadow: 0 0 8px var(--shadow-brown); }
-            }
-
-            /* آڈیو ڈاؤن لوڈ بٹن */
-            .fh-audio-actions {
-                justify-content: center !important;
-                align-items: center !important;
-            }
-
-            .fh-audio-actions .fh-audio-download-btn {
-                flex: 0 1 225px !important;
-                width: 225px !important;
-                max-width: 100% !important;
-                min-width: 0 !important;
-                background: var(--gradient-main) !important;
-                color: var(--cream) !important;
-                border: 1px solid var(--brown-2) !important;
-                box-shadow: var(--elevated-shadow) !important;
-            }
-
-            .fh-audio-actions .fh-audio-download-btn i {
-                color: var(--cream) !important;
-            }
-
-            .fh-audio-actions .fh-audio-download-btn:hover {
-                background: var(--gradient-premium) !important;
-                box-shadow: var(--elevated-hover) !important;
-            }
-
-            /* میڈیا پری ویو */
-            .fh-iframe-inner.fh-type-image {
-                height: 360px !important;
-            }
-
-            .fh-iframe-container-video iframe {
-                display: block !important;
-                width: 100% !important;
-                height: 100% !important;
-                border: 0 !important;
-            }
-
-            .fh-skip-btn:focus-visible,
-            .fh-action-btn:focus-visible {
-                outline: 2px solid var(--brown-2) !important;
-                outline-offset: 3px !important;
-            }
-        `;
-    }
-
-    injectRuntimeStyles();
-
-    /* ===== Duplicate Listener Protection ===== */
     if (window.__fhMediaPlayerClickHandler) {
         document.removeEventListener(
             'click',
@@ -114,9 +27,14 @@
         );
     }
 
-    window.currentActivePlayer = window.currentActivePlayer || null;
+    window.currentActivePlayer =
+        window.currentActivePlayer || null;
 
-    /* ===== Element Helpers ===== */
+
+    /* =========================================
+       ELEMENT HELPERS
+    ========================================= */
+
     function createElement(tagName, className, text) {
         const element = document.createElement(tagName);
 
@@ -131,20 +49,25 @@
         return element;
     }
 
+
     function setButtonContent(button, iconClass, label) {
         button.replaceChildren();
 
         if (iconClass) {
             const icon = createElement('i', iconClass);
+
             icon.setAttribute('aria-hidden', 'true');
+
             button.appendChild(icon);
         }
 
         const text = createElement('span', '', label);
+
         button.appendChild(text);
 
         button.setAttribute('aria-label', label);
     }
+
 
     function createActionButton(
         tagName,
@@ -168,7 +91,11 @@
         return button;
     }
 
-    /* ===== Player Structure ===== */
+
+    /* =========================================
+       PLAYER STRUCTURE
+    ========================================= */
+
     function createPlayerShell() {
         const wrapper = createElement(
             'div',
@@ -181,10 +108,15 @@
         );
 
         wrapper.appendChild(inner);
+
         wrapper.__fhCleanups = [];
 
-        return { wrapper, inner };
+        return {
+            wrapper,
+            inner
+        };
     }
+
 
     function openPlayer(card, wrapper) {
         card.appendChild(wrapper);
@@ -198,7 +130,11 @@
         });
     }
 
-    /* ===== Player Cleanup ===== */
+
+    /* =========================================
+       PLAYER CLEANUP
+    ========================================= */
+
     function stopPlayerMedia(wrapper) {
         if (Array.isArray(wrapper.__fhCleanups)) {
             wrapper.__fhCleanups.forEach(function (cleanup) {
@@ -211,6 +147,7 @@
         }
 
         wrapper.querySelectorAll('audio, video').forEach(function (media) {
+
             try {
                 media.pause();
             } catch (_) {}
@@ -226,6 +163,7 @@
             try {
                 media.load();
             } catch (_) {}
+
         });
 
         wrapper.querySelectorAll('iframe').forEach(function (frame) {
@@ -233,8 +171,11 @@
         });
     }
 
+
     function closePlayerSmoothly(wrapper) {
-        if (!wrapper || wrapper.__fhClosing) return;
+        if (!wrapper || wrapper.__fhClosing) {
+            return;
+        }
 
         wrapper.__fhClosing = true;
 
@@ -250,21 +191,35 @@
         }
 
         window.setTimeout(function () {
+
             if (wrapper.parentNode) {
                 wrapper.parentNode.removeChild(wrapper);
             }
 
             wrapper.__fhClosing = false;
+
         }, CLOSE_DURATION);
     }
 
-    /* ===== URL Parser ===== */
+
+    /* =========================================
+       URL PARSER
+    ========================================= */
+
     function getUrlParts(rawHref) {
         try {
             const url = new URL(
                 rawHref,
                 window.location.href
             );
+
+            // صرف HTTP اور HTTPS لنکس قبول کریں۔
+            if (
+                url.protocol !== 'http:' &&
+                url.protocol !== 'https:'
+            ) {
+                return null;
+            }
 
             let pathname = url.pathname;
 
@@ -277,16 +232,23 @@
                 pathname,
                 host: url.hostname.toLowerCase()
             };
+
         } catch (_) {
             return null;
         }
     }
 
-    /* ===== Google Drive Link Detection ===== */
+
+    /* =========================================
+       GOOGLE DRIVE LINK DETECTION
+    ========================================= */
+
     function parseGoogleDriveLink(rawHref) {
         const parts = getUrlParts(rawHref);
 
-        if (!parts) return null;
+        if (!parts) {
+            return null;
+        }
 
         const host = parts.host;
 
@@ -295,7 +257,9 @@
             host === 'docs.google.com' ||
             host === 'drive.usercontent.google.com';
 
-        if (!isGoogleHost) return null;
+        if (!isGoogleHost) {
+            return null;
+        }
 
         // فولڈر لنکس کو فائل نہ سمجھیں۔
         if (/\/folders\//i.test(parts.pathname)) {
@@ -312,7 +276,9 @@
         if (match) {
             fileKind = match[1].toLowerCase();
             fileId = match[2];
+
         } else {
+
             match = parts.pathname.match(
                 /\/d\/([A-Za-z0-9_-]{10,})/i
             );
@@ -334,17 +300,22 @@
             }
         }
 
-        if (!fileId) return null;
+        if (!fileId) {
+            return null;
+        }
 
         return {
             id: fileId,
             kind: fileKind,
+
             resourcekey:
                 parts.url.searchParams.get('resourcekey') || '',
+
             authuser:
                 parts.url.searchParams.get('authuser') || ''
         };
     }
+
 
     function addGoogleParams(url, info) {
         if (info.resourcekey) {
@@ -364,8 +335,46 @@
         return url.toString();
     }
 
-    /* ===== Google Drive Preview URL ===== */
+
+    /* =========================================
+       GOOGLE DRIVE PREVIEW URL
+    ========================================= */
+
     function buildGooglePreviewUrl(info) {
+
+        const supportedGoogleTypes = [
+            'document',
+            'spreadsheets',
+            'presentation'
+        ];
+
+        // Google Docs, Sheets اور Slides کا پری ویو۔
+        if (supportedGoogleTypes.includes(info.kind)) {
+
+            const previewUrl = new URL(
+                'https://docs.google.com/' +
+                info.kind +
+                '/d/' +
+                encodeURIComponent(info.id) +
+                '/preview'
+            );
+
+            return addGoogleParams(previewUrl, info);
+        }
+
+        // Google Forms کے لیے الگ پری ویو۔
+        if (info.kind === 'forms') {
+
+            const formUrl = new URL(
+                'https://docs.google.com/forms/d/' +
+                encodeURIComponent(info.id) +
+                '/viewform'
+            );
+
+            return addGoogleParams(formUrl, info);
+        }
+
+        // عام Google Drive فائل۔
         const url = new URL(
             'https://drive.google.com/file/d/' +
             encodeURIComponent(info.id) +
@@ -375,16 +384,27 @@
         return addGoogleParams(url, info);
     }
 
-    /* ===== Google Direct Download URL ===== */
+
+    /* =========================================
+       GOOGLE DRIVE DOWNLOAD URL
+    ========================================= */
+
     function buildGoogleDownloadUrl(info) {
+
+        // Google Forms عام فائل کی طرح ڈاؤن لوڈ نہیں ہوتے۔
+        if (info.kind === 'forms') {
+            return '';
+        }
+
         const exportFormats = {
             document: 'docx',
             spreadsheets: 'xlsx',
             presentation: 'pptx'
         };
 
-        // Google Docs, Sheets اور Slides کے لیے مناسب فارمیٹ۔
+        // Google Docs، Sheets اور Slides کے لیے مناسب فارمیٹ۔
         if (exportFormats[info.kind]) {
+
             const exportUrl = new URL(
                 'https://docs.google.com/' +
                 info.kind +
@@ -407,33 +427,53 @@
         );
 
         downloadUrl.searchParams.set('id', info.id);
-        downloadUrl.searchParams.set('export', 'download');
+
+        downloadUrl.searchParams.set(
+            'export',
+            'download'
+        );
 
         return addGoogleParams(downloadUrl, info);
     }
 
-    /* ===== YouTube Link Detection ===== */
+
+    /* =========================================
+       YOUTUBE LINK DETECTION
+    ========================================= */
+
     function getYoutubeId(rawHref) {
         const parts = getUrlParts(rawHref);
 
-        if (!parts) return null;
+        if (!parts) {
+            return null;
+        }
 
         const host = parts.host;
+
         let videoId = '';
 
-        if (host === 'youtu.be') {
+        if (
+            host === 'youtu.be' ||
+            host === 'www.youtu.be'
+        ) {
+
             videoId =
                 parts.pathname.split('/').filter(Boolean)[0] || '';
+
         } else if (
             host === 'youtube.com' ||
             host.endsWith('.youtube.com') ||
             host === 'youtube-nocookie.com' ||
             host.endsWith('.youtube-nocookie.com')
         ) {
-            if (parts.url.pathname === '/watch') {
+
+            if (/^\/watch$/i.test(parts.url.pathname)) {
+
                 videoId =
                     parts.url.searchParams.get('v') || '';
+
             } else {
+
                 const match = parts.pathname.match(
                     /^\/(?:embed|v|shorts|live)\/([^/]+)/i
                 );
@@ -449,11 +489,17 @@
             : null;
     }
 
-    /* ===== Facebook Video Detection ===== */
+
+    /* =========================================
+       FACEBOOK VIDEO DETECTION
+    ========================================= */
+
     function isFacebookVideoUrl(rawHref) {
         const parts = getUrlParts(rawHref);
 
-        if (!parts) return false;
+        if (!parts) {
+            return false;
+        }
 
         const host = parts.host;
 
@@ -463,18 +509,26 @@
             host === 'facebook.com' ||
             host.endsWith('.facebook.com');
 
-        if (!isFacebookHost) return false;
+        if (!isFacebookHost) {
+            return false;
+        }
 
         return (
             host.endsWith('fb.watch') ||
+
             /\/(videos?|watch|reel|reels|share\/v)(\/|$)/i.test(
                 parts.pathname
             ) ||
+
             /\/video\.php$/i.test(parts.pathname)
         );
     }
 
-    /* ===== File Type Detection ===== */
+
+    /* =========================================
+       FILE TYPE DETECTION
+    ========================================= */
+
     function getFileTypeFlags(
         rawHref,
         linkText,
@@ -482,26 +536,39 @@
     ) {
         const parts = getUrlParts(rawHref);
 
-        const pathname = parts
-            ? parts.pathname
-            : rawHref;
+        // غیر HTTP/HTTPS لنکس کو میڈیا نہ سمجھیں۔
+        if (!parts) {
+            return {
+                isAudioFile: false,
+                isVideoFile: false,
+                isPdfFile: false,
+                isImageFile: false
+            };
+        }
+
+        const pathname = parts.pathname;
 
         const text = (linkText || '').toLowerCase();
 
         function hasTypeWord(words) {
+
             return words.some(function (word) {
+
                 return new RegExp(
                     '(^|[^a-z0-9])' +
                     word +
                     '([^a-z0-9]|$)',
                     'i'
                 ).test(text);
+
             });
         }
 
         return {
+
             isAudioFile:
                 AUDIO_EXTENSIONS.test(pathname) ||
+
                 (
                     !!googleInfo &&
                     hasTypeWord([
@@ -518,6 +585,7 @@
 
             isVideoFile:
                 VIDEO_EXTENSIONS.test(pathname) ||
+
                 (
                     !!googleInfo &&
                     hasTypeWord([
@@ -534,6 +602,7 @@
 
             isPdfFile:
                 PDF_EXTENSIONS.test(pathname) ||
+
                 (
                     !!googleInfo &&
                     hasTypeWord(['pdf'])
@@ -541,6 +610,7 @@
 
             isImageFile:
                 IMAGE_EXTENSIONS.test(pathname) ||
+
                 (
                     !!googleInfo &&
                     hasTypeWord([
@@ -556,11 +626,16 @@
         };
     }
 
-    /* ===== Iframe Helper ===== */
+
+    /* =========================================
+       IFRAME HELPER
+    ========================================= */
+
     function createIframe(src, title) {
         const iframe = createElement('iframe');
 
         iframe.src = src;
+
         iframe.title = title || 'Media preview';
 
         iframe.setAttribute('allowfullscreen', '');
@@ -580,7 +655,11 @@
         return iframe;
     }
 
-    /* ===== Preview Dropdown Toggle ===== */
+
+    /* =========================================
+       PREVIEW DROPDOWN TOGGLE
+    ========================================= */
+
     function setupPreviewToggle(
         wrapper,
         previewBox,
@@ -596,13 +675,15 @@
             'مطالعہ';
 
         readButton.addEventListener('click', function (event) {
+
             event.preventDefault();
             event.stopPropagation();
 
             // پری ویو پہلے سے کھلا ہو تو صرف پری ویو بند کریں۔
-            // پورا ڈراپ ڈاؤن بند نہیں ہوگا۔
             if (previewInner) {
+
                 previewInner.remove();
+
                 previewInner = null;
 
                 wrapper.classList.remove('fh-preview-open');
@@ -634,13 +715,17 @@
                 'fa-solid fa-xmark',
                 'بند کریں'
             );
+
         });
     }
 
-    /* ===== Google Drive Player ===== */
+
+    /* =========================================
+       GOOGLE DRIVE PLAYER
+    ========================================= */
+
     function addGooglePlayer(
         card,
-        rawHref,
         googleInfo,
         flags
     ) {
@@ -662,14 +747,18 @@
         );
 
         let actionLabel = 'مطالعہ';
+
         let actionIcon = 'fa-solid fa-book-open';
 
         let mediaClass = flags.isPdfFile
             ? 'fh-type-pdf'
             : 'fh-type-document';
 
+
         if (flags.isAudioFile || flags.isVideoFile) {
+
             actionLabel = 'چلائیں';
+
             actionIcon = 'fa-solid fa-play';
 
             mediaClass = flags.isAudioFile
@@ -677,11 +766,22 @@
                 : 'fh-type-video';
 
         } else if (flags.isImageFile) {
+
             actionLabel = 'دیکھیں';
+
             actionIcon = 'fa-solid fa-eye';
 
             mediaClass = 'fh-type-image';
+
+        } else if (googleInfo.kind === 'forms') {
+
+            actionLabel = 'فارم دیکھیں';
+
+            actionIcon = 'fa-solid fa-eye';
+
+            mediaClass = 'fh-type-document';
         }
+
 
         const readButton = createActionButton(
             'button',
@@ -690,22 +790,40 @@
             actionLabel
         );
 
-        const downloadButton = createActionButton(
-            'a',
-            'fh-action-btn fh-btn-download fh-google-download-btn',
-            'fa-solid fa-download',
-            'ڈاؤن لوڈ',
-            buildGoogleDownloadUrl(googleInfo)
-        );
 
-        downloadButton.setAttribute(
-            'aria-label',
-            'گوگل ڈرائیو فائل ڈاؤن لوڈ کریں'
-        );
+        let secondaryButton;
+
+
+        if (googleInfo.kind === 'forms') {
+
+            secondaryButton = createActionButton(
+                'a',
+                'fh-action-btn fh-btn-download',
+                'fa-solid fa-arrow-up-right-from-square',
+                'فارم کھولیں',
+                buildGooglePreviewUrl(googleInfo)
+            );
+
+        } else {
+
+            secondaryButton = createActionButton(
+                'a',
+                'fh-action-btn fh-btn-download fh-google-download-btn',
+                'fa-solid fa-download',
+                'ڈاؤن لوڈ',
+                buildGoogleDownloadUrl(googleInfo)
+            );
+
+            secondaryButton.setAttribute(
+                'aria-label',
+                'گوگل ڈرائیو فائل ڈاؤن لوڈ کریں'
+            );
+        }
+
 
         actions.append(
             readButton,
-            downloadButton
+            secondaryButton
         );
 
         mediaWrapper.append(
@@ -715,7 +833,7 @@
 
         shell.inner.appendChild(mediaWrapper);
 
-        // ضروری: ڈراپ ڈاؤن فوراً کھلے تاکہ دونوں بٹن نظر آئیں۔
+        // ڈراپ ڈاؤن فوراً کھلے گا۔
         openPlayer(card, shell.wrapper);
 
         setupPreviewToggle(
@@ -728,7 +846,11 @@
         );
     }
 
-    /* ===== PDF Player ===== */
+
+    /* =========================================
+       PDF PLAYER
+    ========================================= */
+
     function addPdfPlayer(card, rawHref) {
         const shell = createPlayerShell();
 
@@ -790,7 +912,11 @@
         );
     }
 
-    /* ===== Image Player ===== */
+
+    /* =========================================
+       IMAGE PLAYER
+    ========================================= */
+
     function addImagePlayer(card, rawHref) {
         const shell = createPlayerShell();
 
@@ -805,15 +931,21 @@
         );
 
         image.src = rawHref;
+
         image.alt = 'Image preview';
+
         image.loading = 'lazy';
+
         image.decoding = 'async';
 
         image.addEventListener(
             'error',
             function () {
+
                 image.alt = 'تصویر لوڈ نہیں ہو سکی';
+
                 image.classList.add('fh-media-error');
+
             },
             { once: true }
         );
@@ -825,11 +957,18 @@
         openPlayer(card, shell.wrapper);
     }
 
-    /* ===== Audio Seek Function ===== */
+
+    /* =========================================
+       AUDIO SEEK FUNCTION
+    ========================================= */
+
     function seekAudio(audio, amount) {
-        if (!audio) return;
+        if (!audio) {
+            return;
+        }
 
         try {
+
             const current = Number.isFinite(audio.currentTime)
                 ? audio.currentTime
                 : 0;
@@ -850,7 +989,11 @@
         }
     }
 
-    /* ===== Improved Skip Controls ===== */
+
+    /* =========================================
+       IMPROVED SKIP CONTROLS
+    ========================================= */
+
     function setupSkipButton(
         button,
         audio,
@@ -858,13 +1001,18 @@
         wrapper
     ) {
         let holdTimer = null;
+
         let repeatTimer = null;
 
         let pointerDown = false;
+
         let longPress = false;
+
         let activePointerId = null;
 
+
         function clearTimers() {
+
             if (holdTimer) {
                 window.clearTimeout(holdTimer);
             }
@@ -874,11 +1022,16 @@
             }
 
             holdTimer = null;
+
             repeatTimer = null;
         }
 
+
         function finish(event, canceled) {
-            if (!pointerDown) return;
+
+            if (!pointerDown) {
+                return;
+            }
 
             if (
                 event &&
@@ -902,10 +1055,13 @@
             }
 
             longPress = false;
+
             activePointerId = null;
         }
 
+
         function onPointerDown(event) {
+
             if (
                 event.pointerType === 'mouse' &&
                 event.button !== 0
@@ -914,20 +1070,27 @@
             }
 
             event.preventDefault();
+
             event.stopPropagation();
 
             clearTimers();
 
             pointerDown = true;
+
             longPress = false;
+
             activePointerId = event.pointerId;
 
             try {
                 button.setPointerCapture(event.pointerId);
             } catch (_) {}
 
+
             holdTimer = window.setTimeout(function () {
-                if (!pointerDown) return;
+
+                if (!pointerDown) {
+                    return;
+                }
 
                 longPress = true;
 
@@ -947,24 +1110,33 @@
             }, 420);
         }
 
+
         function onPointerUp(event) {
             event.stopPropagation();
+
             finish(event, false);
         }
 
+
         function onPointerCancel(event) {
             event.stopPropagation();
+
             finish(event, true);
         }
 
+
         function onKeyboardClick(event) {
+
             if (event.detail === 0) {
+
                 event.preventDefault();
+
                 event.stopPropagation();
 
                 seekAudio(audio, amount);
             }
         }
+
 
         button.addEventListener(
             'pointerdown',
@@ -991,7 +1163,9 @@
             onKeyboardClick
         );
 
+
         wrapper.__fhCleanups.push(function () {
+
             clearTimers();
 
             pointerDown = false;
@@ -999,10 +1173,15 @@
             button.classList.remove(
                 'long-press-active'
             );
+
         });
     }
 
-    /* ===== Professional Audio Player ===== */
+
+    /* =========================================
+       PROFESSIONAL AUDIO PLAYER
+    ========================================= */
+
     function addAudioPlayer(card, rawHref) {
         const shell = createPlayerShell();
 
@@ -1011,20 +1190,30 @@
             'fh-media-wrapper'
         );
 
+
         // پہلا حصہ: آڈیو بار
+
         const audio = createElement(
             'audio',
             'fh-inline-audio'
         );
 
         audio.controls = true;
+
         audio.preload = 'metadata';
+
         audio.src = rawHref;
 
         audio.setAttribute('playsinline', '');
-        audio.setAttribute('aria-label', 'Audio player');
+
+        audio.setAttribute(
+            'aria-label',
+            'Audio player'
+        );
+
 
         // دوسرا حصہ: اسکیپ کنٹرولز
+
         const controls = createElement(
             'div',
             'fh-controls'
@@ -1050,9 +1239,11 @@
         );
 
         for (let i = 0; i < 3; i++) {
+
             loader.appendChild(
                 createElement('span', 'fh-bar')
             );
+
         }
 
         const skipForward = createActionButton(
@@ -1078,7 +1269,9 @@
             skipForward
         );
 
-        // تیسرا حصہ: محدود چوڑائی والا ڈاؤن لوڈ بٹن
+
+        // تیسرا حصہ: ڈاؤن لوڈ بٹن
+
         const actions = createElement(
             'div',
             'fh-audio-actions'
@@ -1099,7 +1292,9 @@
 
         actions.appendChild(downloadButton);
 
-        // درست ترتیب: Audio → Controls → Download
+
+        // ترتیب: Audio → Controls → Download
+
         mediaWrapper.append(
             audio,
             controls,
@@ -1108,34 +1303,45 @@
 
         shell.inner.appendChild(mediaWrapper);
 
-        /* Loader States */
+
+        /* ===== Loader States ===== */
+
         function setLoaderState(state) {
+
             loader.className =
                 'fh-capsule-loader' +
                 (state ? ' ' + state : '');
 
             if (state === 'fh-loading') {
+
                 loader.setAttribute(
                     'aria-label',
                     'آڈیو لوڈ ہو رہی ہے'
                 );
+
             } else if (state === 'fh-playing') {
+
                 loader.setAttribute(
                     'aria-label',
                     'آڈیو چل رہی ہے'
                 );
+
             } else if (state === 'fh-error') {
+
                 loader.setAttribute(
                     'aria-label',
                     'آڈیو لوڈ نہیں ہو سکی'
                 );
+
             } else {
+
                 loader.setAttribute(
                     'aria-label',
                     'آڈیو تیار ہے'
                 );
             }
         }
+
 
         audio.addEventListener(
             'loadstart',
@@ -1161,9 +1367,11 @@
         audio.addEventListener(
             'canplay',
             function () {
+
                 if (audio.paused) {
                     setLoaderState('');
                 }
+
             }
         );
 
@@ -1177,9 +1385,11 @@
         audio.addEventListener(
             'pause',
             function () {
+
                 if (!audio.error) {
                     setLoaderState('');
                 }
+
             }
         );
 
@@ -1196,6 +1406,7 @@
                 setLoaderState('fh-error');
             }
         );
+
 
         setupSkipButton(
             skipBack,
@@ -1214,7 +1425,11 @@
         openPlayer(card, shell.wrapper);
     }
 
-    /* ===== Direct Video Player ===== */
+
+    /* =========================================
+       DIRECT VIDEO PLAYER
+    ========================================= */
+
     function addVideoPlayer(card, rawHref) {
         const shell = createPlayerShell();
 
@@ -1223,15 +1438,18 @@
             'fh-media-wrapper'
         );
 
-        const video = createElement('video');
+        const video = createElement(
+            'video',
+            'fh-inline-video'
+        );
 
         video.controls = true;
-        video.preload = 'metadata';
-        video.playsInline = true;
-        video.src = rawHref;
 
-        video.style.width = '100%';
-        video.style.borderRadius = '12px';
+        video.preload = 'metadata';
+
+        video.playsInline = true;
+
+        video.src = rawHref;
 
         video.setAttribute(
             'aria-label',
@@ -1245,7 +1463,11 @@
         openPlayer(card, shell.wrapper);
     }
 
-    /* ===== YouTube & Facebook Player ===== */
+
+    /* =========================================
+       YOUTUBE & FACEBOOK PLAYER
+    ========================================= */
+
     function addEmbeddedVideoPlayer(
         card,
         iframeUrl,
@@ -1274,8 +1496,13 @@
         openPlayer(card, shell.wrapper);
     }
 
-    /* ===== Main Delegated Click Handler ===== */
+
+    /* =========================================
+       MAIN DELEGATED CLICK HANDLER
+    ========================================= */
+
     function handleMediaLinkClick(event) {
+
         if (
             event.defaultPrevented ||
             event.button !== 0 ||
@@ -1286,6 +1513,7 @@
         ) {
             return;
         }
+
 
         let eventTarget = event.target;
 
@@ -1303,7 +1531,9 @@
             return;
         }
 
-        // پلیئر کے اندر ڈاؤن لوڈ لنکس کو دوبارہ نہ پکڑیں۔
+
+        // پلیئر کے اندر موجود ڈاؤن لوڈ لنکس کو دوبارہ نہ پکڑیں۔
+
         if (
             eventTarget.closest(
                 '.fh-card-player-dropdown'
@@ -1311,6 +1541,7 @@
         ) {
             return;
         }
+
 
         const targetLink = eventTarget.closest(
             '.link-segment-container a'
@@ -1320,7 +1551,9 @@
             return;
         }
 
+
         const originalHref = targetLink.href;
+
 
         const googleInfo = parseGoogleDriveLink(
             originalHref
@@ -1334,11 +1567,13 @@
             originalHref
         );
 
+
         const linkText = (
             targetLink.textContent ||
             targetLink.innerText ||
             ''
         ).trim();
+
 
         const flags = getFileTypeFlags(
             originalHref,
@@ -1346,15 +1581,18 @@
             googleInfo
         );
 
+
         const isMedia =
             flags.isAudioFile ||
             flags.isVideoFile ||
             !!youtubeId ||
             isFacebookVideo;
 
+
         const isPreviewFile =
             flags.isPdfFile ||
             flags.isImageFile;
+
 
         if (
             !googleInfo &&
@@ -1364,69 +1602,93 @@
             return;
         }
 
+
         const targetCard = targetLink.closest(
             '.link-segment-container'
         );
 
-        if (!targetCard) return;
+        if (!targetCard) {
+            return;
+        }
+
 
         event.preventDefault();
+
 
         const existingPlayer = targetCard.querySelector(
             '.fh-card-player-dropdown'
         );
 
+
         // اسی کارڈ کے لنک پر دوبارہ کلک: پلیئر بند کریں۔
+
         if (existingPlayer) {
             closePlayerSmoothly(existingPlayer);
             return;
         }
 
+
         // ایک وقت میں صرف ایک فعال پلیئر۔
+
         if (
-            window.currentActivePlayer &&
-            window.currentActivePlayer !== existingPlayer
+            window.currentActivePlayer
         ) {
             closePlayerSmoothly(
                 window.currentActivePlayer
             );
         }
 
+
         /* ===== Google Drive ===== */
+
         if (googleInfo) {
+
             addGooglePlayer(
                 targetCard,
-                originalHref,
                 googleInfo,
                 flags
             );
 
+
         /* ===== Audio ===== */
+
         } else if (flags.isAudioFile) {
+
             addAudioPlayer(
                 targetCard,
                 originalHref
             );
 
+
         /* ===== Direct Video ===== */
+
         } else if (flags.isVideoFile) {
+
             addVideoPlayer(
                 targetCard,
                 originalHref
             );
 
+
         /* ===== YouTube ===== */
+
         } else if (youtubeId) {
+
             addEmbeddedVideoPlayer(
                 targetCard,
+
                 'https://www.youtube-nocookie.com/embed/' +
                     youtubeId +
                     '?rel=0',
+
                 'YouTube video player'
             );
 
+
         /* ===== Facebook ===== */
+
         } else if (isFacebookVideo) {
+
             const facebookEmbedUrl =
                 'https://www.facebook.com/plugins/video.php?href=' +
                 encodeURIComponent(originalHref) +
@@ -1438,23 +1700,34 @@
                 'Facebook video player'
             );
 
+
         /* ===== Images ===== */
+
         } else if (flags.isImageFile) {
+
             addImagePlayer(
                 targetCard,
                 originalHref
             );
 
+
         /* ===== PDF ===== */
+
         } else if (flags.isPdfFile) {
+
             addPdfPlayer(
                 targetCard,
                 originalHref
             );
+
         }
     }
 
-    /* ===== Initialize ===== */
+
+    /* =========================================
+       INITIALIZE
+    ========================================= */
+
     window.__fhMediaPlayerClickHandler =
         handleMediaLinkClick;
 
