@@ -1,38 +1,13 @@
 (function() {
-    const animationStyle = document.createElement('style');
-    animationStyle.textContent = `
-        @keyframes fh-pulse-animation {
-            0% { box-shadow: 0 0 4px var(--shadow-pink); }
-            100% { box-shadow: 0 0 12px var(--shadow-brown); }
-        }
-        @keyframes fh-bar-breathe {
-            0%, 100% { transform: scaleY(1); opacity: 0.45; }
-            50% { transform: scaleY(1.4); opacity: 0.9; }
-        }
-        @keyframes fh-bar-dance {
-            0% { transform: scaleY(0.45); }
-            100% { transform: scaleY(1.25); }
-        }
-        @keyframes fh-bar-loading {
-            0% { transform: translateY(-3px); background-color: var(--brown-1); }
-            100% { transform: translateY(3px); background-color: var(--brown-3); }
-        }
-        @keyframes fh-capsule-pulse {
-            0% { box-shadow: 0 0 2px var(--shadow-pink); }
-            100% { box-shadow: 0 0 9px var(--shadow-pink); }
-        }
-    `;
-    document.head.appendChild(animationStyle);
-
     window.currentActivePlayer = null;
 
     function extractGoogleDriveId(url) {
         if (!url) return null;
         const patterns = [
-            /\/file\/d\/([a-zA-Z0-9_-]{15,})/i,
-            /\/d\/([a-zA-Z0-9_-]{15,})/i,
-            /[?&]id=([a-zA-Z0-9_-]{15,})/i,
-            /drive\.google\.com\/open\?id=([a-zA-Z0-9_-]{15,})/i
+            /\/file\/d\/([a-zA-Z0-9_-]{10,})/i,
+            /\/d\/([a-zA-Z0-9_-]{10,})/i,
+            /[?&]id=([a-zA-Z0-9_-]{10,})/i,
+            /drive\.google\.com\/open\?id=([a-zA-Z0-9_-]{10,})/i
         ];
         for (let i = 0; i < patterns.length; i++) {
             const match = url.match(patterns[i]);
@@ -41,20 +16,17 @@
         return null;
     }
 
-    function triggerDirectDownload(url, fileName) {
-        const tempLink = document.createElement('a');
-        tempLink.href = url;
-        if (fileName) {
-            tempLink.setAttribute('download', fileName);
-        } else {
-            tempLink.setAttribute('download', '');
-        }
-        tempLink.setAttribute('target', '_blank');
-        tempLink.setAttribute('rel', 'noopener noreferrer');
-        tempLink.style.display = 'none';
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        document.body.removeChild(tempLink);
+    function triggerDirectDownload(url, suggestedName) {
+        if (!url) return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.setAttribute('download', suggestedName || '');
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
     }
 
     function closePlayerSmoothly(wrapper) {
@@ -85,7 +57,7 @@
                     window.currentActivePlayer = null;
                 }
             }
-        }, 380);
+        }, 360);
     }
 
     document.addEventListener('click', function(event) {
@@ -97,7 +69,7 @@
 
         const href = originalHref.toLowerCase();
         const isArchiveDomain = href.includes('archive.org/download/') || href.includes('archive.org/compress/');
-        const isGoogleDrive = href.includes('drive.google.com') || href.includes('docs.google.com');
+        const isGoogleDrive = href.includes('drive.google.com') || href.includes('docs.google.com') || href.includes('drive.usercontent.google.com');
         const ytVideoMatch = originalHref.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
         const isFacebookVideo = (href.includes('facebook.com') && (href.includes('/videos/') || href.includes('video.php'))) || href.includes('fb.watch');
         const googleId = extractGoogleDriveId(originalHref);
@@ -155,7 +127,7 @@
 
                 innerContent.innerHTML = `
                     <div class="fh-media-wrapper">
-                        <div class="fh-doc-actions">
+                        <div class="fh-pdf-actions">
                             <button type="button" class="fh-action-btn fh-btn-read">${btnHtml}</button>
                             <a href="${downUrl}" download class="fh-action-btn fh-btn-download" target="_blank" rel="noopener noreferrer">
                                 <i class="fa-solid fa-download"></i><span>ڈاؤن لوڈ</span>
@@ -187,7 +159,7 @@
                     downBtn.addEventListener('click', function(e) {
                         e.preventDefault();
                         e.stopPropagation();
-                        triggerDirectDownload(downUrl, googleId ? `drive-file-${googleId}` : '');
+                        triggerDirectDownload(downUrl, googleId ? `drive-${googleId}` : '');
                     });
                 }
 
@@ -205,7 +177,7 @@
                                 if (!iframeBox.classList.contains('fh-sub-open')) {
                                     iframeInner.innerHTML = '';
                                 }
-                            }, 380);
+                            }, 360);
                             return;
                         }
 
@@ -229,22 +201,24 @@
                 let mediaElement = '';
                 if (isAudioFile) {
                     mediaElement = `
-                        <audio class="fh-inline-audio" controls preload="metadata" src="${originalHref}"></audio>
-                        <div class="fh-controls">
-                            <button type="button" class="fh-skip-btn fh-skip-backward" aria-label="10 سیکنڈ پیچھے">
-                                <i class="fa-solid fa-rotate-left"></i><span>10s</span>
-                            </button>
-                            <div class="fh-center-download-group">
+                        <div class="fh-audio-player-card">
+                            <audio class="fh-inline-audio" controls preload="metadata" src="${originalHref}"></audio>
+                            <div class="fh-controls">
+                                <button type="button" class="fh-skip-btn fh-skip-backward" aria-label="10 سیکنڈ پیچھے">
+                                    <i class="fa-solid fa-rotate-left"></i><span>10s</span>
+                                </button>
                                 <div class="fh-capsule-loader fh-loading" title="آڈیو اسٹیٹس">
                                     <span class="fh-bar"></span><span class="fh-bar"></span><span class="fh-bar"></span>
                                 </div>
-                                <a href="${originalHref}" download class="fh-audio-download-icon-btn" aria-label="ڈاؤن لوڈ کریں" title="ڈاؤن لوڈ کریں" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-solid fa-download"></i>
+                                <button type="button" class="fh-skip-btn fh-skip-forward" aria-label="10 سیکنڈ آگے">
+                                    <span>10s</span><i class="fa-solid fa-rotate-right"></i>
+                                </button>
+                            </div>
+                            <div class="fh-audio-download-row">
+                                <a href="${originalHref}" download class="fh-audio-download-btn" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-solid fa-download"></i><span>ڈاؤن لوڈ</span>
                                 </a>
                             </div>
-                            <button type="button" class="fh-skip-btn fh-skip-forward" aria-label="10 سیکنڈ آگے">
-                                <span>10s</span><i class="fa-solid fa-rotate-right"></i>
-                            </button>
                         </div>`;
                 } else if (isVideoFile) {
                     mediaElement = `<video controls preload="metadata" playsinline style="width:100%; border-radius:12px;"><source src="${originalHref}"></video>`;
@@ -266,7 +240,7 @@
                     const skipBack = wrapper.querySelector('.fh-skip-backward');
                     const skipForward = wrapper.querySelector('.fh-skip-forward');
                     const loader = wrapper.querySelector('.fh-capsule-loader');
-                    const downloadBtn = wrapper.querySelector('.fh-audio-download-icon-btn');
+                    const downloadBtn = wrapper.querySelector('.fh-audio-download-btn');
 
                     if (downloadBtn) {
                         downloadBtn.addEventListener('click', function(e) {
@@ -309,6 +283,17 @@
                             skipInterval = null;
                         };
 
+                        const seekBy = (delta) => {
+                            if (!isNaN(audioEl.duration)) {
+                                audioEl.currentTime = Math.min(
+                                    audioEl.duration,
+                                    Math.max(0, audioEl.currentTime + delta)
+                                );
+                            } else {
+                                audioEl.currentTime = Math.max(0, audioEl.currentTime + delta);
+                            }
+                        };
+
                         const start = (e) => {
                             e.stopPropagation();
                             if (e.type === 'touchstart') e.preventDefault();
@@ -320,16 +305,7 @@
                                 suppressNextClick = true;
                                 button.classList.add('long-press-active');
                                 audioEl.pause();
-                                skipInterval = setInterval(() => {
-                                    if (!isNaN(audioEl.duration)) {
-                                        audioEl.currentTime = Math.min(
-                                            audioEl.duration,
-                                            Math.max(0, audioEl.currentTime + step)
-                                        );
-                                    } else {
-                                        audioEl.currentTime = Math.max(0, audioEl.currentTime + step);
-                                    }
-                                }, 120);
+                                skipInterval = setInterval(() => seekBy(step), 120);
                             }, 400);
                         };
 
@@ -341,14 +317,7 @@
                             button.classList.remove('long-press-active');
 
                             if (!wasLongPress) {
-                                if (!isNaN(audioEl.duration)) {
-                                    audioEl.currentTime = Math.min(
-                                        audioEl.duration,
-                                        Math.max(0, audioEl.currentTime + step)
-                                    );
-                                } else {
-                                    audioEl.currentTime = Math.max(0, audioEl.currentTime + step);
-                                }
+                                seekBy(step);
                             } else {
                                 audioEl.play().catch(() => {});
                             }
@@ -395,7 +364,7 @@
 
                 innerContent.innerHTML = `
                     <div class="fh-media-wrapper">
-                        <div class="fh-doc-actions">
+                        <div class="fh-pdf-actions">
                             <button type="button" class="fh-action-btn fh-btn-read">${readHtml}</button>
                             <a href="${originalHref}" download class="fh-action-btn fh-btn-download" target="_blank" rel="noopener noreferrer">
                                 <i class="fa-solid fa-download"></i><span>ڈاؤن لوڈ لنک</span>
@@ -442,7 +411,7 @@
                                 if (!iframeBox.classList.contains('fh-sub-open')) {
                                     iframeInner.innerHTML = '';
                                 }
-                            }, 380);
+                            }, 360);
                             return;
                         }
 
