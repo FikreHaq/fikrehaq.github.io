@@ -1,6 +1,7 @@
 (function () {
     'use strict';
 
+    const STYLE_ID = 'fh-media-player-runtime-style';
     const CLOSE_DURATION = 380;
 
     const AUDIO_EXTENSIONS = /\.(mp3|m4a|aac|wav|ogg|opus|flac|wma)$/i;
@@ -8,8 +9,103 @@
     const PDF_EXTENSIONS = /\.pdf$/i;
     const IMAGE_EXTENSIONS = /\.(jpg|jpeg|png|gif|webp|avif|bmp)$/i;
 
-    /* ===== Duplicate Listener Protection ===== */
+    /* ===== Runtime Styles ===== */
+    function injectRuntimeStyles() {
+        let style = document.getElementById(STYLE_ID);
 
+        if (!style) {
+            style = document.createElement('style');
+            style.id = STYLE_ID;
+            document.head.appendChild(style);
+        }
+
+        style.textContent = `
+            @keyframes fh-pulse-animation {
+                0% { box-shadow: 0 0 4px var(--shadow-pink); }
+                100% { box-shadow: 0 0 10px var(--shadow-brown); }
+            }
+
+            @keyframes fh-bar-breathe {
+                0%, 100% {
+                    transform: scaleY(1);
+                    opacity: .4;
+                }
+                50% {
+                    transform: scaleY(1.4);
+                    opacity: .8;
+                }
+            }
+
+            @keyframes fh-bar-dance {
+                0% { transform: scaleY(.4); }
+                100% { transform: scaleY(1.2); }
+            }
+
+            @keyframes fh-bar-loading {
+                0% {
+                    transform: translateY(-3px);
+                    background-color: var(--pink-2);
+                }
+                100% {
+                    transform: translateY(3px);
+                    background-color: var(--brown-1);
+                }
+            }
+
+            @keyframes fh-capsule-pulse {
+                0% { box-shadow: 0 0 2px var(--shadow-pink); }
+                100% { box-shadow: 0 0 8px var(--shadow-brown); }
+            }
+
+            /* آڈیو ڈاؤن لوڈ بٹن */
+            .fh-audio-actions {
+                justify-content: center !important;
+                align-items: center !important;
+            }
+
+            .fh-audio-actions .fh-audio-download-btn {
+                flex: 0 1 225px !important;
+                width: 225px !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                background: var(--gradient-main) !important;
+                color: var(--cream) !important;
+                border: 1px solid var(--brown-2) !important;
+                box-shadow: var(--elevated-shadow) !important;
+            }
+
+            .fh-audio-actions .fh-audio-download-btn i {
+                color: var(--cream) !important;
+            }
+
+            .fh-audio-actions .fh-audio-download-btn:hover {
+                background: var(--gradient-premium) !important;
+                box-shadow: var(--elevated-hover) !important;
+            }
+
+            /* میڈیا پری ویو */
+            .fh-iframe-inner.fh-type-image {
+                height: 360px !important;
+            }
+
+            .fh-iframe-container-video iframe {
+                display: block !important;
+                width: 100% !important;
+                height: 100% !important;
+                border: 0 !important;
+            }
+
+            .fh-skip-btn:focus-visible,
+            .fh-action-btn:focus-visible {
+                outline: 2px solid var(--brown-2) !important;
+                outline-offset: 3px !important;
+            }
+        `;
+    }
+
+    injectRuntimeStyles();
+
+    /* ===== Duplicate Listener Protection ===== */
     if (window.__fhMediaPlayerClickHandler) {
         document.removeEventListener(
             'click',
@@ -18,11 +114,9 @@
         );
     }
 
-    window.currentActivePlayer =
-        window.currentActivePlayer || null;
+    window.currentActivePlayer = window.currentActivePlayer || null;
 
     /* ===== Element Helpers ===== */
-
     function createElement(tagName, className, text) {
         const element = document.createElement(tagName);
 
@@ -75,7 +169,6 @@
     }
 
     /* ===== Player Structure ===== */
-
     function createPlayerShell() {
         const wrapper = createElement(
             'div',
@@ -90,10 +183,7 @@
         wrapper.appendChild(inner);
         wrapper.__fhCleanups = [];
 
-        return {
-            wrapper,
-            inner
-        };
+        return { wrapper, inner };
     }
 
     function openPlayer(card, wrapper) {
@@ -109,7 +199,6 @@
     }
 
     /* ===== Player Cleanup ===== */
-
     function stopPlayerMedia(wrapper) {
         if (Array.isArray(wrapper.__fhCleanups)) {
             wrapper.__fhCleanups.forEach(function (cleanup) {
@@ -170,7 +259,6 @@
     }
 
     /* ===== URL Parser ===== */
-
     function getUrlParts(rawHref) {
         try {
             const url = new URL(
@@ -189,14 +277,12 @@
                 pathname,
                 host: url.hostname.toLowerCase()
             };
-
         } catch (_) {
             return null;
         }
     }
 
     /* ===== Google Drive Link Detection ===== */
-
     function parseGoogleDriveLink(rawHref) {
         const parts = getUrlParts(rawHref);
 
@@ -226,7 +312,6 @@
         if (match) {
             fileKind = match[1].toLowerCase();
             fileId = match[2];
-
         } else {
             match = parts.pathname.match(
                 /\/d\/([A-Za-z0-9_-]{10,})/i
@@ -280,7 +365,6 @@
     }
 
     /* ===== Google Drive Preview URL ===== */
-
     function buildGooglePreviewUrl(info) {
         const url = new URL(
             'https://drive.google.com/file/d/' +
@@ -292,7 +376,6 @@
     }
 
     /* ===== Google Direct Download URL ===== */
-
     function buildGoogleDownloadUrl(info) {
         const exportFormats = {
             document: 'docx',
@@ -300,7 +383,7 @@
             presentation: 'pptx'
         };
 
-        // Google Docs, Sheets اور Slides
+        // Google Docs, Sheets اور Slides کے لیے مناسب فارمیٹ۔
         if (exportFormats[info.kind]) {
             const exportUrl = new URL(
                 'https://docs.google.com/' +
@@ -318,7 +401,7 @@
             return addGoogleParams(exportUrl, info);
         }
 
-        // عام Google Drive فائل
+        // اپ لوڈ شدہ Google Drive فائلوں کا ڈائریکٹ ڈاؤن لوڈ۔
         const downloadUrl = new URL(
             'https://drive.usercontent.google.com/download'
         );
@@ -330,7 +413,6 @@
     }
 
     /* ===== YouTube Link Detection ===== */
-
     function getYoutubeId(rawHref) {
         const parts = getUrlParts(rawHref);
 
@@ -342,7 +424,6 @@
         if (host === 'youtu.be') {
             videoId =
                 parts.pathname.split('/').filter(Boolean)[0] || '';
-
         } else if (
             host === 'youtube.com' ||
             host.endsWith('.youtube.com') ||
@@ -352,7 +433,6 @@
             if (parts.url.pathname === '/watch') {
                 videoId =
                     parts.url.searchParams.get('v') || '';
-
             } else {
                 const match = parts.pathname.match(
                     /^\/(?:embed|v|shorts|live)\/([^/]+)/i
@@ -370,7 +450,6 @@
     }
 
     /* ===== Facebook Video Detection ===== */
-
     function isFacebookVideoUrl(rawHref) {
         const parts = getUrlParts(rawHref);
 
@@ -396,7 +475,6 @@
     }
 
     /* ===== File Type Detection ===== */
-
     function getFileTypeFlags(
         rawHref,
         linkText,
@@ -479,7 +557,6 @@
     }
 
     /* ===== Iframe Helper ===== */
-
     function createIframe(src, title) {
         const iframe = createElement('iframe');
 
@@ -504,7 +581,6 @@
     }
 
     /* ===== Preview Dropdown Toggle ===== */
-
     function setupPreviewToggle(
         wrapper,
         previewBox,
@@ -523,7 +599,8 @@
             event.preventDefault();
             event.stopPropagation();
 
-            // صرف اندرونی پری ویو بند کریں۔
+            // پری ویو پہلے سے کھلا ہو تو صرف پری ویو بند کریں۔
+            // پورا ڈراپ ڈاؤن بند نہیں ہوگا۔
             if (previewInner) {
                 previewInner.remove();
                 previewInner = null;
@@ -558,14 +635,9 @@
                 'بند کریں'
             );
         });
-
-        wrapper.__fhCleanups.push(function () {
-            previewInner = null;
-        });
     }
 
     /* ===== Google Drive Player ===== */
-
     function addGooglePlayer(
         card,
         rawHref,
@@ -643,6 +715,7 @@
 
         shell.inner.appendChild(mediaWrapper);
 
+        // ضروری: ڈراپ ڈاؤن فوراً کھلے تاکہ دونوں بٹن نظر آئیں۔
         openPlayer(card, shell.wrapper);
 
         setupPreviewToggle(
@@ -656,7 +729,6 @@
     }
 
     /* ===== PDF Player ===== */
-
     function addPdfPlayer(card, rawHref) {
         const shell = createPlayerShell();
 
@@ -719,7 +791,6 @@
     }
 
     /* ===== Image Player ===== */
-
     function addImagePlayer(card, rawHref) {
         const shell = createPlayerShell();
 
@@ -755,7 +826,6 @@
     }
 
     /* ===== Audio Seek Function ===== */
-
     function seekAudio(audio, amount) {
         if (!audio) return;
 
@@ -775,11 +845,12 @@
                 Math.min(duration, current + amount)
             );
 
-        } catch (_) {}
+        } catch (_) {
+            // آڈیو میٹا ڈیٹا دستیاب نہ ہو تو خرابی نظر انداز کریں۔
+        }
     }
 
     /* ===== Improved Skip Controls ===== */
-
     function setupSkipButton(
         button,
         audio,
@@ -932,7 +1003,6 @@
     }
 
     /* ===== Professional Audio Player ===== */
-
     function addAudioPlayer(card, rawHref) {
         const shell = createPlayerShell();
 
@@ -1008,7 +1078,7 @@
             skipForward
         );
 
-        // تیسرا حصہ: ڈاؤن لوڈ بٹن
+        // تیسرا حصہ: محدود چوڑائی والا ڈاؤن لوڈ بٹن
         const actions = createElement(
             'div',
             'fh-audio-actions'
@@ -1029,7 +1099,7 @@
 
         actions.appendChild(downloadButton);
 
-        // ترتیب: Audio → Controls → Download
+        // درست ترتیب: Audio → Controls → Download
         mediaWrapper.append(
             audio,
             controls,
@@ -1038,8 +1108,7 @@
 
         shell.inner.appendChild(mediaWrapper);
 
-        /* ===== Loader States ===== */
-
+        /* Loader States */
         function setLoaderState(state) {
             loader.className =
                 'fh-capsule-loader' +
@@ -1050,19 +1119,16 @@
                     'aria-label',
                     'آڈیو لوڈ ہو رہی ہے'
                 );
-
             } else if (state === 'fh-playing') {
                 loader.setAttribute(
                     'aria-label',
                     'آڈیو چل رہی ہے'
                 );
-
             } else if (state === 'fh-error') {
                 loader.setAttribute(
                     'aria-label',
                     'آڈیو لوڈ نہیں ہو سکی'
                 );
-
             } else {
                 loader.setAttribute(
                     'aria-label',
@@ -1149,7 +1215,6 @@
     }
 
     /* ===== Direct Video Player ===== */
-
     function addVideoPlayer(card, rawHref) {
         const shell = createPlayerShell();
 
@@ -1181,7 +1246,6 @@
     }
 
     /* ===== YouTube & Facebook Player ===== */
-
     function addEmbeddedVideoPlayer(
         card,
         iframeUrl,
@@ -1211,7 +1275,6 @@
     }
 
     /* ===== Main Delegated Click Handler ===== */
-
     function handleMediaLinkClick(event) {
         if (
             event.defaultPrevented ||
@@ -1320,14 +1383,16 @@
         }
 
         // ایک وقت میں صرف ایک فعال پلیئر۔
-        if (window.currentActivePlayer) {
+        if (
+            window.currentActivePlayer &&
+            window.currentActivePlayer !== existingPlayer
+        ) {
             closePlayerSmoothly(
                 window.currentActivePlayer
             );
         }
 
         /* ===== Google Drive ===== */
-
         if (googleInfo) {
             addGooglePlayer(
                 targetCard,
@@ -1337,7 +1402,6 @@
             );
 
         /* ===== Audio ===== */
-
         } else if (flags.isAudioFile) {
             addAudioPlayer(
                 targetCard,
@@ -1345,7 +1409,6 @@
             );
 
         /* ===== Direct Video ===== */
-
         } else if (flags.isVideoFile) {
             addVideoPlayer(
                 targetCard,
@@ -1353,7 +1416,6 @@
             );
 
         /* ===== YouTube ===== */
-
         } else if (youtubeId) {
             addEmbeddedVideoPlayer(
                 targetCard,
@@ -1364,7 +1426,6 @@
             );
 
         /* ===== Facebook ===== */
-
         } else if (isFacebookVideo) {
             const facebookEmbedUrl =
                 'https://www.facebook.com/plugins/video.php?href=' +
@@ -1378,7 +1439,6 @@
             );
 
         /* ===== Images ===== */
-
         } else if (flags.isImageFile) {
             addImagePlayer(
                 targetCard,
@@ -1386,7 +1446,6 @@
             );
 
         /* ===== PDF ===== */
-
         } else if (flags.isPdfFile) {
             addPdfPlayer(
                 targetCard,
@@ -1396,7 +1455,6 @@
     }
 
     /* ===== Initialize ===== */
-
     window.__fhMediaPlayerClickHandler =
         handleMediaLinkClick;
 
