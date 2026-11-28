@@ -622,7 +622,7 @@
             'a',
             'fh-action-btn fh-btn-download fh-google-download-btn',
             'fa-solid fa-download',
-            'ڈائریکٹ ڈاؤن لوڈ',
+            'ڈاؤن لوڈ',
             buildGoogleDownloadUrl(googleInfo)
         );
 
