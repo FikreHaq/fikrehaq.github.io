@@ -1,48 +1,11 @@
 (function() {
     window.currentActivePlayer = null;
 
-    function extractGoogleDriveId(url) {
-        if (!url) return null;
-        const patterns = [
-            /\/file\/d\/([a-zA-Z0-9_-]{10,})/i,
-            /\/d\/([a-zA-Z0-9_-]{10,})/i,
-            /[?&]id=([a-zA-Z0-9_-]{10,})/i,
-            /drive\.google\.com\/open\?id=([a-zA-Z0-9_-]{10,})/i
-        ];
-        for (let i = 0; i < patterns.length; i++) {
-            const match = url.match(patterns[i]);
-            if (match && match[1]) return match[1];
-        }
-        return null;
-    }
-
-    function triggerDirectDownload(url, suggestedName) {
-        if (!url) return;
-        const a = document.createElement('a');
-        a.href = url;
-        a.setAttribute('download', suggestedName || '');
-        a.setAttribute('target', '_blank');
-        a.setAttribute('rel', 'noopener noreferrer');
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-    }
-
     function closePlayerSmoothly(wrapper) {
         if (!wrapper) return;
         wrapper.classList.remove('fh-open');
 
-        const subBoxes = wrapper.querySelectorAll('.fh-dynamic-iframe-box');
-        subBoxes.forEach((box) => box.classList.remove('fh-sub-open'));
-
-        const readBtn = wrapper.querySelector('.fh-btn-read');
-        if (readBtn && readBtn.dataset.defaultHtml) {
-            readBtn.innerHTML = readBtn.dataset.defaultHtml;
-            readBtn.classList.remove('is-active');
-        }
-
-        const mediaElements = wrapper.querySelectorAll('audio, video, iframe');
+        let mediaElements = wrapper.querySelectorAll('audio, video, iframe');
         for (let i = 0; i < mediaElements.length; i++) {
             if (mediaElements[i].pause) mediaElements[i].pause();
             if (mediaElements[i].tagName.toLowerCase() === 'iframe') {
@@ -51,43 +14,42 @@
         }
 
         setTimeout(() => {
-            if (!wrapper.classList.contains('fh-open')) {
-                wrapper.remove();
-                if (window.currentActivePlayer === wrapper) {
-                    window.currentActivePlayer = null;
-                }
+            wrapper.remove();
+            if (window.currentActivePlayer === wrapper) {
+                window.currentActivePlayer = null;
             }
-        }, 360);
+        }, 400); // CSS transition time کے مطابق
     }
 
+    // ہائی پرفارمنس ڈیلیگیشن (Event Delegation)
     document.addEventListener('click', function(event) {
-        const targetLink = event.target.closest('.link-segment-container a');
+        let targetLink = event.target.closest('.link-segment-container a');
         if (!targetLink) return;
 
-        const originalHref = targetLink.href;
+        let originalHref = targetLink.href;
         if (!originalHref) return;
 
-        const href = originalHref.toLowerCase();
-        const isArchiveDomain = href.includes('archive.org/download/') || href.includes('archive.org/compress/');
-        const isGoogleDrive = href.includes('drive.google.com') || href.includes('docs.google.com') || href.includes('drive.usercontent.google.com');
-        const ytVideoMatch = originalHref.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
-        const isFacebookVideo = (href.includes('facebook.com') && (href.includes('/videos/') || href.includes('video.php'))) || href.includes('fb.watch');
-        const googleId = extractGoogleDriveId(originalHref);
+        let href = originalHref.toLowerCase();
+        let isArchiveDomain = href.includes('archive.org/download/') || href.includes('archive.org/compress/');
+        let ytVideoMatch = originalHref.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+        let isFacebookVideo = (href.includes('facebook.com') && (href.includes('/videos/') || href.includes('video.php'))) || href.includes('fb.watch');
+        
+        // بہتر شدہ گوگل ڈرائیو Regex (زیادہ قابلِ اعتماد)
+        let googleIdMatch = originalHref.match(/(?:\/file\/d\/|id=)([a-zA-Z0-9_-]{25,})/);
 
-        const linkText = (targetLink.textContent || targetLink.innerText || '').trim().toLowerCase();
-        const isAudioFile = /\.(mp3|m4a|aac|wav|ogg)(\?.*)?$/i.test(href) || (googleId && /\b(mp3|m4a|aac|wav|ogg|آڈیو|audio)\b/i.test(linkText));
-        const isVideoFile = /\.(mp4|3gp|webm|mkv|avi|ogv)(\?.*)?$/i.test(href) || (googleId && /\b(mp4|3gp|webm|mkv|avi|ogv|ویڈیو|video)\b/i.test(linkText));
-        const isPdfFile = /\.(pdf)(\?.*)?$/i.test(href) || (googleId && /\b(pdf|پی ڈی ایف|کتاب)\b/i.test(linkText));
-        const isImageFile = /\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i.test(href) || (googleId && /\b(jpg|jpeg|png|gif|webp|تصویر|image)\b/i.test(linkText));
-        const isMedia = (isAudioFile || isVideoFile || ytVideoMatch || isFacebookVideo);
+        let linkText = (targetLink.textContent || targetLink.innerText).trim().toLowerCase();
+        let isAudioFile = /\.(mp3|m4a|aac|wav|ogg)(\?.*)?$/i.test(href) || (googleIdMatch && /\b(mp3|m4a|aac|wav|ogg)\b/i.test(linkText));
+        let isVideoFile = /\.(mp4|3gp|webm|mkv|avi|ogv)(\?.*)?$/i.test(href) || (googleIdMatch && /\b(mp4|3gp|webm|mkv|avi|ogv)\b/i.test(linkText));
+        let isPdfFile = /\.(pdf)(\?.*)?$/i.test(href) || (googleIdMatch && /\b(pdf)\b/i.test(linkText));
+        let isImageFile = /\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i.test(href) || (googleIdMatch && /\b(jpg|jpeg|png|gif|webp)\b/i.test(linkText));
+        let isMedia = (isAudioFile || isVideoFile || ytVideoMatch || isFacebookVideo);
 
-        if (isMedia || (isArchiveDomain && (isImageFile || isPdfFile)) || googleId || isGoogleDrive) {
+        if (isMedia || (isArchiveDomain && (isImageFile || isPdfFile)) || googleIdMatch) {
             event.preventDefault();
 
-            const targetCard = targetLink.closest('.link-segment-container');
-            if (!targetCard) return;
+            let targetCard = targetLink.closest('.link-segment-container');
+            let existingPlayer = targetCard.querySelector('.fh-card-player-dropdown');
 
-            const existingPlayer = targetCard.querySelector('.fh-card-player-dropdown');
             if (existingPlayer) {
                 closePlayerSmoothly(existingPlayer);
                 return;
@@ -97,40 +59,40 @@
                 closePlayerSmoothly(window.currentActivePlayer);
             }
 
-            const wrapper = document.createElement('div');
+            let wrapper = document.createElement('div');
             wrapper.className = 'fh-card-player-dropdown';
 
-            const innerContent = document.createElement('div');
+            let innerContent = document.createElement('div');
             innerContent.className = 'fh-dropdown-inner';
 
-            if (googleId || isGoogleDrive) {
-                const viewUrl = googleId ? `https://drive.google.com/file/d/${googleId}/preview` : originalHref;
-                const downUrl = googleId ? `https://drive.google.com/uc?export=download&id=${googleId}` : originalHref;
-
+            // ===== گوگل ڈرائیو ہینڈلنگ (فکسڈ) =====
+            if (googleIdMatch) {
+                let fileId = googleIdMatch[1];
+                let viewUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+                let downUrl = `https://drive.google.com/uc?export=download&id=${fileId}`; // زیادہ قابلِ اعتماد ڈاؤن لوڈ لنک
+                
                 let btnHtml = `<i class="fa-solid fa-book-open"></i><span>مطالعہ</span>`;
-                const openHtml = `<i class="fa-solid fa-xmark"></i><span>بند کریں</span>`;
-                const loadingHtml = `<i class="fa-solid fa-spinner fa-spin"></i><span>لوڈ ہو رہا ہے</span>`;
-                let mediaClass = 'fh-type-document';
+                let openHtml = `<i class="fa-solid fa-xmark"></i><span>بند کریں</span>`;
+                let loadingHtml = `<i class="fa-solid fa-spinner fa-spin"></i><span>لوڈ ہو رہا ہے</span>`;
+                let mediaClass = "fh-type-document";
 
                 if (isAudioFile) {
                     btnHtml = `<i class="fa-solid fa-play"></i><span>چلائیں</span>`;
-                    mediaClass = 'fh-type-audio';
+                    mediaClass = "fh-type-audio";
                 } else if (isVideoFile) {
                     btnHtml = `<i class="fa-solid fa-play"></i><span>چلائیں</span>`;
-                    mediaClass = 'fh-type-video';
+                    mediaClass = "fh-type-video";
                 } else if (isImageFile) {
                     btnHtml = `<i class="fa-solid fa-eye"></i><span>دیکھیں</span>`;
-                    mediaClass = 'fh-type-image';
-                } else if (isPdfFile) {
-                    mediaClass = 'fh-type-pdf';
+                    mediaClass = "fh-type-image";
                 }
 
                 innerContent.innerHTML = `
                     <div class="fh-media-wrapper">
                         <div class="fh-pdf-actions">
                             <button type="button" class="fh-action-btn fh-btn-read">${btnHtml}</button>
-                            <a href="${downUrl}" download class="fh-action-btn fh-btn-download" target="_blank" rel="noopener noreferrer">
-                                <i class="fa-solid fa-download"></i><span>ڈاؤن لوڈ</span>
+                            <a href="${downUrl}" class="fh-action-btn fh-btn-download" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-cloud-arrow-down"></i><span>ڈاؤن لوڈ</span>
                             </a>
                         </div>
                         <div class="fh-dynamic-iframe-box">
@@ -141,92 +103,60 @@
                 wrapper.appendChild(innerContent);
                 targetCard.appendChild(wrapper);
 
-                requestAnimationFrame(() => {
-                    wrapper.classList.add('fh-open');
-                });
-                window.currentActivePlayer = wrapper;
-
-                const readBtn = innerContent.querySelector('.fh-btn-read');
-                const downBtn = innerContent.querySelector('.fh-btn-download');
-                const iframeBox = innerContent.querySelector('.fh-dynamic-iframe-box');
-                const iframeInner = innerContent.querySelector('.fh-iframe-inner');
-
-                if (readBtn) {
-                    readBtn.dataset.defaultHtml = btnHtml;
-                }
+                let readBtn = innerContent.querySelector('.fh-btn-read');
+                let downBtn = innerContent.querySelector('.fh-btn-download');
+                let iframeInner = innerContent.querySelector('.fh-iframe-inner');
 
                 if (downBtn) {
-                    downBtn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        triggerDirectDownload(downUrl, googleId ? `drive-${googleId}` : '');
-                    });
+                    downBtn.addEventListener('click', (e) => e.stopPropagation());
                 }
 
-                if (readBtn && iframeBox && iframeInner) {
-                    readBtn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-
-                        const isSubOpen = iframeBox.classList.contains('fh-sub-open');
-                        if (isSubOpen) {
-                            iframeBox.classList.remove('fh-sub-open');
-                            this.classList.remove('is-active');
-                            this.innerHTML = btnHtml;
-                            setTimeout(() => {
-                                if (!iframeBox.classList.contains('fh-sub-open')) {
-                                    iframeInner.innerHTML = '';
-                                }
-                            }, 360);
-                            return;
-                        }
-
-                        this.innerHTML = loadingHtml;
-                        this.classList.add('is-active');
-
-                        if (isImageFile && googleId) {
-                            iframeInner.innerHTML = `<img src="https://drive.google.com/uc?export=view&id=${googleId}" class="image-preview" alt="Preview">`;
-                        } else {
-                            iframeInner.innerHTML = `<iframe src="${viewUrl}" allow="autoplay" allowfullscreen></iframe>`;
-                        }
-
-                        requestAnimationFrame(() => {
-                            iframeBox.classList.add('fh-sub-open');
-                        });
-                        this.innerHTML = openHtml;
-                    });
-                }
+                readBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (wrapper.classList.contains('fh-open')) {
+                        closePlayerSmoothly(wrapper);
+                        this.innerHTML = btnHtml;
+                        return;
+                    }
+                    this.innerHTML = loadingHtml;
+                    iframeInner.innerHTML = `<iframe src="${viewUrl}" allowfullscreen loading="lazy"></iframe>`;
+                    requestAnimationFrame(() => wrapper.classList.add('fh-open'));
+                    this.innerHTML = openHtml;
+                    window.currentActivePlayer = wrapper;
+                });
             }
+            // ===== میڈیا (آڈیو، ویڈیو، یوٹیوب، فیس بک) =====
             else if (isMedia) {
                 let mediaElement = '';
+                
                 if (isAudioFile) {
+                    // آڈیو لے آؤٹ: اوپر آڈیو بار، درمیان میں سکیپ بٹن، نیچے ڈاؤن لوڈ بٹن
                     mediaElement = `
-                        <div class="fh-audio-player-card">
+                        <div class="fh-audio-pro-wrapper">
                             <audio class="fh-inline-audio" controls preload="metadata" src="${originalHref}"></audio>
                             <div class="fh-controls">
                                 <button type="button" class="fh-skip-btn fh-skip-backward" aria-label="10 سیکنڈ پیچھے">
-                                    <i class="fa-solid fa-rotate-left"></i><span>10s</span>
+                                    <i class="fa-solid fa-backward-step"></i><span>10s</span>
                                 </button>
-                                <div class="fh-capsule-loader fh-loading" title="آڈیو اسٹیٹس">
+                                <div class="fh-capsule-loader fh-loading">
                                     <span class="fh-bar"></span><span class="fh-bar"></span><span class="fh-bar"></span>
                                 </div>
                                 <button type="button" class="fh-skip-btn fh-skip-forward" aria-label="10 سیکنڈ آگے">
-                                    <span>10s</span><i class="fa-solid fa-rotate-right"></i>
+                                    <span>10s</span><i class="fa-solid fa-forward-step"></i>
                                 </button>
                             </div>
-                            <div class="fh-audio-download-row">
-                                <a href="${originalHref}" download class="fh-audio-download-btn" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-solid fa-download"></i><span>ڈاؤن لوڈ</span>
-                                </a>
-                            </div>
+                            <a href="${originalHref}" class="fh-action-btn fh-btn-download fh-audio-download-btn" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-cloud-arrow-down"></i><span>آڈیو ڈاؤن لوڈ کریں</span>
+                            </a>
                         </div>`;
                 } else if (isVideoFile) {
                     mediaElement = `<video controls preload="metadata" playsinline style="width:100%; border-radius:12px;"><source src="${originalHref}"></video>`;
                 } else if (ytVideoMatch) {
-                    mediaElement = `<div class="fh-iframe-container-video"><iframe src="https://www.youtube.com/embed/${ytVideoMatch[1]}?autoplay=0" style="width:100%; height:100%; border:none;" allowfullscreen></iframe></div>`;
+                    mediaElement = `<div class="fh-iframe-container-video"><iframe src="https://www.youtube.com/embed/${ytVideoMatch[1]}?autoplay=0" style="width:100%; height:100%; border:none;" allowfullscreen loading="lazy"></iframe></div>`;
                 } else if (isFacebookVideo) {
-                    const fbUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(originalHref)}&show_text=false&width=auto&autoplay=false`;
-                    mediaElement = `<div class="fh-iframe-container-video"><iframe src="${fbUrl}" style="width:100%; height:100%; border:none;" allowfullscreen="true"></iframe></div>`;
+                    let fbUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(originalHref)}&show_text=false&width=auto&autoplay=false`;
+                    mediaElement = `<div class="fh-iframe-container-video"><iframe src="${fbUrl}" style="width:100%; height:100%; border:none;" allowfullscreen="true" loading="lazy"></iframe></div>`;
                 }
 
                 innerContent.innerHTML = `<div class="fh-media-wrapper">${mediaElement}</div>`;
@@ -236,138 +166,78 @@
                 window.currentActivePlayer = wrapper;
 
                 if (isAudioFile) {
-                    const audioEl = wrapper.querySelector('.fh-inline-audio');
-                    const skipBack = wrapper.querySelector('.fh-skip-backward');
-                    const skipForward = wrapper.querySelector('.fh-skip-forward');
-                    const loader = wrapper.querySelector('.fh-capsule-loader');
-                    const downloadBtn = wrapper.querySelector('.fh-audio-download-btn');
+                    let audioEl = wrapper.querySelector('.fh-inline-audio');
+                    let skipBack = wrapper.querySelector('.fh-skip-backward');
+                    let skipForward = wrapper.querySelector('.fh-skip-forward');
+                    let loader = wrapper.querySelector('.fh-capsule-loader');
+                    let downloadBtn = wrapper.querySelector('.fh-audio-download-btn');
 
                     if (downloadBtn) {
-                        downloadBtn.addEventListener('click', function(e) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            triggerDirectDownload(originalHref);
-                        });
+                        downloadBtn.addEventListener('click', (e) => e.stopPropagation());
                     }
 
                     if (audioEl && loader) {
-                        audioEl.addEventListener('loadstart', () => {
-                            loader.className = 'fh-capsule-loader fh-loading';
-                        });
-                        audioEl.addEventListener('canplay', () => {
-                            if (audioEl.paused) loader.className = 'fh-capsule-loader';
-                        });
-                        audioEl.addEventListener('playing', () => {
-                            loader.className = 'fh-capsule-loader fh-playing';
-                        });
-                        audioEl.addEventListener('pause', () => {
-                            loader.className = 'fh-capsule-loader';
-                        });
-                        audioEl.addEventListener('ended', () => {
-                            loader.className = 'fh-capsule-loader';
-                        });
+                        audioEl.addEventListener('loadstart', () => loader.className = 'fh-capsule-loader fh-loading');
+                        audioEl.addEventListener('canplay', () => { if (audioEl.paused) loader.className = 'fh-capsule-loader'; });
+                        audioEl.addEventListener('playing', () => loader.className = 'fh-capsule-loader fh-playing');
+                        audioEl.addEventListener('pause', () => loader.className = 'fh-capsule-loader'; });
                     }
 
                     function setupSkip(button, isForward) {
-                        if (!button || !audioEl) return;
-                        let holdTimer = null;
-                        let skipInterval = null;
+                        let holdTimer, skipInterval;
                         let isLongPress = false;
-                        let suppressNextClick = false;
                         const step = isForward ? 10 : -10;
-
-                        const clearTimers = () => {
-                            clearTimeout(holdTimer);
-                            clearInterval(skipInterval);
-                            holdTimer = null;
-                            skipInterval = null;
-                        };
-
-                        const seekBy = (delta) => {
-                            if (!isNaN(audioEl.duration)) {
-                                audioEl.currentTime = Math.min(
-                                    audioEl.duration,
-                                    Math.max(0, audioEl.currentTime + delta)
-                                );
-                            } else {
-                                audioEl.currentTime = Math.max(0, audioEl.currentTime + delta);
-                            }
-                        };
-
                         const start = (e) => {
                             e.stopPropagation();
                             if (e.type === 'touchstart') e.preventDefault();
                             isLongPress = false;
-                            clearTimers();
-
                             holdTimer = setTimeout(() => {
                                 isLongPress = true;
-                                suppressNextClick = true;
                                 button.classList.add('long-press-active');
                                 audioEl.pause();
-                                skipInterval = setInterval(() => seekBy(step), 120);
+                                skipInterval = setInterval(() => { audioEl.currentTime += step; }, 100);
                             }, 400);
                         };
-
                         const end = (e) => {
                             e.stopPropagation();
                             if (e.type === 'touchend' || e.type === 'touchcancel') e.preventDefault();
-                            const wasLongPress = isLongPress;
-                            clearTimers();
+                            clearTimeout(holdTimer);
+                            clearInterval(skipInterval);
                             button.classList.remove('long-press-active');
-
-                            if (!wasLongPress) {
-                                seekBy(step);
-                            } else {
-                                audioEl.play().catch(() => {});
-                            }
-                            isLongPress = false;
+                            if (!isLongPress) audioEl.currentTime += step;
+                            else audioEl.play().catch(() => {});
                         };
-
                         button.addEventListener('mousedown', start);
                         button.addEventListener('mouseup', end);
-                        button.addEventListener('mouseleave', () => {
-                            clearTimers();
-                            button.classList.remove('long-press-active');
-                        });
+                        button.addEventListener('mouseleave', end);
                         button.addEventListener('touchstart', start, { passive: false });
                         button.addEventListener('touchend', end, { passive: false });
-                        button.addEventListener('touchcancel', () => {
-                            clearTimers();
-                            button.classList.remove('long-press-active');
-                        }, { passive: false });
-                        button.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            if (suppressNextClick) {
-                                suppressNextClick = false;
-                                e.preventDefault();
-                            }
-                        });
                     }
-
-                    setupSkip(skipBack, false);
-                    setupSkip(skipForward, true);
+                    if (skipBack) setupSkip(skipBack, false);
+                    if (skipForward) setupSkip(skipForward, true);
                 }
             }
+            // ===== آرکائیو امیج =====
             else if (isImageFile && isArchiveDomain) {
-                innerContent.innerHTML = `<div class="fh-media-wrapper"><img src="${originalHref}" class="image-preview" alt="Preview"></div>`;
+                innerContent.innerHTML = `<div class="fh-media-wrapper"><img src="${originalHref}" class="image-preview" alt="Preview" loading="lazy"></div>`;
                 wrapper.appendChild(innerContent);
                 targetCard.appendChild(wrapper);
                 requestAnimationFrame(() => wrapper.classList.add('fh-open'));
                 window.currentActivePlayer = wrapper;
             }
+            // ===== آرکائیو پی ڈی ایف =====
             else if (isArchiveDomain && isPdfFile) {
-                const viewUrl = `https://docs.google.com/gview?url=${encodeURIComponent(originalHref)}&embedded=true`;
-                const readHtml = `<i class="fa-solid fa-book-open"></i><span>مطالعہ</span>`;
-                const closeHtml = `<i class="fa-solid fa-xmark"></i><span>بند کریں</span>`;
-                const loadHtml = `<i class="fa-solid fa-spinner fa-spin"></i><span>لوڈ ہو رہا ہے</span>`;
+                let viewUrl = `https://docs.google.com/gview?url=${encodeURIComponent(originalHref)}&embedded=true`;
+                let readHtml = `<i class="fa-solid fa-book-open"></i><span>مطالعہ</span>`;
+                let closeHtml = `<i class="fa-solid fa-xmark"></i><span>بند کریں</span>`;
+                let loadHtml = `<i class="fa-solid fa-spinner fa-spin"></i><span>لوڈ ہو رہا ہے</span>`;
 
                 innerContent.innerHTML = `
                     <div class="fh-media-wrapper">
                         <div class="fh-pdf-actions">
                             <button type="button" class="fh-action-btn fh-btn-read">${readHtml}</button>
-                            <a href="${originalHref}" download class="fh-action-btn fh-btn-download" target="_blank" rel="noopener noreferrer">
-                                <i class="fa-solid fa-download"></i><span>ڈاؤن لوڈ لنک</span>
+                            <a href="${originalHref}" class="fh-action-btn fh-btn-download" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-cloud-arrow-down"></i><span>ڈاؤن لوڈ لنک</span>
                             </a>
                         </div>
                         <div class="fh-dynamic-iframe-box">
@@ -377,54 +247,29 @@
 
                 wrapper.appendChild(innerContent);
                 targetCard.appendChild(wrapper);
-                requestAnimationFrame(() => wrapper.classList.add('fh-open'));
-                window.currentActivePlayer = wrapper;
 
-                const readBtn = innerContent.querySelector('.fh-btn-read');
-                const downBtn = innerContent.querySelector('.fh-btn-download');
-                const iframeBox = innerContent.querySelector('.fh-dynamic-iframe-box');
-                const iframeInner = innerContent.querySelector('.fh-iframe-inner');
-
-                if (readBtn) {
-                    readBtn.dataset.defaultHtml = readHtml;
-                }
+                let readBtn = innerContent.querySelector('.fh-btn-read');
+                let downBtn = innerContent.querySelector('.fh-btn-download');
+                let iframeInner = innerContent.querySelector('.fh-iframe-inner');
 
                 if (downBtn) {
-                    downBtn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        triggerDirectDownload(originalHref);
-                    });
+                    downBtn.addEventListener('click', (e) => e.stopPropagation());
                 }
 
-                if (readBtn && iframeBox && iframeInner) {
-                    readBtn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-
-                        const isSubOpen = iframeBox.classList.contains('fh-sub-open');
-                        if (isSubOpen) {
-                            iframeBox.classList.remove('fh-sub-open');
-                            this.classList.remove('is-active');
-                            this.innerHTML = readHtml;
-                            setTimeout(() => {
-                                if (!iframeBox.classList.contains('fh-sub-open')) {
-                                    iframeInner.innerHTML = '';
-                                }
-                            }, 360);
-                            return;
-                        }
-
-                        this.innerHTML = loadHtml;
-                        this.classList.add('is-active');
-                        iframeInner.innerHTML = `<iframe src="${viewUrl}" allowfullscreen></iframe>`;
-
-                        requestAnimationFrame(() => {
-                            iframeBox.classList.add('fh-sub-open');
-                        });
-                        this.innerHTML = closeHtml;
-                    });
-                }
+                readBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (wrapper.classList.contains('fh-open')) {
+                        closePlayerSmoothly(wrapper);
+                        this.innerHTML = readHtml;
+                        return;
+                    }
+                    this.innerHTML = loadHtml;
+                    iframeInner.innerHTML = `<iframe src="${viewUrl}" allowfullscreen loading="lazy"></iframe>`;
+                    requestAnimationFrame(() => wrapper.classList.add('fh-open'));
+                    this.innerHTML = closeHtml;
+                    window.currentActivePlayer = wrapper;
+                });
             }
         }
     });
