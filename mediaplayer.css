@@ -1,1 +1,126 @@
+/* =========================================
+   FIKRE HAQ MEDIA PLAYER — RUNTIME CSS
+========================================= */
 
+/* ===== Animations ===== */
+
+@keyframes fh-pulse-animation {
+    0% {
+        box-shadow: 0 0 4px var(--shadow-pink);
+    }
+
+    100% {
+        box-shadow: 0 0 10px var(--shadow-brown);
+    }
+}
+
+@keyframes fh-bar-breathe {
+    0%, 100% {
+        transform: scaleY(1);
+        opacity: .4;
+    }
+
+    50% {
+        transform: scaleY(1.4);
+        opacity: .8;
+    }
+}
+
+@keyframes fh-bar-dance {
+    0% {
+        transform: scaleY(.4);
+    }
+
+    100% {
+        transform: scaleY(1.2);
+    }
+}
+
+@keyframes fh-bar-loading {
+    0% {
+        transform: translateY(-3px);
+        background-color: var(--pink-2);
+    }
+
+    100% {
+        transform: translateY(3px);
+        background-color: var(--brown-1);
+    }
+}
+
+@keyframes fh-capsule-pulse {
+    0% {
+        box-shadow: 0 0 2px var(--shadow-pink);
+    }
+
+    100% {
+        box-shadow: 0 0 8px var(--shadow-brown);
+    }
+}
+
+
+/* ===== Audio Download Button ===== */
+
+.fh-audio-actions {
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.fh-audio-actions .fh-audio-download-btn {
+    flex: 0 1 225px !important;
+    width: 225px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    background: var(--gradient-main) !important;
+    color: var(--cream) !important;
+
+    border: 1px solid var(--brown-2) !important;
+
+    box-shadow: var(--elevated-shadow) !important;
+}
+
+.fh-audio-actions .fh-audio-download-btn i {
+    color: var(--cream) !important;
+}
+
+.fh-audio-actions .fh-audio-download-btn:hover {
+    background: var(--gradient-premium) !important;
+    box-shadow: var(--elevated-hover) !important;
+}
+
+
+/* ===== Media Preview ===== */
+
+.fh-iframe-inner.fh-type-image {
+    height: 360px !important;
+}
+
+.fh-iframe-container-video iframe {
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    border: 0 !important;
+}
+
+
+/* ===== Direct Video Player ===== */
+
+.fh-media-wrapper .fh-inline-video {
+    display: block;
+
+    width: 100%;
+
+    border-radius: 12px;
+}
+
+
+/* ===== Focus Accessibility ===== */
+
+.fh-skip-btn:focus-visible,
+.fh-action-btn:focus-visible {
+    outline: 2px solid var(--brown-2) !important;
+    outline-offset: 3px !important;
+}
