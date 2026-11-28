@@ -1,7 +1,8 @@
+/* ===== میڈیا پلیئر ڈراپ ڈاؤن اور بنیادی ڈھانچہ ===== */
 .fh-card-player-dropdown {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.36s var(--ease-smooth), margin-top 0.36s var(--ease-smooth);
+    transition: grid-template-rows 0.4s var(--ease-smooth);
     width: 100%;
     margin-top: 0;
     contain: layout style paint;
@@ -9,50 +10,50 @@
 
 .fh-card-player-dropdown.fh-open {
     grid-template-rows: 1fr;
-    margin-top: 14px;
+    margin-top: 12px;
 }
 
 .fh-dropdown-inner {
     overflow: hidden;
-    background: var(--cream);
-    border: 1px solid rgba(212, 165, 116, 0.45);
-    border-radius: 16px;
-    box-shadow: var(--elevated-shadow), var(--top-highlight);
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1.5px solid var(--pink-3);
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--elevated-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .fh-media-wrapper {
-    padding: 16px !important;
+    padding: 20px !important;
     width: 100% !important;
     box-sizing: border-box !important;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
 }
 
-/* --- آڈیو پلیئر (آڈیو بار سب سے اوپر، اسکیپ بٹن درمیان میں، ڈاؤن لوڈ بٹن سب سے نیچے) --- */
-.fh-audio-player-card {
-    width: 100%;
+/* ===== پروفیشنل آڈیو پلیئر لے آؤٹ ===== */
+.fh-audio-pro-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    background: linear-gradient(180deg, rgba(251, 244, 236, 0.95) 0%, rgba(245, 230, 211, 0.72) 100%);
-    border: 1px solid rgba(212, 165, 116, 0.42);
-    border-radius: 14px;
-    padding: 14px;
-    box-sizing: border-box;
-    box-shadow: var(--top-highlight), 0 6px 16px -4px var(--shadow-pink);
+    gap: 18px;
+    width: 100%;
 }
 
 .fh-inline-audio {
     width: 100%;
-    height: 42px;
+    height: 46px;
     outline: none;
-    border-radius: 50px;
-    background: var(--pink-1);
-    border: 1px solid rgba(212, 165, 116, 0.5);
-    box-shadow: inset 0 1px 3px var(--shadow-pink);
+    border-radius: 14px;
+    background: var(--cream);
+    border: 1px solid var(--pink-3);
+    box-shadow: var(--top-highlight);
+    transition: box-shadow 0.3s var(--ease-smooth);
+}
+
+.fh-inline-audio:hover {
+    box-shadow: var(--elevated-shadow);
 }
 
 .fh-controls {
@@ -60,17 +61,17 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 14px !important;
+    gap: 20px !important;
     width: 100%;
+    margin-top: 4px;
 }
 
 .fh-skip-btn {
     background: var(--gradient-soft);
-    border: 1px solid rgba(184, 134, 107, 0.5);
+    border: 1px solid var(--pink-3);
     border-radius: 50px;
-    padding: 0 16px;
-    height: 38px;
-    font-size: 13px;
+    padding: 10px 22px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--brown-3);
     cursor: pointer;
@@ -78,21 +79,27 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    transition: transform 0.24s var(--ease-smooth), background 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth), color 0.24s var(--ease-smooth);
-    box-shadow: 0 4px 10px -2px var(--shadow-pink), var(--top-highlight);
+    gap: 8px;
+    transition: all 0.3s var(--ease-smooth);
+    box-shadow: 0 4px 10px var(--shadow-pink);
 }
 
 .fh-skip-btn i {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--brown-2);
+    transition: color 0.3s var(--ease-smooth);
 }
 
 .fh-skip-btn:hover {
-    background: var(--gradient-premium);
-    color: var(--dark);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 16px -4px var(--shadow-pink), var(--top-highlight);
+    background: var(--gradient-main);
+    color: #fff;
+    border-color: var(--brown-2);
+    transform: translateY(-2px);
+    box-shadow: var(--elevated-hover);
+}
+
+.fh-skip-btn:hover i {
+    color: #fff;
 }
 
 .fh-skip-btn:active {
@@ -106,27 +113,23 @@
     animation: fh-pulse-animation 0.8s infinite alternate;
 }
 
-.fh-skip-btn.long-press-active i {
-    color: #fff;
-}
-
-/* --- کیپسول لوڈر --- */
+/* ===== کیپسول لوڈر ===== */
 .fh-capsule-loader {
-    width: 62px;
+    width: 68px;
     height: 34px;
     background: var(--cream);
-    border: 1px solid rgba(184, 134, 107, 0.55);
+    border: 1.5px solid var(--pink-3);
     border-radius: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    box-shadow: inset 0 1px 2px var(--shadow-pink), var(--top-highlight);
+    box-shadow: var(--top-highlight);
 }
 
 .fh-capsule-loader .fh-bar {
     width: 4px;
-    height: 11px;
+    height: 12px;
     background-color: var(--brown-2);
     border-radius: 50px;
     transform-origin: center;
@@ -135,16 +138,15 @@
 
 .fh-capsule-loader.fh-playing .fh-bar {
     animation: fh-bar-dance 0.45s infinite ease-in-out alternate;
-    background-color: var(--brown-3);
 }
 
-.fh-capsule-loader.fh-playing .fh-bar:nth-child(1) { animation-delay: 0.1s; height: 16px; }
-.fh-capsule-loader.fh-playing .fh-bar:nth-child(2) { animation-delay: 0.3s; height: 21px; }
-.fh-capsule-loader.fh-playing .fh-bar:nth-child(3) { animation-delay: 0s; height: 13px; }
+.fh-capsule-loader.fh-playing .fh-bar:nth-child(1) { animation-delay: 0.1s; height: 18px; }
+.fh-capsule-loader.fh-playing .fh-bar:nth-child(2) { animation-delay: 0.3s; height: 22px; }
+.fh-capsule-loader.fh-playing .fh-bar:nth-child(3) { animation-delay: 0s; height: 14px; }
 
 .fh-capsule-loader.fh-loading {
-    background: var(--pink-1);
-    border-color: var(--pink-3);
+    background: rgba(184, 134, 107, 0.1);
+    border-color: var(--pink-2);
     animation: fh-capsule-pulse 0.8s infinite alternate ease-in-out;
 }
 
@@ -155,65 +157,19 @@
     animation: fh-bar-loading 0.5s infinite ease-in-out alternate;
 }
 
-/* --- آڈیو ڈاؤن لوڈ بٹن (سب سے نیچے، کم چوڑائی، واضح اور الگ رنگ) --- */
-.fh-audio-download-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin-top: 2px;
-}
-
-.fh-audio-download-btn {
-    width: auto !important;
-    min-width: 158px;
-    max-width: 220px;
-    height: 38px !important;
-    padding: 0 20px !important;
-    border-radius: 50px !important;
-    text-decoration: none !important;
-    background: var(--gradient-main) !important;
-    color: #FFFBF5 !important;
-    border: 1px solid var(--brown-3) !important;
-    font-size: 13.5px !important;
-    font-weight: 700 !important;
-    font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    cursor: pointer;
-    box-shadow: 0 6px 14px -3px var(--shadow-brown), var(--top-highlight) !important;
-    transition: transform 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth), filter 0.24s var(--ease-smooth) !important;
-}
-
-.fh-audio-download-btn i {
-    font-size: 13px;
-    color: #FFFBF5;
-}
-
-.fh-audio-download-btn:hover {
-    transform: translateY(-1.5px);
-    box-shadow: 0 12px 20px -4px var(--shadow-brown), var(--top-highlight) !important;
-    filter: brightness(1.05);
-}
-
-.fh-audio-download-btn:active {
-    transform: scale(0.96);
-}
-
-/* --- دستاویزات / گوگل ڈرائیو / آرکائیو ایکشن بٹنز --- */
+/* ===== ایکشن بٹنز (PDF / Audio Download) ===== */
 .fh-pdf-actions {
     display: flex !important;
     width: 100% !important;
-    gap: 10px !important;
+    gap: 14px !important;
+    margin-bottom: 16px !important;
 }
 
 .fh-action-btn {
     flex: 1 !important;
-    height: 42px !important;
-    padding: 0 16px !important;
-    font-size: 14px !important;
+    height: 46px !important;
+    padding: 0 20px !important;
+    font-size: 15px !important;
     gap: 8px !important;
     border-radius: 50px !important;
     text-decoration: none !important;
@@ -223,67 +179,57 @@
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    transition: transform 0.24s var(--ease-smooth), background 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth), color 0.24s var(--ease-smooth) !important;
+    transition: all 0.3s var(--ease-smooth) !important;
     border: 1px solid transparent !important;
-}
-
-.fh-action-btn i {
-    font-size: 14px;
-    line-height: 1;
 }
 
 .fh-btn-read {
     background: var(--gradient-soft) !important;
     color: var(--brown-3) !important;
-    border-color: rgba(184, 134, 107, 0.55) !important;
-    box-shadow: 0 4px 12px -2px var(--shadow-pink), var(--top-highlight) !important;
+    border-color: var(--pink-3) !important;
+    box-shadow: 0 4px 10px var(--shadow-pink) !important;
 }
 
-.fh-btn-read:hover,
-.fh-btn-read.is-active {
-    background: var(--gradient-premium) !important;
-    color: var(--dark) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 10px 20px -4px var(--shadow-pink), var(--top-highlight) !important;
-}
-
-.fh-btn-download {
+.fh-btn-read:hover {
     background: var(--gradient-main) !important;
-    color: #FFFBF5 !important;
-    border-color: var(--brown-3) !important;
-    box-shadow: 0 6px 14px -3px var(--shadow-brown), var(--top-highlight) !important;
+    color: #fff !important;
+    border-color: var(--brown-2) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--elevated-hover) !important;
 }
 
-.fh-btn-download:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 12px 24px -4px var(--shadow-brown), var(--top-highlight) !important;
-    filter: brightness(1.04);
+/* پروفیشنل ڈاؤن لوڈ بٹن (چوڑائی کنٹرولڈ اور رنگ واضح) */
+.fh-btn-download, .fh-audio-download-btn {
+    background: var(--gradient-main) !important;
+    color: #fff !important;
+    border: 1px solid var(--brown-2) !important;
+    box-shadow: var(--elevated-shadow) !important;
+    max-width: 260px !important; /* چوڑائی کم کی گئی */
+    width: 100% !important;
+    margin-top: 8px !important;
 }
 
-/* --- ڈائنامک ڈراپ ڈاؤن باکس (مطالعہ / پریویو) --- */
+.fh-btn-download:hover, .fh-audio-download-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--elevated-hover) !important;
+    filter: brightness(1.08) !important;
+}
+
+/* ===== ڈائنامک آئی فریم ڈراپ ڈاؤن ===== */
 .fh-dynamic-iframe-box {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.36s var(--ease-smooth), margin-top 0.36s var(--ease-smooth);
     overflow: hidden;
     min-height: 0;
     width: 100%;
-    margin-top: 0;
-}
-
-.fh-dynamic-iframe-box.fh-sub-open {
-    grid-template-rows: 1fr;
-    margin-top: 4px;
+    border-radius: 12px;
 }
 
 .fh-iframe-inner {
-    overflow: hidden;
-    min-height: 0;
     width: 100% !important;
-    border: 1px solid rgba(212, 165, 116, 0.5) !important;
+    border: 1px solid var(--pink-3) !important;
     border-radius: 12px !important;
+    overflow: hidden !important;
     background: #fff;
-    box-shadow: var(--elevated-shadow);
+    box-shadow: var(--top-highlight);
 }
 
 .fh-iframe-inner iframe {
@@ -293,17 +239,15 @@
     display: block !important;
 }
 
-.fh-iframe-inner.fh-type-pdf,
-.fh-iframe-inner.fh-type-document {
+.fh-iframe-inner.fh-type-pdf, .fh-iframe-inner.fh-type-document {
     height: 480px !important;
 }
 
 .fh-iframe-inner.fh-type-audio {
-    height: 90px !important;
+    height: 75px !important;
 }
 
-.fh-iframe-inner.fh-type-video,
-.fh-iframe-container-video {
+.fh-iframe-inner.fh-type-video, .fh-iframe-container-video {
     width: 100% !important;
     aspect-ratio: 16 / 9 !important;
     border-radius: 12px !important;
@@ -311,36 +255,31 @@
     box-shadow: var(--elevated-shadow);
 }
 
-.fh-iframe-inner.fh-type-image,
-.image-preview {
+.fh-iframe-inner.fh-type-image, .image-preview {
     width: 100% !important;
-    max-height: 520px;
-    object-fit: contain;
     border-radius: 12px !important;
     box-shadow: var(--elevated-shadow);
+    border: 1px solid var(--pink-3);
 }
 
-@keyframes fh-pulse-animation {
-    0% { box-shadow: 0 0 4px var(--shadow-pink); }
-    100% { box-shadow: 0 0 12px var(--shadow-brown); }
+/* ===== اینیمیشنز ===== */
+@keyframes fh-pulse-animation { 
+    0% { box-shadow: 0 0 4px rgba(184,134,107,0.2); } 
+    100% { box-shadow: 0 0 12px rgba(184,134,107,0.5); } 
 }
-
-@keyframes fh-bar-breathe {
-    0%, 100% { transform: scaleY(1); opacity: 0.45; }
-    50% { transform: scaleY(1.4); opacity: 0.9; }
+@keyframes fh-bar-breathe { 
+    0%, 100% { transform: scaleY(1); opacity: 0.4; } 
+    50% { transform: scaleY(1.4); opacity: 0.8; } 
 }
-
-@keyframes fh-bar-dance {
-    0% { transform: scaleY(0.45); }
-    100% { transform: scaleY(1.25); }
+@keyframes fh-bar-dance { 
+    0% { transform: scaleY(0.4); } 
+    100% { transform: scaleY(1.2); } 
 }
-
-@keyframes fh-bar-loading {
-    0% { transform: translateY(-3px); background-color: var(--brown-1); }
-    100% { transform: translateY(3px); background-color: var(--brown-3); }
+@keyframes fh-bar-loading { 
+    0% { transform: translateY(-3px); background-color: rgba(184,134,107,0.2); } 
+    100% { transform: translateY(3px); background-color: rgba(184,134,107,0.6); } 
 }
-
-@keyframes fh-capsule-pulse {
-    0% { box-shadow: 0 0 2px var(--shadow-pink); }
-    100% { box-shadow: 0 0 9px var(--shadow-pink); }
+@keyframes fh-capsule-pulse { 
+    0% { box-shadow: 0 0 2px rgba(184, 134, 107, 0.1); } 
+    100% { box-shadow: 0 0 10px rgba(184, 134, 107, 0.3); } 
 }
