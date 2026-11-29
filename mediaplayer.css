@@ -231,49 +231,17 @@
 }
 
 /* ===== Audio Element & Skip Controls ===== */
-/* ===== Audio Bar Original State & Cream Download Button ===== */
 
 .fh-inline-audio {
     width: 100%;
-    max-width: 100%;
-    height: auto;
-    min-height: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    height: 44px;
+    border-radius: 12px;
     accent-color: var(--brown-2);
-}
-
-.fh-audio-actions .fh-audio-download-btn {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: 138px !important;
-    max-width: 100% !important;
-    height: 36px !important;
-    padding: 0 18px !important;
-    gap: 6px !important;
-    font-size: 0.84rem !important;
-    border-radius: 999px !important;
-    background: var(--gradient-main) !important;
-    color: var(--cream) !important;
-    border: 1px solid var(--brown-3) !important;
-    box-shadow: var(--elevated-shadow) !important;
-}
-
-.fh-audio-actions .fh-audio-download-btn i,
-.fh-audio-actions .fh-audio-download-btn span {
-    color: var(--cream) !important;
-}
-
-.fh-audio-actions .fh-audio-download-btn:hover {
-    background: var(--gradient-premium) !important;
-    color: var(--cream) !important;
-    box-shadow: var(--elevated-hover) !important;
-}
-
-.fh-audio-actions .fh-audio-download-btn:hover i,
-.fh-audio-actions .fh-audio-download-btn:hover span {
-    color: var(--cream) !important;
+    background-color: var(--cream);
+    box-shadow:
+        var(--top-highlight),
+        0 4px 12px var(--shadow-pink);
+    outline: none;
 }
 
 .fh-controls {
