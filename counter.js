@@ -8,8 +8,7 @@ import {
     push,
     remove,
     onDisconnect,
-    update,
-    get
+    update
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const FH_IDS = Object.freeze({
@@ -39,14 +38,15 @@ const FH_IDS = Object.freeze({
     cacheTotalViews: "fhpage_rtdb_views_total_v1",
     cachePageViewsPrefix: "fhpage_rtdb_views_page_v1_",
     cachePwaInstalls: "fhpage_rtdb_pwa_installs_v1",
-    cachePwaActive: "fhpage_rtdb_pwa_active_v1"
+    cachePwaActive: "fhpage_rtdb_pwa_active_v1",
+    cacheDeviceCountedPrefix: "fh_pwa_device_counted_"
 });
 
 const PWA_PATHS = Object.freeze({
     installsTotal: "pwa/installs_count",
     installLogs: "pwa/install_events",
     devices: "pwa/devices",
-    activeWindowMs: 30 * 24 * 60 * 60 * 1000 // 30 دن کے اندر فعال آلہ ایکٹو شمار ہوگا
+    activeWindowMs: 30 * 24 * 60 * 60 * 1000
 });
 
 const firebaseConfig = {
@@ -62,9 +62,6 @@ const firebaseConfig = {
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getDatabase(app);
-
-const pendingInstallQueue = new Set();
-let pwaListenersReady = false;
 
 function sanitizeKey(str) {
     return String(str || "")
@@ -190,93 +187,78 @@ function subscribePwaActiveUsers(uiEl, cacheKey = null) {
     );
 }
 
-// کسی آلے کو صرف ایک بار انسٹالز میں گننے اور ایکٹو میں اپڈیٹ کرنے کا فنکشن
-async function recordPwaInstallOnce(deviceId, source = "install") {
+function recordPwaInstallAndActive(deviceId, source = "install") {
     const safeDeviceId = sanitizeKey(deviceId || "unknown_device") || "unknown_device";
     const now = Date.now();
     const devRef = ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`);
+    const localCountKey = FH_IDS.cacheDeviceCountedPrefix + safeDeviceId;
 
+    let alreadyCountedLocally = false;
     try {
-        const snap = await get(devRef);
-        const existing = snap.exists() ? snap.val() : null;
-        const alreadyCounted = existing && existing.countedInstall === true;
+        alreadyCountedLocally = localStorage.getItem(localCountKey) === "1";
+    } catch (_) {}
 
-        await update(devRef, {
-            installed: true,
-            countedInstall: true,
-            installedAt: existing && typeof existing.installedAt === "number" ? existing.installedAt : now,
-            lastSeen: now,
-            lastPage: getPageKey(),
-            platform: navigator.platform || "unknown"
-        });
+    update(devRef, {
+        installed: true,
+        lastSeen: now,
+        lastPage: getPageKey(),
+        platform: navigator.platform || "unknown"
+    }).catch((err) => {
+        console.error("[FH Counter] PWA device update failed:", err);
+    });
 
-        if (!alreadyCounted) {
-            await Promise.allSettled([
-                incrementDbPath(PWA_PATHS.installsTotal),
-                set(push(ref(db, PWA_PATHS.installLogs)), {
-                    deviceId: safeDeviceId,
-                    source,
-                    installedAt: now,
-                    page: getPageKey()
-                })
-            ]);
-        }
-    } catch (err) {
-        console.error("[FH Counter] PWA install tracking failed:", err);
+    if (!alreadyCountedLocally) {
+        try {
+            localStorage.setItem(localCountKey, "1");
+        } catch (_) {}
+
+        incrementDbPath(PWA_PATHS.installsTotal);
+        set(push(ref(db, PWA_PATHS.installLogs)), {
+            deviceId: safeDeviceId,
+            source,
+            installedAt: now,
+            page: getPageKey()
+        }).catch(() => {});
     }
 }
 
-function recordPwaDeviceHeartbeat(deviceId) {
+function recordPwaHeartbeatOnly(deviceId) {
     const safeDeviceId = sanitizeKey(deviceId || "unknown_device") || "unknown_device";
     const now = Date.now();
 
-    return update(ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`), {
+    update(ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`), {
         installed: true,
         lastSeen: now,
         lastPage: getPageKey()
     }).catch((err) => {
-        console.error("[FH Counter] PWA device heartbeat failed:", err);
+        console.error("[FH Counter] PWA heartbeat failed:", err);
     });
 }
 
-function isRunningInAppMode() {
+function isAppStandaloneNow() {
     try {
         return (
             window.matchMedia("(display-mode: standalone)").matches ||
             window.matchMedia("(display-mode: fullscreen)").matches ||
-            window.matchMedia("(display-mode: minimal-ui)").matches ||
-            window.navigator.standalone === true ||
-            document.referrer.startsWith("android-app://")
+            window.navigator.standalone === true
         );
     } catch (_) {
         return false;
     }
 }
 
-function bindPwaTrackingListeners() {
-    if (pwaListenersReady) return;
-    pwaListenersReady = true;
-
+function bindPwaTracking() {
     window.addEventListener("fh:pwa-install-recorded", (event) => {
-        const deviceId = event && event.detail ? event.detail.deviceId : "";
-        recordPwaInstallOnce(deviceId, "install_event");
+        const detail = event && event.detail ? event.detail : {};
+        recordPwaInstallAndActive(detail.deviceId, detail.source || "install");
     });
 
     window.addEventListener("fh:pwa-heartbeat", (event) => {
-        const deviceId = event && event.detail ? event.detail.deviceId : "";
-        if (isRunningInAppMode()) {
-            recordPwaInstallOnce(deviceId, "app_open");
-        } else {
-            recordPwaDeviceHeartbeat(deviceId);
-        }
+        const detail = event && event.detail ? event.detail : {};
+        recordPwaHeartbeatOnly(detail.deviceId);
     });
 
-    for (const queuedId of pendingInstallQueue) {
-        recordPwaInstallOnce(queuedId, "queued_install");
-    }
-    pendingInstallQueue.clear();
-
-    if (isRunningInAppMode()) {
+    if (isAppStandaloneNow()) {
         let devId = "";
         try {
             devId = localStorage.getItem("fh_pwa_device_id_v1") || "";
@@ -286,15 +268,9 @@ function bindPwaTrackingListeners() {
             }
             localStorage.setItem("fh_pwa_installed_v1", "1");
         } catch (_) {}
-        recordPwaInstallOnce(devId || "app_device", "first_app_open");
+        recordPwaInstallAndActive(devId || "standalone_device", "standalone_open");
     }
 }
-
-window.addEventListener("fh:pwa-install-recorded", (event) => {
-    if (!pwaListenersReady && event && event.detail && event.detail.deviceId) {
-        pendingInstallQueue.add(event.detail.deviceId);
-    }
-});
 
 function setupPresence(pageKey) {
     const connectedRef = ref(db, ".info/connected");
@@ -401,21 +377,20 @@ async function runCounters() {
 
     subscribeLiveCount(PWA_PATHS.installsTotal, pwaInstallsEl, pwaInstallsCacheKey);
     subscribePwaActiveUsers(pwaActiveEl, pwaActiveCacheKey);
-    bindPwaTrackingListeners();
 
     subscribeLivePresenceCount("presence/site", liveTotalEl);
     subscribeLivePresenceCount(`presence/pages/${pageKey}`, livePageEl);
     setupPresence(pageKey);
 }
 
-function initDeferred() {
+function initAll() {
     syncFooter();
-    bindPwaTrackingListeners();
+    bindPwaTracking();
     runCounters();
 }
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDeferred, { once: true });
+    document.addEventListener("DOMContentLoaded", initAll, { once: true });
 } else {
-    initDeferred();
+    initAll();
 }
