@@ -276,6 +276,15 @@
     color: var(--cream) !important;
 }
 
+.fh-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 4px 0;
+    direction: ltr;
+}
+
 .fh-skip-btn {
     display: inline-flex;
     align-items: center;
