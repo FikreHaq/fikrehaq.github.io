@@ -353,20 +353,20 @@ footer {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  z-index: 9999;
+  z-index: 99999;
   max-width: 370px;
   width: calc(100% - 40px);
+  display: none;
   opacity: 0;
   transform: translateY(18px);
-  pointer-events: none;
   transition: opacity 0.3s ease, transform 0.3s ease;
   font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
 }
 
 .fh-install-popup.is-visible {
+  display: block;
   opacity: 1;
   transform: translateY(0);
-  pointer-events: auto;
 }
 
 .fh-install-popup-card {
