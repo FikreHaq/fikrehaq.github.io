@@ -8,7 +8,8 @@ import {
     push,
     remove,
     onDisconnect,
-    update
+    update,
+    get
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const FH_IDS = Object.freeze({
@@ -62,8 +63,11 @@ const firebaseConfig = {
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
+const pendingInstallQueue = new Set();
+let pwaListenersReady = false;
+
 function sanitizeKey(str) {
-    return str
+    return String(str || "")
         .replace(/[\/\-.#$\[\]]+/g, "_")
         .replace(/_+/g, "_")
         .replace(/^_|_$/g, "");
@@ -186,24 +190,40 @@ function subscribePwaActiveUsers(uiEl, cacheKey = null) {
     );
 }
 
-function recordPwaInstall(deviceId) {
+// کسی آلے کو صرف ایک بار انسٹالز میں گننے اور ایکٹو میں اپڈیٹ کرنے کا فنکشن
+async function recordPwaInstallOnce(deviceId, source = "install") {
     const safeDeviceId = sanitizeKey(deviceId || "unknown_device") || "unknown_device";
     const now = Date.now();
+    const devRef = ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`);
 
-    return Promise.allSettled([
-        incrementDbPath(PWA_PATHS.installsTotal),
-        set(push(ref(db, PWA_PATHS.installLogs)), {
-            deviceId: safeDeviceId,
-            installedAt: now,
-            page: getPageKey()
-        }),
-        update(ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`), {
+    try {
+        const snap = await get(devRef);
+        const existing = snap.exists() ? snap.val() : null;
+        const alreadyCounted = existing && existing.countedInstall === true;
+
+        await update(devRef, {
             installed: true,
-            installedAt: now,
+            countedInstall: true,
+            installedAt: existing && typeof existing.installedAt === "number" ? existing.installedAt : now,
             lastSeen: now,
+            lastPage: getPageKey(),
             platform: navigator.platform || "unknown"
-        })
-    ]);
+        });
+
+        if (!alreadyCounted) {
+            await Promise.allSettled([
+                incrementDbPath(PWA_PATHS.installsTotal),
+                set(push(ref(db, PWA_PATHS.installLogs)), {
+                    deviceId: safeDeviceId,
+                    source,
+                    installedAt: now,
+                    page: getPageKey()
+                })
+            ]);
+        }
+    } catch (err) {
+        console.error("[FH Counter] PWA install tracking failed:", err);
+    }
 }
 
 function recordPwaDeviceHeartbeat(deviceId) {
@@ -219,31 +239,62 @@ function recordPwaDeviceHeartbeat(deviceId) {
     });
 }
 
+function isRunningInAppMode() {
+    try {
+        return (
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.matchMedia("(display-mode: fullscreen)").matches ||
+            window.matchMedia("(display-mode: minimal-ui)").matches ||
+            window.navigator.standalone === true ||
+            document.referrer.startsWith("android-app://")
+        );
+    } catch (_) {
+        return false;
+    }
+}
+
 function bindPwaTrackingListeners() {
+    if (pwaListenersReady) return;
+    pwaListenersReady = true;
+
     window.addEventListener("fh:pwa-install-recorded", (event) => {
         const deviceId = event && event.detail ? event.detail.deviceId : "";
-        recordPwaInstall(deviceId);
+        recordPwaInstallOnce(deviceId, "install_event");
     });
 
     window.addEventListener("fh:pwa-heartbeat", (event) => {
         const deviceId = event && event.detail ? event.detail.deviceId : "";
-        recordPwaDeviceHeartbeat(deviceId);
+        if (isRunningInAppMode()) {
+            recordPwaInstallOnce(deviceId, "app_open");
+        } else {
+            recordPwaDeviceHeartbeat(deviceId);
+        }
     });
 
-    const isStandalone =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.matchMedia("(display-mode: fullscreen)").matches ||
-        window.navigator.standalone === true;
+    for (const queuedId of pendingInstallQueue) {
+        recordPwaInstallOnce(queuedId, "queued_install");
+    }
+    pendingInstallQueue.clear();
 
-    if (isStandalone) {
+    if (isRunningInAppMode()) {
+        let devId = "";
         try {
-            const existingDevId = localStorage.getItem("fh_pwa_device_id_v1");
-            if (existingDevId) {
-                recordPwaDeviceHeartbeat(existingDevId);
+            devId = localStorage.getItem("fh_pwa_device_id_v1") || "";
+            if (!devId) {
+                devId = "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem("fh_pwa_device_id_v1", devId);
             }
+            localStorage.setItem("fh_pwa_installed_v1", "1");
         } catch (_) {}
+        recordPwaInstallOnce(devId || "app_device", "first_app_open");
     }
 }
+
+window.addEventListener("fh:pwa-install-recorded", (event) => {
+    if (!pwaListenersReady && event && event.detail && event.detail.deviceId) {
+        pendingInstallQueue.add(event.detail.deviceId);
+    }
+});
 
 function setupPresence(pageKey) {
     const connectedRef = ref(db, ".info/connected");
@@ -318,7 +369,6 @@ async function runCounters() {
     const pwaInstallsEl = document.getElementById(FH_IDS.pwaInstalls);
     const pwaActiveEl = document.getElementById(FH_IDS.pwaActiveUsers);
 
-    // 1. کیش شدہ قدریں فوری دکھائیں
     const cachedTotalVisits = parseInt(localStorage.getItem(totalVisitsCacheKey) || "", 10);
     const cachedPageVisits = parseInt(localStorage.getItem(pageVisitsCacheKey) || "", 10);
     const cachedTotalViews = parseInt(localStorage.getItem(totalViewsCacheKey) || "", 10);
@@ -333,7 +383,6 @@ async function runCounters() {
     if (!Number.isNaN(cachedPwaInstalls)) updateUI(pwaInstallsEl, null, cachedPwaInstalls);
     if (!Number.isNaN(cachedPwaActive)) updateUI(pwaActiveEl, null, cachedPwaActive);
 
-    // 2. پہلے گنتی بڑھائیں
     const writes = [];
     if (!sessionStorage.getItem(sessionKey)) {
         sessionStorage.setItem(sessionKey, "1");
@@ -345,7 +394,6 @@ async function runCounters() {
 
     await Promise.allSettled(writes);
 
-    // 3. لائیو اپ ڈیٹس اور PWA ٹریکنگ شروع کریں
     subscribeLiveCount("total", totalVisitsEl, totalVisitsCacheKey);
     subscribeLiveCount(pageKey, pageVisitsEl, pageVisitsCacheKey);
     subscribeLiveCount("views_total", totalViewsEl, totalViewsCacheKey);
@@ -362,10 +410,8 @@ async function runCounters() {
 
 function initDeferred() {
     syncFooter();
-    const runner = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
-    runner(() => {
-        runCounters();
-    });
+    bindPwaTrackingListeners();
+    runCounters();
 }
 
 if (document.readyState === "loading") {
