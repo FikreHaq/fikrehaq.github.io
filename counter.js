@@ -7,8 +7,7 @@ import {
     set,
     push,
     remove,
-    onDisconnect,
-    update
+    onDisconnect
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const FH_IDS = Object.freeze({
@@ -27,26 +26,12 @@ const FH_IDS = Object.freeze({
     liveTotal: "fhpage-live-total-count",
     livePage: "fhpage-live-page-count",
 
-    // PWA انسٹال اور ایکٹو ایپ صارفین
-    pwaInstalls: "fh-pwa-installs-count",
-    pwaActiveUsers: "fh-pwa-active-count",
-
     copyrightYear: "fhpage-copyright-year-val",
 
     cacheTotalVisits: "fhpage_rtdb_total_v4",
     cachePageVisitsPrefix: "fhpage_rtdb_page_v4_",
     cacheTotalViews: "fhpage_rtdb_views_total_v1",
-    cachePageViewsPrefix: "fhpage_rtdb_views_page_v1_",
-    cachePwaInstalls: "fhpage_rtdb_pwa_installs_v1",
-    cachePwaActive: "fhpage_rtdb_pwa_active_v1",
-    cacheDeviceCountedPrefix: "fh_pwa_device_counted_"
-});
-
-const PWA_PATHS = Object.freeze({
-    installsTotal: "pwa/installs_count",
-    installLogs: "pwa/install_events",
-    devices: "pwa/devices",
-    activeWindowMs: 30 * 24 * 60 * 60 * 1000
+    cachePageViewsPrefix: "fhpage_rtdb_views_page_v1_"
 });
 
 const firebaseConfig = {
@@ -64,7 +49,7 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 function sanitizeKey(str) {
-    return String(str || "")
+    return str
         .replace(/[\/\-.#$\[\]]+/g, "_")
         .replace(/_+/g, "_")
         .replace(/^_|_$/g, "");
@@ -79,17 +64,20 @@ function getPageKey() {
         return "index";
     }
 
+    // اگر پاتھ کا آخری حصہ بذاتِ خود index یا index.html ہے
     if (/(?:^|\/)index(?:\.html)?$/i.test(trimmed)) {
         const folderPart = trimmed.replace(/(?:^|\/)index(?:\.html)?$/i, "");
         const cleanFolder = sanitizeKey(folderPart);
         return cleanFolder ? `${cleanFolder}_index` : "index";
     }
 
+    // اگر پاتھ کے آخر میں .html ہے (مثلاً /hk/g.html) تو صرف .html ہٹا کر سادہ key بنائیں
     if (/\.html$/i.test(trimmed)) {
         const withoutHtml = trimmed.replace(/\.html$/i, "");
         return sanitizeKey(withoutHtml) || "index";
     }
 
+    // اگر آخر میں slash ہے (مثلاً /bs/) یا نہ index ہے نہ .html (مثلاً /bs) تو انڈیکس والی key بنائیں
     const cleanDir = sanitizeKey(trimmed);
     if (!cleanDir) {
         return "index";
@@ -161,117 +149,6 @@ function subscribeLivePresenceCount(presencePath, uiEl) {
     );
 }
 
-function subscribePwaActiveUsers(uiEl, cacheKey = null) {
-    if (!uiEl) return;
-    onValue(
-        ref(db, PWA_PATHS.devices),
-        (snapshot) => {
-            const data = snapshot.val();
-            let activeCount = 0;
-            const now = Date.now();
-
-            if (data && typeof data === "object") {
-                activeCount = Object.values(data).filter((dev) => {
-                    if (!dev || typeof dev !== "object") return false;
-                    const lastSeen = typeof dev.lastSeen === "number" ? dev.lastSeen : 0;
-                    const isInstalled = dev.installed !== false;
-                    return isInstalled && lastSeen > 0 && now - lastSeen <= PWA_PATHS.activeWindowMs;
-                }).length;
-            }
-
-            updateUI(uiEl, cacheKey, activeCount);
-        },
-        (err) => {
-            console.error("[FH Counter] PWA active users read failed:", err);
-        }
-    );
-}
-
-function recordPwaInstallAndActive(deviceId, source = "install") {
-    const safeDeviceId = sanitizeKey(deviceId || "unknown_device") || "unknown_device";
-    const now = Date.now();
-    const devRef = ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`);
-    const localCountKey = FH_IDS.cacheDeviceCountedPrefix + safeDeviceId;
-
-    let alreadyCountedLocally = false;
-    try {
-        alreadyCountedLocally = localStorage.getItem(localCountKey) === "1";
-    } catch (_) {}
-
-    update(devRef, {
-        installed: true,
-        lastSeen: now,
-        lastPage: getPageKey(),
-        platform: navigator.platform || "unknown"
-    }).catch((err) => {
-        console.error("[FH Counter] PWA device update failed:", err);
-    });
-
-    if (!alreadyCountedLocally) {
-        try {
-            localStorage.setItem(localCountKey, "1");
-        } catch (_) {}
-
-        incrementDbPath(PWA_PATHS.installsTotal);
-        set(push(ref(db, PWA_PATHS.installLogs)), {
-            deviceId: safeDeviceId,
-            source,
-            installedAt: now,
-            page: getPageKey()
-        }).catch(() => {});
-    }
-}
-
-function recordPwaHeartbeatOnly(deviceId) {
-    const safeDeviceId = sanitizeKey(deviceId || "unknown_device") || "unknown_device";
-    const now = Date.now();
-
-    update(ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`), {
-        installed: true,
-        lastSeen: now,
-        lastPage: getPageKey()
-    }).catch((err) => {
-        console.error("[FH Counter] PWA heartbeat failed:", err);
-    });
-}
-
-function isAppStandaloneNow() {
-    try {
-        return (
-            window.matchMedia("(display-mode: standalone)").matches ||
-            window.matchMedia("(display-mode: fullscreen)").matches ||
-            window.navigator.standalone === true
-        );
-    } catch (_) {
-        return false;
-    }
-}
-
-function bindPwaTracking() {
-    window.addEventListener("fh:pwa-install-recorded", (event) => {
-        const detail = event && event.detail ? event.detail : {};
-        recordPwaInstallAndActive(detail.deviceId, detail.source || "install");
-    });
-
-    window.addEventListener("fh:pwa-heartbeat", (event) => {
-        const detail = event && event.detail ? event.detail : {};
-        recordPwaHeartbeatOnly(detail.deviceId);
-    });
-
-    if (isAppStandaloneNow()) {
-        let devId = "";
-        try {
-            devId = localStorage.getItem("fh_pwa_device_id_v1") || "";
-            if (!devId) {
-                devId = "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
-                localStorage.setItem("fh_pwa_device_id_v1", devId);
-            }
-            localStorage.setItem("fh_pwa_installed_v1", "1");
-        } catch (_) {}
-        recordPwaInstallAndActive(devId || "standalone_device", "standalone_open");
-    }
-}
-
 function setupPresence(pageKey) {
     const connectedRef = ref(db, ".info/connected");
     const siteEntryRef = push(ref(db, "presence/site"));
@@ -331,8 +208,6 @@ async function runCounters() {
     const pageVisitsCacheKey = FH_IDS.cachePageVisitsPrefix + pageKey;
     const totalViewsCacheKey = FH_IDS.cacheTotalViews;
     const pageViewsCacheKey = FH_IDS.cachePageViewsPrefix + pageKey;
-    const pwaInstallsCacheKey = FH_IDS.cachePwaInstalls;
-    const pwaActiveCacheKey = FH_IDS.cachePwaActive;
 
     const sessionKey = "fhpage_counted_" + pageKey;
 
@@ -342,23 +217,19 @@ async function runCounters() {
     const pageViewsEl = document.getElementById(FH_IDS.pageViews);
     const liveTotalEl = document.getElementById(FH_IDS.liveTotal);
     const livePageEl = document.getElementById(FH_IDS.livePage);
-    const pwaInstallsEl = document.getElementById(FH_IDS.pwaInstalls);
-    const pwaActiveEl = document.getElementById(FH_IDS.pwaActiveUsers);
 
+    // 1. پہلے کیش شدہ قدریں دکھائیں تاکہ صفحہ فوری صاف نظر آئے
     const cachedTotalVisits = parseInt(localStorage.getItem(totalVisitsCacheKey) || "", 10);
     const cachedPageVisits = parseInt(localStorage.getItem(pageVisitsCacheKey) || "", 10);
     const cachedTotalViews = parseInt(localStorage.getItem(totalViewsCacheKey) || "", 10);
     const cachedPageViews = parseInt(localStorage.getItem(pageViewsCacheKey) || "", 10);
-    const cachedPwaInstalls = parseInt(localStorage.getItem(pwaInstallsCacheKey) || "", 10);
-    const cachedPwaActive = parseInt(localStorage.getItem(pwaActiveCacheKey) || "", 10);
 
     if (!Number.isNaN(cachedTotalVisits)) updateUI(totalVisitsEl, null, cachedTotalVisits);
     if (!Number.isNaN(cachedPageVisits)) updateUI(pageVisitsEl, null, cachedPageVisits);
     if (!Number.isNaN(cachedTotalViews)) updateUI(totalViewsEl, null, cachedTotalViews);
     if (!Number.isNaN(cachedPageViews)) updateUI(pageViewsEl, null, cachedPageViews);
-    if (!Number.isNaN(cachedPwaInstalls)) updateUI(pwaInstallsEl, null, cachedPwaInstalls);
-    if (!Number.isNaN(cachedPwaActive)) updateUI(pwaActiveEl, null, cachedPwaActive);
 
+    // 2. پہلے گنتی بڑھائیں تاکہ ٹرانزیکشن مکمل ہو کر لائیو لسنر تازہ ترین عدد دکھائے
     const writes = [];
     if (!sessionStorage.getItem(sessionKey)) {
         sessionStorage.setItem(sessionKey, "1");
@@ -370,27 +241,27 @@ async function runCounters() {
 
     await Promise.allSettled(writes);
 
+    // 3. اب لائیو اپ ڈیٹس اور آن لائن زائرین کو سننا شروع کریں
     subscribeLiveCount("total", totalVisitsEl, totalVisitsCacheKey);
     subscribeLiveCount(pageKey, pageVisitsEl, pageVisitsCacheKey);
     subscribeLiveCount("views_total", totalViewsEl, totalViewsCacheKey);
     subscribeLiveCount(`views_${pageKey}`, pageViewsEl, pageViewsCacheKey);
-
-    subscribeLiveCount(PWA_PATHS.installsTotal, pwaInstallsEl, pwaInstallsCacheKey);
-    subscribePwaActiveUsers(pwaActiveEl, pwaActiveCacheKey);
 
     subscribeLivePresenceCount("presence/site", liveTotalEl);
     subscribeLivePresenceCount(`presence/pages/${pageKey}`, livePageEl);
     setupPresence(pageKey);
 }
 
-function initAll() {
+function initDeferred() {
     syncFooter();
-    bindPwaTracking();
-    runCounters();
+    const runner = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
+    runner(() => {
+        runCounters();
+    });
 }
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAll, { once: true });
+    document.addEventListener("DOMContentLoaded", initDeferred, { once: true });
 } else {
-    initAll();
+    initDeferred();
 }
