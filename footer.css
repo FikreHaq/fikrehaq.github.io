@@ -240,3 +240,221 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== PWA انسٹال بٹن، 5 سیکنڈ پاپ اپ اور شماریاتی خانے ===== */
+.fh-install-bottom-wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: 34px auto 14px;
+  padding: 0 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.fh-pwa-stats-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 38px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+}
+
+.fh-pwa-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.fh-pwa-stat-card {
+  background: linear-gradient(145deg, rgba(245, 230, 211, 0.96), rgba(255, 250, 244, 0.98));
+  border: 1px solid rgba(139, 94, 60, 0.25);
+  border-right: 4px solid var(--brown-2);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 8px 22px rgba(61, 40, 23, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+
+.fh-pwa-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(61, 40, 23, 0.15);
+}
+
+.fh-pwa-stat-card.fh-pwa-stat-active {
+  border-right-color: #d81b60;
+}
+
+.fh-pwa-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(139, 94, 60, 0.12);
+  color: var(--brown-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.fh-pwa-stat-active .fh-pwa-stat-icon {
+  background: rgba(216, 27, 96, 0.12);
+  color: #b3124c;
+}
+
+.fh-pwa-stat-content {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fh-pwa-stat-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--dark);
+}
+
+.fh-pwa-stat-sub {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--brown-2);
+}
+
+.fh-pwa-stat-num {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brown-3);
+  background: rgba(139, 94, 60, 0.09);
+  padding: 6px 14px;
+  border-radius: 10px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  flex-shrink: 0;
+}
+
+.fh-pwa-stat-active .fh-pwa-stat-num {
+  color: #b3124c;
+  background: rgba(216, 27, 96, 0.09);
+}
+
+/* 5 سیکنڈ والا پروفیشنل انسٹال پاپ اپ */
+.fh-install-popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  max-width: 370px;
+  width: calc(100% - 40px);
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+}
+
+.fh-install-popup.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.fh-install-popup-card {
+  position: relative;
+  background: linear-gradient(145deg, var(--brown-2), var(--brown-3));
+  color: var(--cream);
+  border: 1px solid rgba(245, 230, 211, 0.35);
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 14px 34px rgba(35, 20, 10, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.fh-install-popup-close {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 230, 211, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.fh-install-popup-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.05);
+}
+
+.fh-install-popup-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 24px;
+}
+
+.fh-install-popup-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid rgba(245, 230, 211, 0.45);
+  flex-shrink: 0;
+}
+
+.fh-install-popup-text {
+  text-align: right;
+}
+
+.fh-install-popup-title {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--cream);
+}
+
+.fh-install-popup-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.75;
+  color: var(--pink-1);
+}
+
+.fh-install-popup-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 650px) {
+  .fh-pwa-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fh-install-popup {
+    right: 14px;
+    left: 14px;
+    bottom: 14px;
+    width: auto;
+    max-width: none;
+  }
+}
