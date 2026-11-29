@@ -6,16 +6,13 @@
 
   let deferredPrompt = null;
   let popupTimerId = null;
-  let uiInitialized = false;
 
   function isStandaloneMode() {
     try {
       return (
         window.matchMedia("(display-mode: standalone)").matches ||
         window.matchMedia("(display-mode: fullscreen)").matches ||
-        window.matchMedia("(display-mode: minimal-ui)").matches ||
-        window.navigator.standalone === true ||
-        document.referrer.startsWith("android-app://")
+        window.navigator.standalone === true
       );
     } catch (_) {
       return false;
@@ -49,15 +46,28 @@
     }
   }
 
-  function dispatchPwaEvent(eventName) {
-    const detail = { deviceId: getOrCreateDeviceId(), timestamp: Date.now() };
-    window.dispatchEvent(new CustomEvent(eventName, { detail }));
+  function notifyInstall(source) {
+    markInstalledLocally();
+    window.dispatchEvent(
+      new CustomEvent("fh:pwa-install-recorded", {
+        detail: { deviceId: getOrCreateDeviceId(), source: source || "install", timestamp: Date.now() }
+      })
+    );
+    window.dispatchEvent(
+      new CustomEvent("fh:pwa-heartbeat", {
+        detail: { deviceId: getOrCreateDeviceId(), timestamp: Date.now() }
+      })
+    );
   }
 
-  function recordInstallAndActive() {
+  function notifyHeartbeat() {
+    if (!isStandaloneMode()) return;
     markInstalledLocally();
-    dispatchPwaEvent("fh:pwa-install-recorded");
-    dispatchPwaEvent("fh:pwa-heartbeat");
+    window.dispatchEvent(
+      new CustomEvent("fh:pwa-heartbeat", {
+        detail: { deviceId: getOrCreateDeviceId(), timestamp: Date.now() }
+      })
+    );
   }
 
   function hideInstallUI() {
@@ -75,18 +85,6 @@
       clearTimeout(popupTimerId);
       popupTimerId = null;
     }
-  }
-
-  function showBottomInstallUI() {
-    if (hasInstalledFlag()) {
-      hideInstallUI();
-      return;
-    }
-    ensureBottomAndStatsUI();
-    const bottomBtn = document.getElementById("installAppBtn");
-    const bottomWrap = document.getElementById("fhInstallBottomWrap");
-    if (bottomWrap) bottomWrap.style.display = "block";
-    if (bottomBtn) bottomBtn.style.display = "inline-flex";
   }
 
   function ensureBottomAndStatsUI() {
@@ -112,6 +110,7 @@
         btn.type = "button";
         btn.id = "installAppBtn";
         btn.className = "btn-3d fh-install-btn";
+        btn.style.display = "none";
         btn.innerHTML = 'ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>';
         bottomWrap.appendChild(btn);
       }
@@ -189,7 +188,7 @@
         </div>
         <div class="fh-install-popup-actions">
           <button type="button" class="btn-3d small fh-popup-install-btn" id="fhPopupInstallBtn">
-            ابھی انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
+            ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -221,8 +220,19 @@
     return popupEl;
   }
 
-  function showTimedInstallPopup(onInstallClick) {
-    if (hasInstalledFlag()) return;
+  function showInstallPromptUI(onInstallClick) {
+    if (!deferredPrompt || hasInstalledFlag()) return;
+
+    ensureBottomAndStatsUI();
+    const bottomBtn = document.getElementById("installAppBtn");
+    const bottomWrap = document.getElementById("fhInstallBottomWrap");
+
+    if (bottomWrap) bottomWrap.style.display = "block";
+    if (bottomBtn) {
+      bottomBtn.disabled = false;
+      bottomBtn.style.display = "inline-flex";
+    }
+
     try {
       if (sessionStorage.getItem(POPUP_DISMISSED_SESSION_KEY) === "1") return;
     } catch (_) {}
@@ -241,28 +251,11 @@
     }, POPUP_DURATION_MS);
   }
 
-  async function handleInstallAction() {
+  async function triggerInstallPrompt() {
+    if (!deferredPrompt) return;
+
     const bottomBtn = document.getElementById("installAppBtn");
     const popupInstallBtn = document.getElementById("fhPopupInstallBtn");
-
-    if (!deferredPrompt) {
-      const descEl = document.querySelector("#fhInstallPopup .fh-install-popup-desc");
-      if (descEl) {
-        descEl.textContent =
-          "براؤزر کے مینو (⋮) سے 'Add to Home screen' یا 'Install app' منتخب کریں۔";
-      }
-      const popupEl = ensurePopupUI(handleInstallAction);
-      if (popupEl) {
-        popupEl.classList.add("is-visible");
-        popupEl.setAttribute("aria-hidden", "false");
-        if (popupTimerId) clearTimeout(popupTimerId);
-        popupTimerId = setTimeout(() => {
-          popupEl.classList.remove("is-visible");
-          popupEl.setAttribute("aria-hidden", "true");
-        }, POPUP_DURATION_MS);
-      }
-      return;
-    }
 
     if (bottomBtn) bottomBtn.disabled = true;
     if (popupInstallBtn) popupInstallBtn.disabled = true;
@@ -272,7 +265,7 @@
     try {
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === "accepted") {
-        recordInstallAndActive();
+        notifyInstall("prompt_accepted");
         hideInstallUI();
       } else {
         if (bottomBtn) bottomBtn.disabled = false;
@@ -284,43 +277,6 @@
     }
 
     deferredPrompt = null;
-  }
-
-  function initPwaUI() {
-    if (!document.body) return;
-    ensureBottomAndStatsUI();
-
-    if (!uiInitialized) {
-      uiInitialized = true;
-      const bottomBtn = document.getElementById("installAppBtn");
-      if (bottomBtn) {
-        bottomBtn.addEventListener("click", handleInstallAction);
-      }
-    }
-
-    // اگر ایپ موڈ میں کھلی ہے تو فوراً انسٹال اور ایکٹو میں شمار کریں
-    if (isStandaloneMode()) {
-      recordInstallAndActive();
-      hideInstallUI();
-      setInterval(() => {
-        if (isStandaloneMode()) dispatchPwaEvent("fh:pwa-heartbeat");
-      }, 5 * 60 * 1000);
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible" && isStandaloneMode()) {
-          dispatchPwaEvent("fh:pwa-heartbeat");
-        }
-      });
-      return;
-    }
-
-    if (hasInstalledFlag()) {
-      hideInstallUI();
-      return;
-    }
-
-    // جن کے پاس ایپ نہیں ہے، انہیں بٹن اور 5 سیکنڈ کا پاپ اپ دکھائیں
-    showBottomInstallUI();
-    showTimedInstallPopup(handleInstallAction);
   }
 
   // ===== 1. Service Worker Register =====
@@ -337,25 +293,55 @@
     });
   }
 
-  // ===== 2. Global PWA Events =====
+  // ===== 2. PWA Install & Standalone Tracking =====
+  function setupInstallHandlers() {
+    ensureBottomAndStatsUI();
+
+    const bottomBtn = document.getElementById("installAppBtn");
+    if (bottomBtn && !bottomBtn.dataset.fhBound) {
+      bottomBtn.dataset.fhBound = "1";
+      bottomBtn.addEventListener("click", triggerInstallPrompt);
+    }
+
+    if (isStandaloneMode()) {
+      notifyInstall("standalone_open");
+      hideInstallUI();
+      setInterval(notifyHeartbeat, 5 * 60 * 1000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          notifyHeartbeat();
+        }
+      });
+      return;
+    }
+
+    if (hasInstalledFlag()) {
+      hideInstallUI();
+      return;
+    }
+
+    if (deferredPrompt) {
+      showInstallPromptUI(triggerInstallPrompt);
+    }
+  }
+
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
     if (!hasInstalledFlag()) {
-      showBottomInstallUI();
-      showTimedInstallPopup(handleInstallAction);
+      showInstallPromptUI(triggerInstallPrompt);
     }
   });
 
   window.addEventListener("appinstalled", () => {
-    recordInstallAndActive();
+    notifyInstall("appinstalled_event");
     hideInstallUI();
     deferredPrompt = null;
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initPwaUI, { once: true });
+    document.addEventListener("DOMContentLoaded", setupInstallHandlers, { once: true });
   } else {
-    initPwaUI();
+    setupInstallHandlers();
   }
 })();
