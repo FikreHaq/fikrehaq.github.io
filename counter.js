@@ -7,7 +7,8 @@ import {
     set,
     push,
     remove,
-    onDisconnect
+    onDisconnect,
+    update
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const FH_IDS = Object.freeze({
@@ -26,12 +27,25 @@ const FH_IDS = Object.freeze({
     liveTotal: "fhpage-live-total-count",
     livePage: "fhpage-live-page-count",
 
+    // PWA انسٹال اور ایکٹو ایپ صارفین
+    pwaInstalls: "fh-pwa-installs-count",
+    pwaActiveUsers: "fh-pwa-active-count",
+
     copyrightYear: "fhpage-copyright-year-val",
 
     cacheTotalVisits: "fhpage_rtdb_total_v4",
     cachePageVisitsPrefix: "fhpage_rtdb_page_v4_",
     cacheTotalViews: "fhpage_rtdb_views_total_v1",
-    cachePageViewsPrefix: "fhpage_rtdb_views_page_v1_"
+    cachePageViewsPrefix: "fhpage_rtdb_views_page_v1_",
+    cachePwaInstalls: "fhpage_rtdb_pwa_installs_v1",
+    cachePwaActive: "fhpage_rtdb_pwa_active_v1"
+});
+
+const PWA_PATHS = Object.freeze({
+    installsTotal: "pwa/installs_count",
+    installLogs: "pwa/install_events",
+    devices: "pwa/devices",
+    activeWindowMs: 30 * 24 * 60 * 60 * 1000 // 30 دن کے اندر فعال آلہ ایکٹو شمار ہوگا
 });
 
 const firebaseConfig = {
@@ -64,20 +78,17 @@ function getPageKey() {
         return "index";
     }
 
-    // اگر پاتھ کا آخری حصہ بذاتِ خود index یا index.html ہے
     if (/(?:^|\/)index(?:\.html)?$/i.test(trimmed)) {
         const folderPart = trimmed.replace(/(?:^|\/)index(?:\.html)?$/i, "");
         const cleanFolder = sanitizeKey(folderPart);
         return cleanFolder ? `${cleanFolder}_index` : "index";
     }
 
-    // اگر پاتھ کے آخر میں .html ہے (مثلاً /hk/g.html) تو صرف .html ہٹا کر سادہ key بنائیں
     if (/\.html$/i.test(trimmed)) {
         const withoutHtml = trimmed.replace(/\.html$/i, "");
         return sanitizeKey(withoutHtml) || "index";
     }
 
-    // اگر آخر میں slash ہے (مثلاً /bs/) یا نہ index ہے نہ .html (مثلاً /bs) تو انڈیکس والی key بنائیں
     const cleanDir = sanitizeKey(trimmed);
     if (!cleanDir) {
         return "index";
@@ -149,6 +160,91 @@ function subscribeLivePresenceCount(presencePath, uiEl) {
     );
 }
 
+function subscribePwaActiveUsers(uiEl, cacheKey = null) {
+    if (!uiEl) return;
+    onValue(
+        ref(db, PWA_PATHS.devices),
+        (snapshot) => {
+            const data = snapshot.val();
+            let activeCount = 0;
+            const now = Date.now();
+
+            if (data && typeof data === "object") {
+                activeCount = Object.values(data).filter((dev) => {
+                    if (!dev || typeof dev !== "object") return false;
+                    const lastSeen = typeof dev.lastSeen === "number" ? dev.lastSeen : 0;
+                    const isInstalled = dev.installed !== false;
+                    return isInstalled && lastSeen > 0 && now - lastSeen <= PWA_PATHS.activeWindowMs;
+                }).length;
+            }
+
+            updateUI(uiEl, cacheKey, activeCount);
+        },
+        (err) => {
+            console.error("[FH Counter] PWA active users read failed:", err);
+        }
+    );
+}
+
+function recordPwaInstall(deviceId) {
+    const safeDeviceId = sanitizeKey(deviceId || "unknown_device") || "unknown_device";
+    const now = Date.now();
+
+    return Promise.allSettled([
+        incrementDbPath(PWA_PATHS.installsTotal),
+        set(push(ref(db, PWA_PATHS.installLogs)), {
+            deviceId: safeDeviceId,
+            installedAt: now,
+            page: getPageKey()
+        }),
+        update(ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`), {
+            installed: true,
+            installedAt: now,
+            lastSeen: now,
+            platform: navigator.platform || "unknown"
+        })
+    ]);
+}
+
+function recordPwaDeviceHeartbeat(deviceId) {
+    const safeDeviceId = sanitizeKey(deviceId || "unknown_device") || "unknown_device";
+    const now = Date.now();
+
+    return update(ref(db, `${PWA_PATHS.devices}/${safeDeviceId}`), {
+        installed: true,
+        lastSeen: now,
+        lastPage: getPageKey()
+    }).catch((err) => {
+        console.error("[FH Counter] PWA device heartbeat failed:", err);
+    });
+}
+
+function bindPwaTrackingListeners() {
+    window.addEventListener("fh:pwa-install-recorded", (event) => {
+        const deviceId = event && event.detail ? event.detail.deviceId : "";
+        recordPwaInstall(deviceId);
+    });
+
+    window.addEventListener("fh:pwa-heartbeat", (event) => {
+        const deviceId = event && event.detail ? event.detail.deviceId : "";
+        recordPwaDeviceHeartbeat(deviceId);
+    });
+
+    const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true;
+
+    if (isStandalone) {
+        try {
+            const existingDevId = localStorage.getItem("fh_pwa_device_id_v1");
+            if (existingDevId) {
+                recordPwaDeviceHeartbeat(existingDevId);
+            }
+        } catch (_) {}
+    }
+}
+
 function setupPresence(pageKey) {
     const connectedRef = ref(db, ".info/connected");
     const siteEntryRef = push(ref(db, "presence/site"));
@@ -208,6 +304,8 @@ async function runCounters() {
     const pageVisitsCacheKey = FH_IDS.cachePageVisitsPrefix + pageKey;
     const totalViewsCacheKey = FH_IDS.cacheTotalViews;
     const pageViewsCacheKey = FH_IDS.cachePageViewsPrefix + pageKey;
+    const pwaInstallsCacheKey = FH_IDS.cachePwaInstalls;
+    const pwaActiveCacheKey = FH_IDS.cachePwaActive;
 
     const sessionKey = "fhpage_counted_" + pageKey;
 
@@ -217,19 +315,25 @@ async function runCounters() {
     const pageViewsEl = document.getElementById(FH_IDS.pageViews);
     const liveTotalEl = document.getElementById(FH_IDS.liveTotal);
     const livePageEl = document.getElementById(FH_IDS.livePage);
+    const pwaInstallsEl = document.getElementById(FH_IDS.pwaInstalls);
+    const pwaActiveEl = document.getElementById(FH_IDS.pwaActiveUsers);
 
-    // 1. پہلے کیش شدہ قدریں دکھائیں تاکہ صفحہ فوری صاف نظر آئے
+    // 1. کیش شدہ قدریں فوری دکھائیں
     const cachedTotalVisits = parseInt(localStorage.getItem(totalVisitsCacheKey) || "", 10);
     const cachedPageVisits = parseInt(localStorage.getItem(pageVisitsCacheKey) || "", 10);
     const cachedTotalViews = parseInt(localStorage.getItem(totalViewsCacheKey) || "", 10);
     const cachedPageViews = parseInt(localStorage.getItem(pageViewsCacheKey) || "", 10);
+    const cachedPwaInstalls = parseInt(localStorage.getItem(pwaInstallsCacheKey) || "", 10);
+    const cachedPwaActive = parseInt(localStorage.getItem(pwaActiveCacheKey) || "", 10);
 
     if (!Number.isNaN(cachedTotalVisits)) updateUI(totalVisitsEl, null, cachedTotalVisits);
     if (!Number.isNaN(cachedPageVisits)) updateUI(pageVisitsEl, null, cachedPageVisits);
     if (!Number.isNaN(cachedTotalViews)) updateUI(totalViewsEl, null, cachedTotalViews);
     if (!Number.isNaN(cachedPageViews)) updateUI(pageViewsEl, null, cachedPageViews);
+    if (!Number.isNaN(cachedPwaInstalls)) updateUI(pwaInstallsEl, null, cachedPwaInstalls);
+    if (!Number.isNaN(cachedPwaActive)) updateUI(pwaActiveEl, null, cachedPwaActive);
 
-    // 2. پہلے گنتی بڑھائیں تاکہ ٹرانزیکشن مکمل ہو کر لائیو لسنر تازہ ترین عدد دکھائے
+    // 2. پہلے گنتی بڑھائیں
     const writes = [];
     if (!sessionStorage.getItem(sessionKey)) {
         sessionStorage.setItem(sessionKey, "1");
@@ -241,11 +345,15 @@ async function runCounters() {
 
     await Promise.allSettled(writes);
 
-    // 3. اب لائیو اپ ڈیٹس اور آن لائن زائرین کو سننا شروع کریں
+    // 3. لائیو اپ ڈیٹس اور PWA ٹریکنگ شروع کریں
     subscribeLiveCount("total", totalVisitsEl, totalVisitsCacheKey);
     subscribeLiveCount(pageKey, pageVisitsEl, pageVisitsCacheKey);
     subscribeLiveCount("views_total", totalViewsEl, totalViewsCacheKey);
     subscribeLiveCount(`views_${pageKey}`, pageViewsEl, pageViewsCacheKey);
+
+    subscribeLiveCount(PWA_PATHS.installsTotal, pwaInstallsEl, pwaInstallsCacheKey);
+    subscribePwaActiveUsers(pwaActiveEl, pwaActiveCacheKey);
+    bindPwaTrackingListeners();
 
     subscribeLivePresenceCount("presence/site", liveTotalEl);
     subscribeLivePresenceCount(`presence/pages/${pageKey}`, livePageEl);
