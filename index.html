@@ -71,11 +71,6 @@ html:not(.fa-loaded) .fa-brands {
 </style>
 </head>
 <body>
-  <center>
-  <button type="button" id="installAppBtn" class="btn-3d" style="display: none;">
-  ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
-  </button>
-  </center>
 
 <!-- NAVBAR -->
 <nav class="navbar">
@@ -447,6 +442,32 @@ html:not(.fa-loaded) .fa-brands {
     });
   });
 </script>
+
+  <section class="fh-app-showcase" dir="rtl" lang="ur">
+  <!-- انسٹال بٹن (صرف ان صارفین کے لیے جن کے پاس ایپ انسٹال نہیں) -->
+  <div id="fh-install-btn-wrapper" style="display: none; text-align: center; margin-bottom: 18px;">
+    <button type="button" id="installAppBtn" class="btn-3d" style="display: none;">
+      ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- ایپ کے حقیقی اعداد و شمار کے دو پروفیشنل خانے -->
+  <div class="fh-app-stats-grid">
+    <div class="fh-stat-pill fh-app-stat-card">
+      <span class="fh-stat-label">
+        <i class="fas fa-cloud-download-alt" aria-hidden="true"></i> ایپ کی کل تنصیبات (انسٹال)
+      </span>
+      <span id="fh-app-total-installs" class="fh-stat-value">0</span>
+    </div>
+
+    <div class="fh-stat-pill fh-app-stat-card">
+      <span class="fh-stat-label">
+        <i class="fas fa-user-check" aria-hidden="true"></i> ایپ کے فعال صارفین
+      </span>
+      <span id="fh-app-active-users" class="fh-stat-value">0</span>
+    </div>
+  </div>
+</section>
 
   <!-- FOOTER -->
   <footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
