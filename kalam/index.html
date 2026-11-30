@@ -27,44 +27,42 @@
 <body>
 
   <!-- NAVBAR -->
-  <div class="navbar">
+  <header class="navbar" id="top">
     <nav class="nav-container" aria-label="اہم نیویگیشن">
-      <div class="logo">
-        <a href="../index.html" class="logo" aria-label="فکر حق صفحہ اول">
-          <div class="logo-icon" aria-hidden="true"><i class="fas fa-mosque"></i></div>
-          <span>فکر حق</span>
+      <a href="../index.html" class="logo" aria-label="فکر حق صفحہ اول">
+        <span class="logo-icon" aria-hidden="true"><i class="fas fa-mosque"></i></span>
+        <span>فکر حق</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="#home">صفحہ اول</a></li>
+        <li><a href="#categories">زمرہ جات</a></li>
+        <li><a href="#scholars">علماء کرام</a></li>
+        <li><a href="#latest">تازہ ترین</a></li>
+        <li><a href="#about">تعارف</a></li>
+        <li><a href="#contact">رابطہ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#scholars" class="btn-3d small">
+          بیانات سنیں <i class="fas fa-headphones" aria-hidden="true"></i>
         </a>
 
-        <!-- Desktop Links -->
-        <ul class="nav-links">
-          <li><a href="#home">صفحہ اول</a></li>
-          <li><a href="#categories">زمرہ جات</a></li>
-          <li><a href="#scholars">علماء کرام</a></li>
-          <li><a href="#latest">تازہ ترین</a></li>
-          <li><a href="#about">تعارف</a></li>
-          <li><a href="#contact">رابطہ</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <a href="#scholars" class="btn-3d small">
-            بیانات سنیں <i class="fas fa-headphones" aria-hidden="true"></i>
-          </a>
-
-          <!-- Mobile Menu Button -->
-          <button
-            type="button"
-            class="mobile-menu-btn"
-            id="mobileMenuBtn"
-            aria-label="مینو کھولیں"
-            aria-expanded="false"
-            aria-controls="mobileSidebar"
-          >
-            <i class="fas fa-bars" aria-hidden="true"></i>
-          </button>
-        </div>
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="مینو کھولیں"
+          aria-expanded="false"
+          aria-controls="mobileSidebar"
+        >
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
       </div>
     </nav>
-  </div>
+  </header>
 
   <!-- MOBILE SIDEBAR -->
   <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
@@ -76,9 +74,9 @@
   >
     <div class="sidebar-header">
       <a href="#home" class="logo mobile-link" style="font-size: 1.3rem;">
-        <div class="logo-icon" style="width: 40px; height: 40px; font-size: 1.1rem;" aria-hidden="true">
+        <span class="logo-icon" style="width: 40px; height: 40px; font-size: 1.1rem;" aria-hidden="true">
           <i class="fas fa-mosque"></i>
-        </div>
+        </span>
         <span>فکر حق</span>
       </a>
       <button
@@ -123,7 +121,7 @@
         <p>ہماری کاوش ہے کہ اہلسنت و جماعت کے علماء کرام کے علمی و دینی بیانات کو ایک پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔</p>
         <div class="hero-buttons">
           <a href="#scholars" class="btn-3d"><i class="fas fa-play-circle" aria-hidden="true"></i> بیانات ملاحظہ کریں</a>
-          <a href="#about" class="btn-3d outline"><i class="fas fa-info-circle" aria-hidden="true"></i> مزید جانیں</a>
+          <a href="../index.html#about" class="btn-3d outline"><i class="fas fa-info-circle" aria-hidden="true"></i> مزید جانیں</a>
         </div>
       </div>
     </section>
