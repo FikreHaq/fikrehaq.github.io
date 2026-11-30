@@ -111,14 +111,14 @@ function renderAppMetricsUI() {
     const installsEl = document.getElementById(FH_IDS.appTotalInstalls);
     const activeEl = document.getElementById(FH_IDS.appActiveUsers);
 
-    // اس بات کو یقینی بنائیں کہ کل انسٹالز ہمیشہ ایکٹو یوزرز کے برابر یا زیادہ ہوں
+    // توازن کا اصول: مجموعی تنصیبات ہمیشہ فعال صارفین کے برابر یا زیادہ ہوں
     const normalizedInstalls = Math.max(latestTotalInstalls, latestActiveUsers);
 
     updateUI(installsEl, FH_IDS.cacheAppInstalls, normalizedInstalls);
     updateUI(activeEl, FH_IDS.cacheAppActive, latestActiveUsers);
 }
 
-// ایپ انسٹال اور ایکٹو حاضری کو فائر بیس میں محفوظ کرنے کا عمل
+// نیا ہو یا پرانا انسٹال شدہ صارف: اگر ابھی تک مجموعی تنصیبات میں شامل نہیں ہوا تو ایک بار ضرور شامل کریں
 async function recordAppInstallAndHeartbeat(deviceId) {
     if (!deviceId) return;
     const cleanId = sanitizeKey(deviceId);
@@ -128,22 +128,19 @@ async function recordAppInstallAndHeartbeat(deviceId) {
 
     try {
         const snap = await get(userRef);
-        if (!snap.exists()) {
-            // نیا انسٹال: یوزر ریکارڈ بنائیں اور کل انسٹالز میں 1 کا اضافہ کریں
-            await set(userRef, {
-                installedAt: now,
-                lastSeen: now,
-                active: true
-            });
+        const existing = snap.exists() ? snap.val() : null;
+        const alreadyCountedInInstalls = Boolean(existing && existing.countedInstalled === true);
+
+        await set(userRef, {
+            installedAt: existing && typeof existing.installedAt === "number" ? existing.installedAt : now,
+            lastSeen: now,
+            active: true,
+            countedInstalled: true
+        });
+
+        if (!alreadyCountedInInstalls) {
             await runTransaction(totalInstallsRef, (curr) => {
                 return typeof curr === "number" && !Number.isNaN(curr) ? curr + 1 : 1;
-            });
-        } else {
-            // پرانا انسٹال شدہ صارف: صرف آخری حاضری (lastSeen) اپڈیٹ کریں
-            await set(userRef, {
-                installedAt: snap.val().installedAt || now,
-                lastSeen: now,
-                active: true
             });
         }
     } catch (err) {
@@ -152,14 +149,12 @@ async function recordAppInstallAndHeartbeat(deviceId) {
 }
 
 function subscribeAppStats() {
-    // 1. کل انسٹال شدہ ایپس سنیں
     onValue(ref(db, "pwa_stats/total_installs"), (snap) => {
         const val = snap.val();
         latestTotalInstalls = typeof val === "number" && val >= 0 ? val : 0;
         renderAppMetricsUI();
     });
 
-    // 2. ایکٹو یوزرز (جنہوں نے پچھلے 30 دن میں ایپ استعمال کی ہے) سنیں
     onValue(ref(db, "pwa_users"), (snap) => {
         const data = snap.val();
         const now = Date.now();
@@ -174,7 +169,6 @@ function subscribeAppStats() {
         latestActiveUsers = activeCount;
         renderAppMetricsUI();
 
-        // اگر پرانے انسٹال صارفین کی وجہ سے total_installs کم ہو تو خودکار درست کریں
         if (activeCount > latestTotalInstalls) {
             set(ref(db, "pwa_stats/total_installs"), activeCount).catch(() => {});
         }
@@ -292,7 +286,6 @@ async function runCounters() {
     const liveTotalEl = document.getElementById(FH_IDS.liveTotal);
     const livePageEl = document.getElementById(FH_IDS.livePage);
 
-    // 1. کیش شدہ قدریں فوری دکھائیں
     const cachedTotalVisits = parseInt(localStorage.getItem(totalVisitsCacheKey) || "", 10);
     const cachedPageVisits = parseInt(localStorage.getItem(pageVisitsCacheKey) || "", 10);
     const cachedTotalViews = parseInt(localStorage.getItem(totalViewsCacheKey) || "", 10);
@@ -313,7 +306,7 @@ async function runCounters() {
         renderAppMetricsUI();
     }
 
-    // 2. اگر ایپ پہلے سے انسٹال شدہ ہے تو حاضری درج کریں
+    // ایپ پہلے سے انسٹال شدہ ہو یا ایپ موڈ میں کھلی ہو تو ایک بار انسٹال میں شامل اور فعال حاضری درج کریں
     const existingDeviceId = localStorage.getItem("fh_pwa_device_uuid_v1");
     const isInstalledFlag = localStorage.getItem("fh_pwa_installed_v1") === "1";
     const isStandalone =
@@ -321,10 +314,9 @@ async function runCounters() {
         window.navigator.standalone === true;
 
     if (existingDeviceId && (isInstalledFlag || isStandalone)) {
-        recordAppInstallAndHeartbeat(existingDeviceId);
+        await recordAppInstallAndHeartbeat(existingDeviceId);
     }
 
-    // 3. ویب سائٹ ملاحظات اور زائرین کی گنتی
     const writes = [];
     if (!sessionStorage.getItem(sessionKey)) {
         sessionStorage.setItem(sessionKey, "1");
@@ -336,7 +328,6 @@ async function runCounters() {
 
     await Promise.allSettled(writes);
 
-    // 4. لائیو اپ ڈیٹس سنیں
     subscribeLiveCount("total", totalVisitsEl, totalVisitsCacheKey);
     subscribeLiveCount(pageKey, pageVisitsEl, pageVisitsCacheKey);
     subscribeLiveCount("views_total", totalViewsEl, totalViewsCacheKey);
@@ -346,11 +337,9 @@ async function runCounters() {
     subscribeLivePresenceCount(`presence/pages/${pageKey}`, livePageEl);
     setupPresence(pageKey);
 
-    // 5. ایپ انسٹال اور ایکٹو یوزرز کی لائیو گنتی سنیں
     subscribeAppStats();
 }
 
-// app.js سے نئے انسٹال کا پیغام وصول کرنے کا لسنر
 window.addEventListener("fh-pwa-installed", (e) => {
     const deviceId = e.detail?.deviceId || localStorage.getItem("fh_pwa_device_uuid_v1");
     if (deviceId) {
