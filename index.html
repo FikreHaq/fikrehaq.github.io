@@ -442,52 +442,24 @@ html:not(.fa-loaded) .fa-brands {
     });
   });
 </script>
-
-<!-- 1. 5 سیکنڈ کا خودکار انسٹال پاپ اپ (صرف غیر انسٹال صارفین کے لیے) -->
-<div id="fh-pwa-popup" class="fh-pwa-popup" style="display: none;" dir="rtl" lang="ur">
-  <button type="button" id="fh-pwa-popup-close" class="fh-pwa-popup-close" aria-label="بند کریں">&times;</button>
-  <div class="fh-pwa-popup-body">
-    <div class="fh-pwa-popup-icon">
-      <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+  
+  <!-- 5 سیکنڈ کا خودکار انسٹال پاپ اپ (صرف غیر انسٹال صارفین کے لیے) -->
+  <div id="fh-pwa-popup" class="fh-pwa-popup" style="display: none;" dir="rtl" lang="ur">
+    <button type="button" id="fh-pwa-popup-close" class="fh-pwa-popup-close" aria-label="بند کریں">&times;</button>
+    <div class="fh-pwa-popup-body">
+      <div class="fh-pwa-popup-icon">
+        <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+      </div>
+      <div class="fh-pwa-popup-text">
+        <strong>فکرِ حق موبائل ایپ انسٹال کریں</strong>
+        <span>تیز رفتار مطالعے اور فوری رسائی کے لیے ایپ اپنے فون میں محفوظ کریں۔</span>
+      </div>
     </div>
-    <div class="fh-pwa-popup-text">
-      <strong>فکرِ حق موبائل ایپ انسٹال کریں</strong>
-      <span>تیز رفتار مطالعے اور فوری رسائی کے لیے ایپ اپنے فون میں محفوظ کریں۔</span>
-    </div>
-  </div>
-  <button type="button" id="fh-pwa-popup-install-btn" class="btn-3d fh-pwa-popup-btn">
-    فکرِ حق ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
-  </button>
-  <div class="fh-pwa-popup-progress"></div>
-</div>
-
-<!-- 2. صفحے کے آخر میں مستقل انسٹال بٹن اور ایپ کے اعداد و شمار -->
-<section class="fh-pwa-section" dir="rtl" lang="ur">
-  <!-- یہ بٹن صرف انہیں نظر آئے گا جنہوں نے ایپ انسٹال نہیں کی -->
-  <div id="fh-pwa-install-wrap" class="fh-pwa-install-wrap" style="display: none;">
-    <button type="button" id="installAppBtn" class="btn-3d" style="display: none;">
+    <button type="button" id="fh-pwa-popup-install-btn" class="btn-3d fh-pwa-popup-btn">
       فکرِ حق ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
     </button>
+    <div class="fh-pwa-popup-progress"></div>
   </div>
-
-  <!-- ایپ انسٹال اور ایکٹو یوزرز کے پروفیشنل کاؤنٹر خانے -->
-  <div class="fh-pwa-stats-grid">
-    <div class="fh-stat-pill fh-pwa-stat-card">
-      <span class="fh-stat-label">
-        <i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> ایپ کی مجموعی تنصیبات
-      </span>
-      <span id="fhpage-app-total-installs-count" class="fh-stat-value">0</span>
-    </div>
-  </div>
-
-    <div class="fh-stat-pill fh-pwa-stat-card">
-      <span class="fh-stat-label">
-        <i class="fas fa-user-check" aria-hidden="true"></i> ایپ کے فعال صارفین
-      </span>
-      <span id="fhpage-app-active-users-count" class="fh-stat-value">0</span>
-    </div>
-  </div>
-</section>
 
   <!-- FOOTER -->
   <footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
@@ -497,6 +469,36 @@ html:not(.fa-loaded) .fa-brands {
         <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
       </div>
 
+      <!-- فوٹر کے اندر ایپ انسٹال بٹن اور ایپ کے اعداد و شمار -->
+      <section class="fh-pwa-section" id="fhpage-footer-pwa-box" aria-label="ایپ شماریات اور تنصیب">
+        <!-- یہ بٹن صرف انہیں نظر آئے گا جنہوں نے ایپ انسٹال نہیں کی -->
+        <div id="fh-pwa-install-wrap" class="fh-pwa-install-wrap" style="display: none;">
+          <center>
+            <button type="button" id="installAppBtn" class="btn-3d" style="display: none;">
+              فکرِ حق ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
+            </button>
+          </center>
+        </div>
+
+        <!-- ایپ انسٹال اور ایکٹو یوزرز کے پروفیشنل کاؤنٹر خانے -->
+        <div class="fh-pwa-stats-grid" id="fhpage-pwa-stats-grid">
+          <div class="fh-stat-pill fh-pwa-stat-card" id="fhpage-app-total-installs-pill">
+            <span class="fh-stat-label" id="fhpage-app-total-installs-label">
+              <i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> ایپ کی مجموعی تنصیبات
+            </span>
+            <strong id="fhpage-app-total-installs-count" class="fh-stat-value">0</strong>
+          </div>
+
+          <div class="fh-stat-pill fh-pwa-stat-card" id="fhpage-app-active-users-pill">
+            <span class="fh-stat-label" id="fhpage-app-active-users-label">
+              <i class="fas fa-user-check" aria-hidden="true"></i> ایپ کے فعال صارفین
+            </span>
+            <strong id="fhpage-app-active-users-count" class="fh-stat-value">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ویب سائٹ کے وزٹ اور آن لائن شماریات -->
       <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
         <!-- 1. سیشن کے مطابق کُل زائرین -->
         <div class="fh-stat-pill" id="fhpage-total-visits-pill">
