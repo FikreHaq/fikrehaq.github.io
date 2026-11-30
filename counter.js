@@ -42,6 +42,8 @@ const FH_IDS = Object.freeze({
 });
 
 const ACTIVE_USER_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; // 30 دن تک ایپ استعمال کرنے والے صارفین
+const DEVICE_ID_KEY = "fh_pwa_device_uuid_v1";
+const INSTALLED_FLAG_KEY = "fh_pwa_installed_v1";
 
 const firebaseConfig = {
     apiKey: "AIzaSyC8BPwK7PGa9hk0o6isRMfxl-n6cnGop2s",
@@ -59,12 +61,33 @@ const db = getDatabase(app);
 
 let latestTotalInstalls = 0;
 let latestActiveUsers = 0;
+const syncInFlightByDevice = new Map();
 
 function sanitizeKey(str) {
     return str
         .replace(/[\/\-.#$\[\]]+/g, "_")
         .replace(/_+/g, "_")
         .replace(/^_|_$/g, "");
+}
+
+function getOrCreateDeviceId() {
+    try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+            id = "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).substring(2, 10);
+            localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+    } catch (_) {
+        return "dev_fallback_" + Math.random().toString(36).substring(2, 10);
+    }
+}
+
+function isStandaloneMode() {
+    return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+    );
 }
 
 function getPageKey() {
@@ -121,35 +144,53 @@ function renderAppMetricsUI() {
 async function recordAppInstallAndHeartbeat(deviceId) {
     if (!deviceId) return;
     const cleanId = sanitizeKey(deviceId);
-    const userRef = ref(db, `pwa_users/${cleanId}`);
-    const totalInstallsRef = ref(db, "pwa_stats/total_installs");
-    const now = Date.now();
+    if (!cleanId) return;
 
-    try {
-        const snap = await get(userRef);
-        const existing = snap.exists() ? snap.val() : null;
-        const alreadyCountedInInstalls = Boolean(existing && existing.countedInstalled === true);
-
-        await set(userRef, {
-            installedAt: existing && typeof existing.installedAt === "number" ? existing.installedAt : now,
-            lastSeen: now,
-            active: true,
-            countedInstalled: true
-        });
-
-        if (!alreadyCountedInInstalls) {
-            await runTransaction(totalInstallsRef, (curr) => {
-                return typeof curr === "number" && !Number.isNaN(curr) ? curr + 1 : 1;
-            });
-        }
-    } catch (err) {
-        console.error("[FH Counter] App install sync error:", err);
+    if (syncInFlightByDevice.has(cleanId)) {
+        return syncInFlightByDevice.get(cleanId);
     }
+
+    const task = (async () => {
+        const userRef = ref(db, `pwa_users/${cleanId}`);
+        const totalInstallsRef = ref(db, "pwa_stats/total_installs");
+        const now = Date.now();
+
+        try {
+            const snap = await get(userRef);
+            const existing = snap.exists() ? snap.val() : null;
+            const alreadyCountedInInstalls = Boolean(existing && existing.countedInstalled === true);
+
+            await set(userRef, {
+                installedAt: existing && typeof existing.installedAt === "number" ? existing.installedAt : now,
+                lastSeen: now,
+                active: true,
+                countedInstalled: true
+            });
+
+            try {
+                localStorage.setItem(INSTALLED_FLAG_KEY, "1");
+            } catch (_) {}
+
+            if (!alreadyCountedInInstalls) {
+                await runTransaction(totalInstallsRef, (curr) => {
+                    return typeof curr === "number" && !Number.isNaN(curr) ? curr + 1 : 1;
+                });
+            }
+        } catch (err) {
+            console.error("[FH Counter] App install sync error:", err);
+        } finally {
+            syncInFlightByDevice.delete(cleanId);
+        }
+    })();
+
+    syncInFlightByDevice.set(cleanId, task);
+    return task;
 }
 
 async function markAppUninstalled(deviceId) {
     if (!deviceId) return;
     const cleanId = sanitizeKey(deviceId);
+    if (!cleanId) return;
     const userRef = ref(db, `pwa_users/${cleanId}`);
 
     try {
@@ -330,14 +371,13 @@ async function runCounters() {
         renderAppMetricsUI();
     }
 
-    const existingDeviceId = localStorage.getItem("fh_pwa_device_uuid_v1");
-    const isInstalledFlag = localStorage.getItem("fh_pwa_installed_v1") === "1";
-    const isStandalone =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true;
+    // اگر ایپ پہلے سے انسٹال شدہ ہے یا ایپ (standalone) موڈ میں کھلی ہے تو ایک بار انسٹال میں شامل اور فعال حاضری درج کریں
+    const isInstalledFlag = localStorage.getItem(INSTALLED_FLAG_KEY) === "1";
+    const standaloneNow = isStandaloneMode();
 
-    if (existingDeviceId && (isInstalledFlag || isStandalone)) {
-        await recordAppInstallAndHeartbeat(existingDeviceId);
+    if (standaloneNow || isInstalledFlag) {
+        const deviceId = getOrCreateDeviceId();
+        await recordAppInstallAndHeartbeat(deviceId);
     }
 
     const writes = [];
@@ -364,14 +404,14 @@ async function runCounters() {
 }
 
 window.addEventListener("fh-pwa-installed", (e) => {
-    const deviceId = e.detail?.deviceId || localStorage.getItem("fh_pwa_device_uuid_v1");
+    const deviceId = e.detail?.deviceId || getOrCreateDeviceId();
     if (deviceId) {
         recordAppInstallAndHeartbeat(deviceId);
     }
 });
 
 window.addEventListener("fh-pwa-uninstalled", (e) => {
-    const deviceId = e.detail?.deviceId || localStorage.getItem("fh_pwa_device_uuid_v1");
+    const deviceId = e.detail?.deviceId || getOrCreateDeviceId();
     if (deviceId) {
         markAppUninstalled(deviceId);
     }
