@@ -419,18 +419,24 @@ footer {
   }
 }
 
-/* ===== فوٹر کے اندر ایپ انسٹال بٹن، ایپ کاؤنٹرز اور پاپ اپ کا پروفیشنل اسٹائل ===== */
+/* ===== فوٹر کے اندر ایپ انسٹال بٹن، ایپ کاؤنٹرز اور پاپ اپ کا پروفیشنل اسٹائل (تھیم متغیرات کے مطابق) ===== */
 .fh-pwa-section {
   width: 100%;
   margin: 0;
-  padding: 20px;
+  padding: 22px;
   border-radius: 16px;
-  background: rgba(245, 230, 211, 0.08);
-  border: 1px solid rgba(216, 27, 96, 0.32);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.16);
+  background: linear-gradient(145deg, rgba(245, 230, 211, 0.11) 0%, rgba(184, 134, 107, 0.08) 100%);
+  border: 1px solid rgba(212, 165, 116, 0.36);
+  box-shadow: var(--top-highlight), var(--elevated-shadow);
   display: flex;
   flex-direction: column;
   gap: 18px;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
+}
+
+.fh-pwa-section:hover {
+  border-color: rgba(212, 165, 116, 0.58);
+  box-shadow: var(--top-highlight), var(--elevated-hover);
 }
 
 .fh-pwa-install-wrap {
@@ -444,31 +450,31 @@ footer {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 11px 26px;
+  padding: 11px 28px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: linear-gradient(135deg, #d81b60 0%, #b3124c 100%);
-  color: #fff8f0;
+  border: 1px solid rgba(251, 244, 236, 0.45);
+  background: var(--gradient-main);
+  color: var(--cream);
   font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
   font-size: 0.98rem;
   font-weight: 700;
   line-height: 1.9;
   cursor: pointer;
-  box-shadow: 0 5px 0 #7a0a33, 0 10px 20px rgba(216, 27, 96, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: var(--top-highlight), 0 5px 0 var(--brown-3), var(--elevated-shadow);
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), filter 0.25s var(--ease-smooth);
 }
 
 .fh-pwa-install-wrap .btn-3d:hover,
 .fh-pwa-popup-btn:hover {
   transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 7px 0 #7a0a33, 0 14px 24px rgba(216, 27, 96, 0.45);
+  filter: brightness(1.05);
+  box-shadow: var(--top-highlight), 0 7px 0 var(--brown-3), var(--elevated-hover);
 }
 
 .fh-pwa-install-wrap .btn-3d:active,
 .fh-pwa-popup-btn:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 #7a0a33, 0 5px 10px rgba(216, 27, 96, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 var(--brown-3), 0 6px 14px var(--shadow-brown);
 }
 
 .fh-pwa-stats-grid {
@@ -479,22 +485,24 @@ footer {
 }
 
 .fh-pwa-stat-card {
-  background: linear-gradient(135deg, rgba(216, 27, 96, 0.22) 0%, rgba(179, 18, 76, 0.16) 100%);
-  border: 1px solid rgba(216, 27, 96, 0.45);
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.22) 0%, rgba(139, 94, 60, 0.28) 100%);
+  border: 1px solid rgba(232, 201, 176, 0.45);
+  box-shadow: var(--top-highlight), 0 6px 16px rgba(61, 40, 23, 0.16);
 }
 
 .fh-pwa-stat-card:hover {
-  border-color: rgba(216, 27, 96, 0.78);
-  background: linear-gradient(135deg, rgba(216, 27, 96, 0.3) 0%, rgba(179, 18, 76, 0.22) 100%);
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.3) 0%, rgba(139, 94, 60, 0.34) 100%);
+  box-shadow: var(--top-highlight), 0 10px 24px var(--shadow-brown);
 }
 
 .fh-pwa-stat-card .fh-stat-label i {
   margin-left: 8px;
-  color: #ff80ab;
+  color: var(--pink-3);
 }
 
 .fh-pwa-stat-card .fh-stat-value {
-  color: #fff5f8;
+  color: var(--cream);
 }
 
 /* 5 سیکنڈ کا پروفیشنل پاپ اپ */
@@ -504,19 +512,19 @@ footer {
   right: 22px;
   z-index: 99999;
   width: min(375px, calc(100vw - 32px));
-  background: linear-gradient(145deg, var(--brown-2) 0%, var(--dark) 100%);
+  background: linear-gradient(145deg, var(--brown-2) 0%, var(--brown-3) 55%, var(--dark) 100%);
   color: var(--cream);
-  border: 1.5px solid rgba(216, 27, 96, 0.72);
+  border: 1.5px solid var(--pink-3);
   border-radius: 16px;
   padding: 16px 18px 19px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  box-shadow: var(--top-highlight), var(--elevated-hover);
   font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
   flex-direction: column;
   gap: 12px;
   overflow: hidden;
   opacity: 0;
   transform: translateY(22px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
 }
 
 .fh-pwa-popup.is-visible {
@@ -530,9 +538,9 @@ footer {
   left: 11px;
   width: 28px;
   height: 28px;
-  border: 1px solid rgba(245, 230, 211, 0.22);
+  border: 1px solid rgba(232, 201, 176, 0.35);
   border-radius: 50%;
-  background: rgba(245, 230, 211, 0.12);
+  background: rgba(245, 230, 211, 0.14);
   color: var(--cream);
   font-size: 1.15rem;
   line-height: 1;
@@ -540,12 +548,12 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
 }
 
 .fh-pwa-popup-close:hover {
-  background: #d81b60;
-  border-color: #d81b60;
+  background: var(--gradient-main);
+  border-color: var(--gold);
   transform: scale(1.06);
 }
 
@@ -560,14 +568,15 @@ footer {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(216, 27, 96, 0.24);
-  border: 1px solid rgba(216, 27, 96, 0.52);
-  color: #ff80ab;
+  background: rgba(245, 230, 211, 0.14);
+  border: 1px solid rgba(212, 165, 116, 0.48);
+  color: var(--pink-3);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
   flex-shrink: 0;
+  box-shadow: var(--top-highlight);
 }
 
 .fh-pwa-popup-text {
@@ -600,7 +609,7 @@ footer {
   right: 0;
   height: 3.5px;
   width: 100%;
-  background: linear-gradient(90deg, #ff80ab 0%, #d81b60 100%);
+  background: var(--gradient-premium);
   animation: fhPopupCountdown 5s linear forwards;
 }
 
