@@ -443,28 +443,47 @@ html:not(.fa-loaded) .fa-brands {
   });
 </script>
 
-  <section class="fh-app-showcase" dir="rtl" lang="ur">
-  <!-- انسٹال بٹن (صرف ان صارفین کے لیے جن کے پاس ایپ انسٹال نہیں) -->
-  <div id="fh-install-btn-wrapper" style="display: none; text-align: center; margin-bottom: 18px;">
+<!-- 1. 5 سیکنڈ کا خودکار انسٹال پاپ اپ (صرف غیر انسٹال صارفین کے لیے) -->
+<div id="fh-pwa-popup" class="fh-pwa-popup" style="display: none;" dir="rtl" lang="ur">
+  <button type="button" id="fh-pwa-popup-close" class="fh-pwa-popup-close" aria-label="بند کریں">&times;</button>
+  <div class="fh-pwa-popup-body">
+    <div class="fh-pwa-popup-icon">
+      <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+    </div>
+    <div class="fh-pwa-popup-text">
+      <strong>فکرِ حق موبائل ایپ انسٹال کریں</strong>
+      <span>تیز رفتار مطالعے اور فوری رسائی کے لیے ایپ اپنے فون میں محفوظ کریں۔</span>
+    </div>
+  </div>
+  <button type="button" id="fh-pwa-popup-install-btn" class="btn-3d fh-pwa-popup-btn">
+    ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
+  </button>
+  <div class="fh-pwa-popup-progress"></div>
+</div>
+
+<!-- 2. صفحے کے آخر میں مستقل انسٹال بٹن اور ایپ کے اعداد و شمار -->
+<section class="fh-pwa-section" dir="rtl" lang="ur">
+  <!-- یہ بٹن صرف انہیں نظر آئے گا جنہوں نے ایپ انسٹال نہیں کی -->
+  <div id="fh-pwa-install-wrap" class="fh-pwa-install-wrap" style="display: none;">
     <button type="button" id="installAppBtn" class="btn-3d" style="display: none;">
       ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
     </button>
   </div>
 
-  <!-- ایپ کے حقیقی اعداد و شمار کے دو پروفیشنل خانے -->
-  <div class="fh-app-stats-grid">
-    <div class="fh-stat-pill fh-app-stat-card">
+  <!-- ایپ انسٹال اور ایکٹو یوزرز کے پروفیشنل کاؤنٹر خانے -->
+  <div class="fh-pwa-stats-grid">
+    <div class="fh-stat-pill fh-pwa-stat-card">
       <span class="fh-stat-label">
-        <i class="fas fa-cloud-download-alt" aria-hidden="true"></i> ایپ کی کل تنصیبات (انسٹال)
+        <i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> ایپ کی مجموعی تنصیبات
       </span>
-      <span id="fh-app-total-installs" class="fh-stat-value">0</span>
+      <span id="fhpage-app-total-installs-count" class="fh-stat-value">0</span>
     </div>
 
-    <div class="fh-stat-pill fh-app-stat-card">
+    <div class="fh-stat-pill fh-pwa-stat-card">
       <span class="fh-stat-label">
         <i class="fas fa-user-check" aria-hidden="true"></i> ایپ کے فعال صارفین
       </span>
-      <span id="fh-app-active-users" class="fh-stat-value">0</span>
+      <span id="fhpage-app-active-users-count" class="fh-stat-value">0</span>
     </div>
   </div>
 </section>
