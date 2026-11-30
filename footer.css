@@ -418,3 +418,160 @@ footer {
     gap: 10px;
   }
 }
+
+/* ===== ایپ انسٹال بٹن، پاپ اپ اور ایپ اعداد و شمار ===== */
+.fh-pwa-section {
+  width: 100%;
+  max-width: 920px;
+  margin: 34px auto 0;
+  padding: 0 16px;
+  font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.fh-pwa-install-wrap {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.fh-pwa-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  width: 100%;
+}
+
+.fh-pwa-stat-card {
+  background: linear-gradient(135deg, var(--brown-2) 0%, var(--brown-3) 100%);
+  border: 1px solid rgba(216, 27, 96, 0.35);
+}
+
+.fh-pwa-stat-card .fh-stat-label i {
+  margin-left: 8px;
+  color: var(--pink-3);
+}
+
+/* 5 سیکنڈ کا تیرتا ہوا پاپ اپ کارڈ */
+.fh-pwa-popup {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 99999;
+  width: min(370px, calc(100vw - 32px));
+  background: linear-gradient(135deg, var(--brown-2) 0%, var(--dark) 100%);
+  color: var(--cream);
+  border: 1.5px solid var(--pink-3);
+  border-radius: 16px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fh-pwa-popup.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fh-pwa-popup-close {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(245, 230, 211, 0.14);
+  color: var(--cream);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.fh-pwa-popup-close:hover {
+  background: var(--pink-3);
+}
+
+.fh-pwa-popup-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 22px;
+}
+
+.fh-pwa-popup-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(216, 27, 96, 0.22);
+  border: 1px solid rgba(216, 27, 96, 0.45);
+  color: var(--pink-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.fh-pwa-popup-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+}
+
+.fh-pwa-popup-text strong {
+  font-size: 0.98rem;
+  color: var(--cream);
+  line-height: 1.7;
+}
+
+.fh-pwa-popup-text span {
+  font-size: 0.82rem;
+  color: var(--pink-1);
+  line-height: 1.7;
+}
+
+.fh-pwa-popup-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+/* 5 سیکنڈ کا ٹائمر بار */
+.fh-pwa-popup-progress {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--pink-3);
+  animation: fhPopupCountdown 5s linear forwards;
+}
+
+@keyframes fhPopupCountdown {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+@media (max-width: 600px) {
+  .fh-pwa-stats-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .fh-pwa-popup {
+    right: 16px;
+    bottom: 16px;
+  }
+}
