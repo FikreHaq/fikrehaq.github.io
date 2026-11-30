@@ -2,6 +2,7 @@ import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebase
 import {
     getDatabase,
     ref,
+    get,
     runTransaction,
     onValue,
     set,
@@ -26,13 +27,21 @@ const FH_IDS = Object.freeze({
     liveTotal: "fhpage-live-total-count",
     livePage: "fhpage-live-page-count",
 
+    // ایپ انسٹال اور ایکٹو یوزرز
+    appTotalInstalls: "fhpage-app-total-installs-count",
+    appActiveUsers: "fhpage-app-active-users-count",
+
     copyrightYear: "fhpage-copyright-year-val",
 
     cacheTotalVisits: "fhpage_rtdb_total_v4",
     cachePageVisitsPrefix: "fhpage_rtdb_page_v4_",
     cacheTotalViews: "fhpage_rtdb_views_total_v1",
-    cachePageViewsPrefix: "fhpage_rtdb_views_page_v1_"
+    cachePageViewsPrefix: "fhpage_rtdb_views_page_v1_",
+    cacheAppInstalls: "fhpage_rtdb_app_installs_v1",
+    cacheAppActive: "fhpage_rtdb_app_active_v1"
 });
+
+const ACTIVE_USER_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; // 30 دن تک ایپ استعمال کرنے والے صارفین
 
 const firebaseConfig = {
     apiKey: "AIzaSyC8BPwK7PGa9hk0o6isRMfxl-n6cnGop2s",
@@ -48,6 +57,9 @@ const firebaseConfig = {
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
+let latestTotalInstalls = 0;
+let latestActiveUsers = 0;
+
 function sanitizeKey(str) {
     return str
         .replace(/[\/\-.#$\[\]]+/g, "_")
@@ -60,28 +72,21 @@ function getPageKey() {
     const hasTrailingSlash = /\/+$/.test(rawPath);
     const trimmed = rawPath.replace(/^\/+|\/+$/g, "");
 
-    if (!trimmed) {
-        return "index";
-    }
+    if (!trimmed) return "index";
 
-    // اگر پاتھ کا آخری حصہ بذاتِ خود index یا index.html ہے
     if (/(?:^|\/)index(?:\.html)?$/i.test(trimmed)) {
         const folderPart = trimmed.replace(/(?:^|\/)index(?:\.html)?$/i, "");
         const cleanFolder = sanitizeKey(folderPart);
         return cleanFolder ? `${cleanFolder}_index` : "index";
     }
 
-    // اگر پاتھ کے آخر میں .html ہے (مثلاً /hk/g.html) تو صرف .html ہٹا کر سادہ key بنائیں
     if (/\.html$/i.test(trimmed)) {
         const withoutHtml = trimmed.replace(/\.html$/i, "");
         return sanitizeKey(withoutHtml) || "index";
     }
 
-    // اگر آخر میں slash ہے (مثلاً /bs/) یا نہ index ہے نہ .html (مثلاً /bs) تو انڈیکس والی key بنائیں
     const cleanDir = sanitizeKey(trimmed);
-    if (!cleanDir) {
-        return "index";
-    }
+    if (!cleanDir) return "index";
     return hasTrailingSlash || !cleanDir.endsWith("_index") ? `${cleanDir}_index` : cleanDir;
 }
 
@@ -100,6 +105,80 @@ function updateUI(el, cacheKey, value) {
         } catch (_) {}
     }
     el.textContent = formatCount(safeVal);
+}
+
+function renderAppMetricsUI() {
+    const installsEl = document.getElementById(FH_IDS.appTotalInstalls);
+    const activeEl = document.getElementById(FH_IDS.appActiveUsers);
+
+    // اس بات کو یقینی بنائیں کہ کل انسٹالز ہمیشہ ایکٹو یوزرز کے برابر یا زیادہ ہوں
+    const normalizedInstalls = Math.max(latestTotalInstalls, latestActiveUsers);
+
+    updateUI(installsEl, FH_IDS.cacheAppInstalls, normalizedInstalls);
+    updateUI(activeEl, FH_IDS.cacheAppActive, latestActiveUsers);
+}
+
+// ایپ انسٹال اور ایکٹو حاضری کو فائر بیس میں محفوظ کرنے کا عمل
+async function recordAppInstallAndHeartbeat(deviceId) {
+    if (!deviceId) return;
+    const cleanId = sanitizeKey(deviceId);
+    const userRef = ref(db, `pwa_users/${cleanId}`);
+    const totalInstallsRef = ref(db, "pwa_stats/total_installs");
+    const now = Date.now();
+
+    try {
+        const snap = await get(userRef);
+        if (!snap.exists()) {
+            // نیا انسٹال: یوزر ریکارڈ بنائیں اور کل انسٹالز میں 1 کا اضافہ کریں
+            await set(userRef, {
+                installedAt: now,
+                lastSeen: now,
+                active: true
+            });
+            await runTransaction(totalInstallsRef, (curr) => {
+                return typeof curr === "number" && !Number.isNaN(curr) ? curr + 1 : 1;
+            });
+        } else {
+            // پرانا انسٹال شدہ صارف: صرف آخری حاضری (lastSeen) اپڈیٹ کریں
+            await set(userRef, {
+                installedAt: snap.val().installedAt || now,
+                lastSeen: now,
+                active: true
+            });
+        }
+    } catch (err) {
+        console.error("[FH Counter] App install sync error:", err);
+    }
+}
+
+function subscribeAppStats() {
+    // 1. کل انسٹال شدہ ایپس سنیں
+    onValue(ref(db, "pwa_stats/total_installs"), (snap) => {
+        const val = snap.val();
+        latestTotalInstalls = typeof val === "number" && val >= 0 ? val : 0;
+        renderAppMetricsUI();
+    });
+
+    // 2. ایکٹو یوزرز (جنہوں نے پچھلے 30 دن میں ایپ استعمال کی ہے) سنیں
+    onValue(ref(db, "pwa_users"), (snap) => {
+        const data = snap.val();
+        const now = Date.now();
+        let activeCount = 0;
+
+        if (data && typeof data === "object") {
+            activeCount = Object.values(data).filter((u) => {
+                return u && typeof u.lastSeen === "number" && (now - u.lastSeen) <= ACTIVE_USER_WINDOW_MS;
+            }).length;
+        }
+
+        latestActiveUsers = activeCount;
+        renderAppMetricsUI();
+
+        // اگر پرانے انسٹال صارفین کی وجہ سے total_installs کم ہو تو خودکار درست کریں
+        if (activeCount > latestTotalInstalls) {
+            set(ref(db, "pwa_stats/total_installs"), activeCount).catch(() => {});
+        }
+    });
 }
 
 function incrementDbPath(dbPath) {
@@ -168,19 +247,14 @@ function setupPresence(pageKey) {
     };
 
     onValue(connectedRef, (snap) => {
-        if (snap.val() === true) {
-            markOnline();
-        }
+        if (snap.val() === true) markOnline();
     });
 
     window.addEventListener("pagehide", markOffline);
     window.addEventListener("beforeunload", markOffline);
     document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "hidden") {
-            markOffline();
-        } else if (document.visibilityState === "visible") {
-            markOnline();
-        }
+        if (document.visibilityState === "hidden") markOffline();
+        else if (document.visibilityState === "visible") markOnline();
     });
 }
 
@@ -218,18 +292,39 @@ async function runCounters() {
     const liveTotalEl = document.getElementById(FH_IDS.liveTotal);
     const livePageEl = document.getElementById(FH_IDS.livePage);
 
-    // 1. پہلے کیش شدہ قدریں دکھائیں تاکہ صفحہ فوری صاف نظر آئے
+    // 1. کیش شدہ قدریں فوری دکھائیں
     const cachedTotalVisits = parseInt(localStorage.getItem(totalVisitsCacheKey) || "", 10);
     const cachedPageVisits = parseInt(localStorage.getItem(pageVisitsCacheKey) || "", 10);
     const cachedTotalViews = parseInt(localStorage.getItem(totalViewsCacheKey) || "", 10);
     const cachedPageViews = parseInt(localStorage.getItem(pageViewsCacheKey) || "", 10);
+    const cachedAppInstalls = parseInt(localStorage.getItem(FH_IDS.cacheAppInstalls) || "", 10);
+    const cachedAppActive = parseInt(localStorage.getItem(FH_IDS.cacheAppActive) || "", 10);
 
     if (!Number.isNaN(cachedTotalVisits)) updateUI(totalVisitsEl, null, cachedTotalVisits);
     if (!Number.isNaN(cachedPageVisits)) updateUI(pageVisitsEl, null, cachedPageVisits);
     if (!Number.isNaN(cachedTotalViews)) updateUI(totalViewsEl, null, cachedTotalViews);
     if (!Number.isNaN(cachedPageViews)) updateUI(pageViewsEl, null, cachedPageViews);
+    if (!Number.isNaN(cachedAppInstalls)) {
+        latestTotalInstalls = cachedAppInstalls;
+        renderAppMetricsUI();
+    }
+    if (!Number.isNaN(cachedAppActive)) {
+        latestActiveUsers = cachedAppActive;
+        renderAppMetricsUI();
+    }
 
-    // 2. پہلے گنتی بڑھائیں تاکہ ٹرانزیکشن مکمل ہو کر لائیو لسنر تازہ ترین عدد دکھائے
+    // 2. اگر ایپ پہلے سے انسٹال شدہ ہے تو حاضری درج کریں
+    const existingDeviceId = localStorage.getItem("fh_pwa_device_uuid_v1");
+    const isInstalledFlag = localStorage.getItem("fh_pwa_installed_v1") === "1";
+    const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+    if (existingDeviceId && (isInstalledFlag || isStandalone)) {
+        recordAppInstallAndHeartbeat(existingDeviceId);
+    }
+
+    // 3. ویب سائٹ ملاحظات اور زائرین کی گنتی
     const writes = [];
     if (!sessionStorage.getItem(sessionKey)) {
         sessionStorage.setItem(sessionKey, "1");
@@ -241,7 +336,7 @@ async function runCounters() {
 
     await Promise.allSettled(writes);
 
-    // 3. اب لائیو اپ ڈیٹس اور آن لائن زائرین کو سننا شروع کریں
+    // 4. لائیو اپ ڈیٹس سنیں
     subscribeLiveCount("total", totalVisitsEl, totalVisitsCacheKey);
     subscribeLiveCount(pageKey, pageVisitsEl, pageVisitsCacheKey);
     subscribeLiveCount("views_total", totalViewsEl, totalViewsCacheKey);
@@ -250,7 +345,18 @@ async function runCounters() {
     subscribeLivePresenceCount("presence/site", liveTotalEl);
     subscribeLivePresenceCount(`presence/pages/${pageKey}`, livePageEl);
     setupPresence(pageKey);
+
+    // 5. ایپ انسٹال اور ایکٹو یوزرز کی لائیو گنتی سنیں
+    subscribeAppStats();
 }
+
+// app.js سے نئے انسٹال کا پیغام وصول کرنے کا لسنر
+window.addEventListener("fh-pwa-installed", (e) => {
+    const deviceId = e.detail?.deviceId || localStorage.getItem("fh_pwa_device_uuid_v1");
+    if (deviceId) {
+        recordAppInstallAndHeartbeat(deviceId);
+    }
+});
 
 function initDeferred() {
     syncFooter();
