@@ -393,7 +393,7 @@ footer {
   height: 100%;
   background: var(--pink-3, #d81b60);
   transform-origin: right center;
-  animation: fhToastCountdown 5s linear forwards;
+  animation: fhToastCountdown 8s linear forwards;
 }
 
 @keyframes fhToastCountdown {
