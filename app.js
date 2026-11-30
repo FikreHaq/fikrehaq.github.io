@@ -102,7 +102,7 @@
           }
         }, 350);
       }
-    }, 5000);
+    }, 9000);
   }
 
   function showInstallUI() {
