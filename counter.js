@@ -118,7 +118,6 @@ function renderAppMetricsUI() {
     updateUI(activeEl, FH_IDS.cacheAppActive, latestActiveUsers);
 }
 
-// نیا ہو یا پرانا انسٹال شدہ صارف: اگر ابھی تک مجموعی تنصیبات میں شامل نہیں ہوا تو ایک بار ضرور شامل کریں
 async function recordAppInstallAndHeartbeat(deviceId) {
     if (!deviceId) return;
     const cleanId = sanitizeKey(deviceId);
@@ -148,6 +147,26 @@ async function recordAppInstallAndHeartbeat(deviceId) {
     }
 }
 
+async function markAppUninstalled(deviceId) {
+    if (!deviceId) return;
+    const cleanId = sanitizeKey(deviceId);
+    const userRef = ref(db, `pwa_users/${cleanId}`);
+
+    try {
+        const snap = await get(userRef);
+        if (!snap.exists()) return;
+        const existing = snap.val();
+        await set(userRef, {
+            installedAt: typeof existing.installedAt === "number" ? existing.installedAt : Date.now(),
+            lastSeen: typeof existing.lastSeen === "number" ? existing.lastSeen : 0,
+            active: false,
+            countedInstalled: Boolean(existing.countedInstalled)
+        });
+    } catch (err) {
+        console.error("[FH Counter] App uninstall sync error:", err);
+    }
+}
+
 function subscribeAppStats() {
     onValue(ref(db, "pwa_stats/total_installs"), (snap) => {
         const val = snap.val();
@@ -162,7 +181,12 @@ function subscribeAppStats() {
 
         if (data && typeof data === "object") {
             activeCount = Object.values(data).filter((u) => {
-                return u && typeof u.lastSeen === "number" && (now - u.lastSeen) <= ACTIVE_USER_WINDOW_MS;
+                return (
+                    u &&
+                    u.active === true &&
+                    typeof u.lastSeen === "number" &&
+                    (now - u.lastSeen) <= ACTIVE_USER_WINDOW_MS
+                );
             }).length;
         }
 
@@ -306,7 +330,6 @@ async function runCounters() {
         renderAppMetricsUI();
     }
 
-    // ایپ پہلے سے انسٹال شدہ ہو یا ایپ موڈ میں کھلی ہو تو ایک بار انسٹال میں شامل اور فعال حاضری درج کریں
     const existingDeviceId = localStorage.getItem("fh_pwa_device_uuid_v1");
     const isInstalledFlag = localStorage.getItem("fh_pwa_installed_v1") === "1";
     const isStandalone =
@@ -344,6 +367,13 @@ window.addEventListener("fh-pwa-installed", (e) => {
     const deviceId = e.detail?.deviceId || localStorage.getItem("fh_pwa_device_uuid_v1");
     if (deviceId) {
         recordAppInstallAndHeartbeat(deviceId);
+    }
+});
+
+window.addEventListener("fh-pwa-uninstalled", (e) => {
+    const deviceId = e.detail?.deviceId || localStorage.getItem("fh_pwa_device_uuid_v1");
+    if (deviceId) {
+        markAppUninstalled(deviceId);
     }
 });
 
