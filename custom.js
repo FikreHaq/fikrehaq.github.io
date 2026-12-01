@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // --- A. SMOOTH REVEAL ON SCROLL ---
     const cards = document.querySelectorAll('.cat-card, .scholar-card, .bayan-item, .stat-box');
+    
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(e => {
@@ -21,69 +22,16 @@ document.addEventListener('DOMContentLoaded', function () {
             observer.observe(el);
         });
     } else {
+        // Fallback for older browsers
         cards.forEach(el => {
             el.style.opacity = '1';
             el.style.transform = 'translateY(0)';
         });
     }
 
-    // --- B. MOBILE SIDEBAR LOGIC (Zero-Lag Fix) ---
-    const mobileMenuBtn  = document.getElementById('mobileMenuBtn');
-    const closeSidebar   = document.getElementById('closeSidebar');
-    const mobileSidebar  = document.getElementById('mobileSidebar');
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
-    const mobileLinks    = document.querySelectorAll('.mobile-nav-links a, .mobile-link');
-
-    function openSidebar(e) {
-        if (e) e.preventDefault();
-        if (mobileSidebar)  mobileSidebar.classList.add('active');
-        if (sidebarOverlay) sidebarOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeSidebarFunc(e) {
-        if (e) e.preventDefault();
-        if (mobileSidebar)  mobileSidebar.classList.remove('active');
-        if (sidebarOverlay) sidebarOverlay.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    if (mobileMenuBtn)  mobileMenuBtn.addEventListener('click', openSidebar, { passive: false });
-    if (closeSidebar)   closeSidebar.addEventListener('click', closeSidebarFunc, { passive: false });
-    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebarFunc, { passive: false });
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeSidebarFunc();
-    });
-
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', function (e) {
-            const href = this.getAttribute('href') || '';
-            closeSidebarFunc();
-
-            if (href === '#' || href === '') {
-                e.preventDefault();
-                return;
-            }
-
-            if (href.charAt(0) === '#') {
-                const target = document.getElementById(href.slice(1)) || document.querySelector(href);
-                if (target) {
-                    e.preventDefault();
-                    setTimeout(() => {
-                        const nav = document.querySelector('.navbar');
-                        const offset = (nav ? nav.offsetHeight : 0) + 15;
-                        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                        window.scrollTo({ top: top, behavior: 'smooth' });
-                        if (history.replaceState) history.replaceState(null, '', href);
-                    }, 150);
-                }
-            }
-        });
-    });
-
-    // --- C. SMART AUTO-HIDE & BIDIRECTIONAL SCROLL BUTTON ---
+    // --- B. SMART AUTO-HIDE & BIDIRECTIONAL SCROLL BUTTON ---
     let scrollBtn = document.getElementById('scrollToTopBtn');
+    
     if (!scrollBtn) {
         scrollBtn = document.createElement('button');
         scrollBtn.id = 'scrollToTopBtn';
@@ -118,11 +66,13 @@ document.addEventListener('DOMContentLoaded', function () {
             document.documentElement.scrollHeight
         );
 
+        // اگر پیج سکرول کے قابل نہیں تو بٹن چھپا دیں
         if (fullHeight <= windowHeight + 100) {
             scrollBtn.classList.remove('show');
             return;
         }
 
+        // سکرول کی سمت کا تعین
         if (currentScrollY <= 15) {
             setButtonDirection('down');
         } else if (currentScrollY + windowHeight >= fullHeight - 15) {
@@ -136,14 +86,17 @@ document.addEventListener('DOMContentLoaded', function () {
         lastScrollY = currentScrollY;
         scrollBtn.classList.add('show');
 
+        // 3 سیکنڈ بعد بٹن خودکار طور پر چھپ جائے
         if (scrollTimer) clearTimeout(scrollTimer);
         scrollTimer = setTimeout(() => {
             scrollBtn.classList.remove('show');
         }, 3000);
     }
 
+    // Passive event listener for better scroll performance
     window.addEventListener('scroll', handleScrollBehavior, { passive: true });
 
+    // بٹن پر کلک کرنے کا ایکشن
     scrollBtn.addEventListener('click', function (e) {
         e.preventDefault();
         const fullHeight = Math.max(
