@@ -339,50 +339,126 @@ document.addEventListener('DOMContentLoaded', function () {
 
         setTimeout(adjustNavbar, 200);
 
-        // "مزید..." ڈراپ ڈاؤن ٹوگل
-        document.addEventListener('click', (e) => {
-            const trigger = e.target.closest('.more-menu-wrapper .dropdown-trigger');
-            if (trigger) {
+        // ============================================================
+        // 🔧 نیا اضافہ: ڈیسک ٹاپ ڈراپ ڈاؤن + سب مینیو ٹوگل (Event Delegation)
+        // ============================================================
+        navContainer.addEventListener('click', (e) => {
+            // 1. سب مینیو ٹرگر (عقائد و کلام، اصلاحی مجالس وغیرہ)
+            const submenuTrigger = e.target.closest('.submenu-trigger');
+            if (submenuTrigger) {
                 e.preventDefault();
                 e.stopPropagation();
-                
-                const item = trigger.closest('.nav-item');
-                if (!item) return;
-                
-                const isOpen = item.classList.contains('is-open');
-                
-                document.querySelectorAll('.more-menu-wrapper .is-open').forEach(el => {
-                    el.classList.remove('is-open');
-                    const t = el.querySelector('.dropdown-trigger');
-                    if (t) t.setAttribute('aria-expanded', 'false');
-                });
-                
+
+                const subItem = submenuTrigger.closest('.dropdown-item.has-submenu');
+                if (!subItem) return;
+
+                const isOpen = subItem.classList.contains('is-sub-open');
+
+                // اسی ڈراپ ڈاؤن کے دوسرے سب مینیوز بند کریں
+                const parentDropdown = subItem.closest('.dropdown-menu');
+                if (parentDropdown) {
+                    parentDropdown.querySelectorAll('.dropdown-item.is-sub-open').forEach(el => {
+                        if (el !== subItem) {
+                            el.classList.remove('is-sub-open');
+                            const t = el.querySelector('.submenu-trigger');
+                            if (t) t.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                }
+
+                // موجودہ سب مینیو ٹوگل کریں
+                subItem.classList.toggle('is-sub-open', !isOpen);
+                submenuTrigger.setAttribute('aria-expanded', String(!isOpen));
+
+                // سب مینیو کی پوزیشننگ (اگر بائیں جانب جگہ نہ ہو)
                 if (!isOpen) {
-                    item.classList.add('is-open');
-                    trigger.setAttribute('aria-expanded', 'true');
+                    const submenuList = subItem.querySelector('.submenu-list');
+                    if (submenuList) {
+                        requestAnimationFrame(() => {
+                            const rect = submenuList.getBoundingClientRect();
+                            if (rect.left < 10) {
+                                submenuList.classList.add('open-left');
+                            } else {
+                                submenuList.classList.remove('open-left');
+                            }
+                        });
+                    }
                 }
                 return;
             }
 
-            if (!e.target.closest('.more-menu-wrapper')) {
-                document.querySelectorAll('.more-menu-wrapper .is-open').forEach(el => {
+            // 2. ڈیسک ٹاپ ڈراپ ڈاؤن ٹرگر (زمرہ جات وغیرہ)
+            const dropdownTrigger = e.target.closest('#desktopNavLinks .dropdown-trigger');
+            if (dropdownTrigger) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const item = dropdownTrigger.closest('.nav-item.has-dropdown');
+                if (!item) return;
+
+                const isOpen = item.classList.contains('is-open');
+
+                // دوسرے ڈیسک ٹاپ ڈراپ ڈاؤنز بند کریں
+                desktopNavLinks.querySelectorAll('.nav-item.is-open').forEach(el => {
+                    if (el !== item) {
+                        el.classList.remove('is-open');
+                        const t = el.querySelector('.dropdown-trigger');
+                        if (t) t.setAttribute('aria-expanded', 'false');
+                        // اندر کے سب مینیوز بھی بند کریں
+                        el.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
+                            sub.classList.remove('is-sub-open');
+                            const st = sub.querySelector('.submenu-trigger');
+                            if (st) st.setAttribute('aria-expanded', 'false');
+                        });
+                    }
+                });
+
+                // موجودہ ڈراپ ڈاؤن ٹوگل کریں
+                item.classList.toggle('is-open', !isOpen);
+                dropdownTrigger.setAttribute('aria-expanded', String(!isOpen));
+
+                // بند کرتے وقت اندر کے سب مینیوز بھی بند کریں
+                if (isOpen) {
+                    item.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
+                        sub.classList.remove('is-sub-open');
+                        const st = sub.querySelector('.submenu-trigger');
+                        if (st) st.setAttribute('aria-expanded', 'false');
+                    });
+                }
+                return;
+            }
+        });
+
+        // باہر کلک پر ڈیسک ٹاپ ڈراپ ڈاؤنز بند کریں
+        document.addEventListener('click', (e) => {
+            // اگر کلک desktopNavLinks کے باہر ہے
+            if (!e.target.closest('#desktopNavLinks') && !e.target.closest('.more-menu-wrapper')) {
+                desktopNavLinks.querySelectorAll('.nav-item.is-open').forEach(el => {
                     el.classList.remove('is-open');
                     const t = el.querySelector('.dropdown-trigger');
                     if (t) t.setAttribute('aria-expanded', 'false');
+                    el.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
+                        sub.classList.remove('is-sub-open');
+                        const st = sub.querySelector('.submenu-trigger');
+                        if (st) st.setAttribute('aria-expanded', 'false');
+                    });
                 });
             }
         });
 
-        // Escape کلید
+        // Escape کلید سے ڈیسک ٹاپ ڈراپ ڈاؤنز بند کریں
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                document.querySelectorAll('.more-menu-wrapper .is-open').forEach(el => {
-                    el.classList.remove('is-open');
-                    const t = el.querySelector('.dropdown-trigger');
+                desktopNavLinks.querySelectorAll('.nav-item.is-open, .dropdown-item.is-sub-open').forEach(el => {
+                    el.classList.remove('is-open', 'is-sub-open');
+                    const t = el.querySelector('.dropdown-trigger, .submenu-trigger');
                     if (t) t.setAttribute('aria-expanded', 'false');
                 });
             }
         });
+        // ============================================================
+        // 🔧 نیا اضافہ یہاں تک ختم
+        // ============================================================
 
     })();
 
@@ -431,10 +507,42 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (mobileDropdown) {
         mobileDropdown.addEventListener('click', (e) => {
+            // لنک پر کلک کرنے پر مینیو بند ہو
             if (e.target.closest('a.mobile-link') && isMobileOpen) {
                 setMobileOpen(false);
             }
         });
     }
+
+    // ============================================================
+    // 🔧 نیا اضافہ: موبائل سب مینیو ٹوگل (Grid Accordion)
+    // ============================================================
+    document.querySelectorAll('.mobile-submenu-toggle').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const group = toggle.closest('.mobile-group');
+            if (!group) return;
+
+            const isOpen = group.classList.contains('is-open');
+
+            // Accordion effect: دوسرے گروپس بند کریں (اختیاری — اگر ایک سے زیادہ کھلے رکھنے ہوں تو یہ حصہ ہٹا دیں)
+            document.querySelectorAll('.mobile-group.is-open').forEach(g => {
+                if (g !== group) {
+                    g.classList.remove('is-open');
+                    const t = g.querySelector('.mobile-submenu-toggle');
+                    if (t) t.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // موجودہ گروپ ٹوگل کریں
+            group.classList.toggle('is-open', !isOpen);
+            toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+    });
+    // ============================================================
+    // 🔧 نیا اضافہ یہاں تک ختم
+    // ============================================================
 
 });
