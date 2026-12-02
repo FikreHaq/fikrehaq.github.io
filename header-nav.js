@@ -1,267 +1,440 @@
-// ===== C. SMART RESPONSIVE "مزید..." MENU (Dynamic, ResizeObserver-based) =====
-(function initSmartMoreMenu() {
-    const navbar = document.querySelector('.navbar');
-    const navContainer = document.querySelector('.nav-container');
-    const desktopNavLinks = document.getElementById('desktopNavLinks');
-    const logo = document.querySelector('.navbar .logo');
-    const navActions = document.querySelector('.nav-actions');
-    const btn3d = document.querySelector('.navbar .btn-3d');
+// ===== 1. DOM CONTENT LOADED (UI Logic) =====
+document.addEventListener('DOMContentLoaded', function () {
 
-    if (!navContainer || !desktopNavLinks) return;
-
-    const BREAKPOINT = 750;
-    const GAP = 8;
-    const MORE_BUTTON_ESTIMATED_WIDTH = 130; // "مزید..." بٹن کی محتاط چوڑائی
-    const SAFETY_PADDING = 24; // حفاظتی بفر
-
-    let moreMenuWrapper = null; // Dynamic wrapper
-    let moreMenuDropdown = null; // Dynamic dropdown
-    let moreNavItem = null; // Dynamic nav-item
-    let isAdjusting = false;
-    let originalItemsOrder = []; // اصل ترتیب محفوظ رکھنے کے لیے
-
-    // اسکرول پر ہیڈر اسٹیٹ
-    const handleNavbarScroll = () => {
-        if (!navbar) return;
-        navbar.classList.toggle('is-scrolled', window.scrollY > 12);
-    };
-    window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-    handleNavbarScroll();
-
-    // اصل آئٹمز کی ترتیب ایک بار محفوظ کریں
-    function cacheOriginalOrder() {
-        originalItemsOrder = Array.from(desktopNavLinks.querySelectorAll('.nav-item'));
-    }
-    cacheOriginalOrder();
-
-    // ===== Dynamic "مزید..." مینیو بنائیں =====
-    function createMoreMenuStructure() {
-        if (moreMenuWrapper) return; // پہلے سے موجود ہے
-
-        moreMenuWrapper = document.createElement('ul');
-        moreMenuWrapper.className = 'more-menu-wrapper';
-        moreMenuWrapper.setAttribute('role', 'menubar');
-
-        moreNavItem = document.createElement('li');
-        moreNavItem.className = 'nav-item has-dropdown';
-        moreNavItem.setAttribute('role', 'none');
-
-        const trigger = document.createElement('button');
-        trigger.type = 'button';
-        trigger.className = 'nav-link dropdown-trigger';
-        trigger.setAttribute('role', 'menuitem');
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.setAttribute('aria-haspopup', 'true');
-        trigger.innerHTML = '<span>مزید...</span><i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>';
-
-        moreMenuDropdown = document.createElement('ul');
-        moreMenuDropdown.className = 'dropdown-menu';
-        moreMenuDropdown.setAttribute('role', 'menu');
-        moreMenuDropdown.setAttribute('aria-label', 'مزید روابط');
-
-        moreNavItem.appendChild(trigger);
-        moreNavItem.appendChild(moreMenuDropdown);
-        moreMenuWrapper.appendChild(moreNavItem);
-
-        // navContainer میں desktopNavLinks کے بعد شامل کریں
-        navContainer.insertBefore(moreMenuWrapper, navActions);
-    }
-
-    // ===== Dynamic "مزید..." مینیو ہٹائیں =====
-    function destroyMoreMenuStructure() {
-        if (moreMenuWrapper && moreMenuWrapper.parentNode) {
-            moreMenuWrapper.parentNode.removeChild(moreMenuWrapper);
-        }
-        moreMenuWrapper = null;
-        moreMenuDropdown = null;
-        moreNavItem = null;
-    }
-
-    // ===== دستیاب چوڑائی کا حساب =====
-    function getAvailableWidth() {
-        const containerWidth = navContainer.offsetWidth;
-        const logoWidth = logo ? logo.offsetWidth : 0;
-        const actionsWidth = navActions ? navActions.offsetWidth : 0;
-        const btn3dWidth = btn3d ? btn3d.offsetWidth : 0;
-        
-        return containerWidth - logoWidth - actionsWidth - btn3dWidth - SAFETY_PADDING - (GAP * 3);
-    }
-
-    // ===== تمام آئٹمز کو اصل ترتیب میں واپس لائیں =====
-    function restoreAllItems() {
-        // پہلے moreMenu سے آئٹمز واپس لائیں
-        if (moreMenuDropdown) {
-            const movedItems = Array.from(moreMenuDropdown.querySelectorAll('.nav-item'));
-            movedItems.forEach(item => {
-                desktopNavLinks.appendChild(item);
+    // --- A. SMOOTH REVEAL ON SCROLL ---
+    const cards = document.querySelectorAll('.cat-card, .scholar-card, .bayan-item, .stat-box');
+    
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                    obs.unobserve(e.target);
+                }
             });
-        }
+        }, { threshold: 0.05, rootMargin: '50px' });
 
-        // پھر اصل ترتیب کے مطابق ترتیب دیں
-        originalItemsOrder.forEach(item => {
-            if (item.parentNode !== desktopNavLinks) {
-                desktopNavLinks.appendChild(item);
-            }
-        });
-    }
-
-    // ===== مین "ایڈجسٹ" فنکشن =====
-    function adjustNavbar() {
-        if (isAdjusting) return;
-        isAdjusting = true;
-
-        requestAnimationFrame(() => {
-            // موبائل ہو تو سب ری سیٹ
-            if (window.innerWidth <= BREAKPOINT) {
-                restoreAllItems();
-                destroyMoreMenuStructure();
-                isAdjusting = false;
-                return;
-            }
-
-            // 1. پہلے سب آئٹمز کو اصل جگہ پر واپس لائیں (تاکہ درست ناپ ہو)
-            restoreAllItems();
-            destroyMoreMenuStructure();
-
-            // ایک frame انتظار کریں تاکہ DOM اپ ڈیٹ ہو اور چوڑائیاں درست ہوں
-            requestAnimationFrame(() => {
-                const availableWidth = getAvailableWidth();
-                const items = Array.from(desktopNavLinks.querySelectorAll('.nav-item'));
-                
-                if (items.length === 0) {
-                    isAdjusting = false;
-                    return;
-                }
-
-                // 2. ہر آئٹم کی چوڑائی ناپیں اور فٹ ہونے والے آئٹمز الگ کریں
-                let currentWidth = 0;
-                let visibleItems = [];
-                let overflowItems = [];
-                let needsMoreMenu = false;
-
-                for (let i = 0; i < items.length; i++) {
-                    const item = items[i];
-                    const itemWidth = item.offsetWidth + GAP;
-
-                    // پہلا آئٹم ہمیشہ نظر آنا چاہیے
-                    if (i === 0) {
-                        visibleItems.push(item);
-                        currentWidth += itemWidth;
-                        continue;
-                    }
-
-                    // اگر یہ آئٹم فٹ ہو رہا ہے تو شامل کریں
-                    // لیکن یہ بھی چیک کریں کہ اگر بعد میں آئٹمز بچ جائیں تو "مزید..." بٹن کے لیے جگہ ہو
-                    const remainingItems = items.length - i - 1;
-                    const willNeedMoreButton = remainingItems > 0 && 
-                        (currentWidth + itemWidth > availableWidth);
-
-                    if (!willNeedMoreButton && currentWidth + itemWidth <= availableWidth) {
-                        visibleItems.push(item);
-                        currentWidth += itemWidth;
-                    } else if (willNeedMoreButton) {
-                        // "مزید..." بٹن کے لیے جگہ reserve کریں
-                        const spaceForMoreButton = availableWidth - currentWidth;
-                        if (spaceForMoreButton >= MORE_BUTTON_ESTIMATED_WIDTH + GAP) {
-                            // "مزید..." بٹن سما جائے گا، لیکن یہ آئٹم نہیں سما رہا
-                            needsMoreMenu = true;
-                            overflowItems.push(item);
-                        } else {
-                            // "مزید..." بٹن بھی نہیں سما رہا، تو پچھلا آئٹم بھی منتقل کریں
-                            needsMoreMenu = true;
-                            const lastVisible = visibleItems.pop();
-                            currentWidth -= (lastVisible.offsetWidth + GAP);
-                            overflowItems.unshift(lastVisible);
-                            overflowItems.push(item);
-                        }
-                    } else {
-                        // آئٹم فٹ نہیں ہو رہا
-                        needsMoreMenu = true;
-                        overflowItems.push(item);
-                    }
-                }
-
-                // 3. اگر کوئی overflow ہے تو "مزید..." مینیو بنائیں
-                if (needsMoreMenu && overflowItems.length > 0) {
-                    createMoreMenuStructure();
-                    overflowItems.forEach(item => {
-                        moreMenuDropdown.appendChild(item);
-                    });
-                }
-
-                isAdjusting = false;
-            });
-        });
-    }
-
-    // ===== ResizeObserver — Flickering سے بچنے کے لیے =====
-    let resizeRafId = null;
-    const resizeObserver = new ResizeObserver(() => {
-        if (resizeRafId) cancelAnimationFrame(resizeRafId);
-        resizeRafId = requestAnimationFrame(() => {
-            adjustNavbar();
-        });
-    });
-
-    resizeObserver.observe(navContainer);
-
-    // ونڈو resize پر بھی ایڈجسٹ کریں (کیونکہ ResizeObserver صرف container دیکھتا ہے)
-    let windowResizeTimer = null;
-    window.addEventListener('resize', () => {
-        if (windowResizeTimer) clearTimeout(windowResizeTimer);
-        windowResizeTimer = setTimeout(() => {
-            adjustNavbar();
-        }, 80);
-    }, { passive: true });
-
-    // ابتدائی ایڈجسٹمنٹ (فونٹس لوڈ ہونے کے بعد)
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-            setTimeout(adjustNavbar, 50);
+        cards.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+            observer.observe(el);
         });
     } else {
-        window.addEventListener('load', () => {
-            setTimeout(adjustNavbar, 50);
+        cards.forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
         });
     }
 
-    // پہلی بار فوری ایڈجسٹ
-    setTimeout(adjustNavbar, 100);
+    // --- B. SMART AUTO-HIDE & BIDIRECTIONAL SCROLL BUTTON ---
+    let scrollBtn = document.getElementById('scrollToTopBtn');
+    
+    if (!scrollBtn) {
+        scrollBtn = document.createElement('button');
+        scrollBtn.id = 'scrollToTopBtn';
+        scrollBtn.type = 'button';
+        scrollBtn.setAttribute('aria-label', 'سکرول کریں');
+        scrollBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>';
+        document.body.appendChild(scrollBtn);
+    }
 
-    // ===== "مزید..." ڈراپ ڈاؤن ٹوگل (Event Delegation) =====
-    document.addEventListener('click', (e) => {
-        const trigger = e.target.closest('.more-menu-wrapper .dropdown-trigger');
-        if (trigger) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            const item = trigger.closest('.nav-item');
-            const isOpen = item.classList.contains('is-open');
-            
-            item.classList.toggle('is-open', !isOpen);
-            trigger.setAttribute('aria-expanded', String(!isOpen));
+    let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    let scrollDirection = 'down';
+    let scrollTimer = null;
+
+    function setButtonDirection(dir) {
+        scrollDirection = dir;
+        if (dir === 'down') {
+            scrollBtn.classList.add('scroll-down');
+            scrollBtn.setAttribute('title', 'نیچے جائیں');
+            scrollBtn.setAttribute('aria-label', 'نیچے جائیں');
+        } else {
+            scrollBtn.classList.remove('scroll-down');
+            scrollBtn.setAttribute('title', 'اوپر جائیں');
+            scrollBtn.setAttribute('aria-label', 'اوپر جائیں');
+        }
+    }
+
+    function handleScrollBehavior() {
+        const currentScrollY = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        const fullHeight = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+        );
+
+        if (fullHeight <= windowHeight + 100) {
+            scrollBtn.classList.remove('show');
             return;
         }
 
-        // باہر کلک پر بند کریں
-        if (!e.target.closest('.more-menu-wrapper')) {
-            document.querySelectorAll('.more-menu-wrapper .is-open').forEach(el => {
-                el.classList.remove('is-open');
-                const t = el.querySelector('.dropdown-trigger');
-                if (t) t.setAttribute('aria-expanded', 'false');
-            });
+        if (currentScrollY <= 15) {
+            setButtonDirection('down');
+        } else if (currentScrollY + windowHeight >= fullHeight - 15) {
+            setButtonDirection('up');
+        } else if (currentScrollY > lastScrollY + 4) {
+            setButtonDirection('down');
+        } else if (currentScrollY < lastScrollY - 4) {
+            setButtonDirection('up');
+        }
+
+        lastScrollY = currentScrollY;
+        scrollBtn.classList.add('show');
+
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+            scrollBtn.classList.remove('show');
+        }, 3000);
+    }
+
+    window.addEventListener('scroll', handleScrollBehavior, { passive: true });
+
+    scrollBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const fullHeight = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+        );
+
+        if (scrollDirection === 'down') {
+            window.scrollTo({ top: fullHeight, behavior: 'smooth' });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     });
 
-    // Escape کلید سے بند کریں
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            document.querySelectorAll('.more-menu-wrapper .is-open').forEach(el => {
-                el.classList.remove('is-open');
-                const t = el.querySelector('.dropdown-trigger');
-                if (t) t.setAttribute('aria-expanded', 'false');
+    // --- C. SMART RESPONSIVE "مزید..." MENU (Crash-Proof) ---
+    (function initSmartMoreMenu() {
+        const navbar = document.querySelector('.navbar');
+        const navContainer = document.querySelector('.nav-container');
+        const desktopNavLinks = document.getElementById('desktopNavLinks');
+        const logo = document.querySelector('.navbar .logo');
+        const navActions = document.querySelector('.nav-actions');
+        const btn3d = document.querySelector('.navbar .btn-3d');
+
+        if (!navContainer || !desktopNavLinks) return;
+
+        const BREAKPOINT = 750;
+        const GAP = 8;
+        const MORE_BUTTON_WIDTH = 130;
+        const SAFETY_PADDING = 24;
+
+        let moreMenuWrapper = null;
+        let moreMenuDropdown = null;
+        let moreNavItem = null;
+        let originalItemsOrder = [];
+        let isAdjusting = false;
+        let lastLayoutState = null;
+
+        // اسکرول پر ہیڈر اسٹیٹ
+        if (navbar) {
+            const handleNavbarScroll = () => {
+                navbar.classList.toggle('is-scrolled', window.scrollY > 12);
+            };
+            window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+            handleNavbarScroll();
+        }
+
+        // اصل ترتیب محفوظ کریں
+        function cacheOriginalOrder() {
+            originalItemsOrder = Array.from(desktopNavLinks.querySelectorAll('.nav-item'));
+        }
+        cacheOriginalOrder();
+
+        // Dynamic "مزید..." مینیو بنائیں
+        function createMoreMenuStructure() {
+            if (moreMenuWrapper) return;
+
+            moreMenuWrapper = document.createElement('ul');
+            moreMenuWrapper.className = 'more-menu-wrapper';
+            moreMenuWrapper.setAttribute('role', 'menubar');
+
+            moreNavItem = document.createElement('li');
+            moreNavItem.className = 'nav-item has-dropdown';
+            moreNavItem.setAttribute('role', 'none');
+
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'nav-link dropdown-trigger';
+            trigger.setAttribute('role', 'menuitem');
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.setAttribute('aria-haspopup', 'true');
+            trigger.innerHTML = '<span>مزید...</span><i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>';
+
+            moreMenuDropdown = document.createElement('ul');
+            moreMenuDropdown.className = 'dropdown-menu';
+            moreMenuDropdown.setAttribute('role', 'menu');
+            moreMenuDropdown.setAttribute('aria-label', 'مزید روابط');
+
+            moreNavItem.appendChild(trigger);
+            moreNavItem.appendChild(moreMenuDropdown);
+            moreMenuWrapper.appendChild(moreNavItem);
+
+            if (navActions && navActions.parentNode) {
+                navActions.parentNode.insertBefore(moreMenuWrapper, navActions);
+            } else {
+                navContainer.appendChild(moreMenuWrapper);
+            }
+        }
+
+        // Dynamic "مزید..." مینیو ہٹائیں
+        function destroyMoreMenuStructure() {
+            if (moreMenuWrapper && moreMenuWrapper.parentNode) {
+                moreMenuWrapper.parentNode.removeChild(moreMenuWrapper);
+            }
+            moreMenuWrapper = null;
+            moreMenuDropdown = null;
+            moreNavItem = null;
+        }
+
+        // دستیاب چوڑائی
+        function getAvailableWidth() {
+            const containerWidth = navContainer.offsetWidth;
+            const logoWidth = logo ? logo.offsetWidth : 0;
+            const actionsWidth = navActions ? navActions.offsetWidth : 0;
+            const btn3dWidth = btn3d ? btn3d.offsetWidth : 0;
+            
+            return containerWidth - logoWidth - actionsWidth - btn3dWidth - SAFETY_PADDING - (GAP * 3);
+        }
+
+        // تمام آئٹمز کو اصل ترتیب میں واپس لائیں
+        function restoreAllItems() {
+            if (moreMenuDropdown) {
+                const movedItems = Array.from(moreMenuDropdown.querySelectorAll('.nav-item'));
+                movedItems.forEach(item => {
+                    desktopNavLinks.appendChild(item);
+                });
+            }
+
+            originalItemsOrder.forEach(item => {
+                if (item.parentNode !== desktopNavLinks) {
+                    desktopNavLinks.appendChild(item);
+                }
             });
         }
-    });
 
-})();
+        // مین ایڈجسٹ فنکشن (Crash-Proof)
+        function adjustNavbar() {
+            if (isAdjusting) return;
+            
+            // موبائل ہو تو سب ری سیٹ
+            if (window.innerWidth <= BREAKPOINT) {
+                if (moreMenuWrapper) {
+                    isAdjusting = true;
+                    restoreAllItems();
+                    destroyMoreMenuStructure();
+                    lastLayoutState = 'mobile';
+                    isAdjusting = false;
+                }
+                return;
+            }
+
+            const currentWidth = navContainer.offsetWidth;
+            const currentItemsCount = originalItemsOrder.length;
+            const currentStateKey = `${currentWidth}-${currentItemsCount}`;
+            
+            if (lastLayoutState === currentStateKey) {
+                return;
+            }
+
+            isAdjusting = true;
+
+            try {
+                restoreAllItems();
+                destroyMoreMenuStructure();
+
+                requestAnimationFrame(() => {
+                    try {
+                        const availableWidth = getAvailableWidth();
+                        const items = Array.from(desktopNavLinks.querySelectorAll('.nav-item'));
+                        
+                        if (items.length === 0) {
+                            lastLayoutState = currentStateKey;
+                            isAdjusting = false;
+                            return;
+                        }
+
+                        let currentWidthUsed = 0;
+                        let visibleItems = [];
+                        let overflowItems = [];
+
+                        for (let i = 0; i < items.length; i++) {
+                            const item = items[i];
+                            const itemWidth = item.offsetWidth + GAP;
+
+                            if (i === 0) {
+                                visibleItems.push(item);
+                                currentWidthUsed += itemWidth;
+                                continue;
+                            }
+
+                            const remainingAfterThis = items.length - i - 1;
+                            const needMoreButtonAfter = remainingAfterThis > 0;
+                            const spaceNeededForMoreButton = needMoreButtonAfter ? (MORE_BUTTON_WIDTH + GAP) : 0;
+
+                            if (currentWidthUsed + itemWidth + spaceNeededForMoreButton <= availableWidth) {
+                                visibleItems.push(item);
+                                currentWidthUsed += itemWidth;
+                            } else {
+                                if (currentWidthUsed + MORE_BUTTON_WIDTH + GAP <= availableWidth) {
+                                    overflowItems.push(item);
+                                } else {
+                                    const lastVisible = visibleItems.pop();
+                                    currentWidthUsed -= (lastVisible.offsetWidth + GAP);
+                                    overflowItems.unshift(lastVisible);
+                                    overflowItems.push(item);
+                                }
+                            }
+                        }
+
+                        if (overflowItems.length > 0) {
+                            createMoreMenuStructure();
+                            overflowItems.forEach(item => {
+                                moreMenuDropdown.appendChild(item);
+                            });
+                        }
+
+                        lastLayoutState = currentStateKey;
+                    } catch (err) {
+                        console.warn('adjustNavbar inner error:', err);
+                    } finally {
+                        isAdjusting = false;
+                    }
+                });
+            } catch (err) {
+                console.warn('adjustNavbar error:', err);
+                isAdjusting = false;
+            }
+        }
+
+        // Debounced Resize Handler
+        let resizeTimer = null;
+        function handleResize() {
+            if (resizeTimer) clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                adjustNavbar();
+            }, 150);
+        }
+
+        window.addEventListener('resize', handleResize, { passive: true });
+
+        // ابتدائی ایڈجسٹمنٹ
+        function initialAdjust() {
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    setTimeout(adjustNavbar, 100);
+                });
+            } else {
+                setTimeout(adjustNavbar, 100);
+            }
+        }
+
+        if (document.readyState === 'complete') {
+            initialAdjust();
+        } else {
+            window.addEventListener('load', initialAdjust);
+        }
+
+        setTimeout(adjustNavbar, 200);
+
+        // "مزید..." ڈراپ ڈاؤن ٹوگل
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('.more-menu-wrapper .dropdown-trigger');
+            if (trigger) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const item = trigger.closest('.nav-item');
+                if (!item) return;
+                
+                const isOpen = item.classList.contains('is-open');
+                
+                document.querySelectorAll('.more-menu-wrapper .is-open').forEach(el => {
+                    el.classList.remove('is-open');
+                    const t = el.querySelector('.dropdown-trigger');
+                    if (t) t.setAttribute('aria-expanded', 'false');
+                });
+                
+                if (!isOpen) {
+                    item.classList.add('is-open');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+                return;
+            }
+
+            if (!e.target.closest('.more-menu-wrapper')) {
+                document.querySelectorAll('.more-menu-wrapper .is-open').forEach(el => {
+                    el.classList.remove('is-open');
+                    const t = el.querySelector('.dropdown-trigger');
+                    if (t) t.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+
+        // Escape کلید
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.more-menu-wrapper .is-open').forEach(el => {
+                    el.classList.remove('is-open');
+                    const t = el.querySelector('.dropdown-trigger');
+                    if (t) t.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+
+    })();
+
+    // --- D. MOBILE MENU LOGIC ---
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDropdown = document.getElementById('mobileDropdownMenu');
+    const mobileBackdrop = document.getElementById('mobileBackdrop');
+    let isMobileOpen = false;
+    let backdropTimer = null;
+
+    const setMobileOpen = (open) => {
+        isMobileOpen = open;
+        if (mobileMenuBtn) {
+            mobileMenuBtn.classList.toggle('is-active', open);
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            mobileMenuBtn.setAttribute('aria-label', open ? 'مینو بند کریں' : 'مینو کھولیں');
+        }
+        if (mobileDropdown) {
+            mobileDropdown.classList.toggle('is-open', open);
+            mobileDropdown.setAttribute('aria-hidden', String(!open));
+        }
+        if (mobileBackdrop) {
+            clearTimeout(backdropTimer);
+            if (open) {
+                mobileBackdrop.hidden = false;
+                requestAnimationFrame(() => mobileBackdrop.classList.add('is-open'));
+            } else {
+                mobileBackdrop.classList.remove('is-open');
+                backdropTimer = setTimeout(() => {
+                    if (!isMobileOpen) mobileBackdrop.hidden = true;
+                }, 240);
+            }
+        }
+    };
+
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMobileOpen(!isMobileOpen);
+        });
+    }
+
+    if (mobileBackdrop) {
+        mobileBackdrop.addEventListener('click', () => setMobileOpen(false));
+    }
+
+    if (mobileDropdown) {
+        mobileDropdown.addEventListener('click', (e) => {
+            if (e.target.closest('a.mobile-link') && isMobileOpen) {
+                setMobileOpen(false);
+            }
+        });
+    }
+
+});
