@@ -65,14 +65,14 @@
   border-radius: 10px 18px 10px 18px;
 }
 
-/* ===== ڈیسک ٹاپ نیویگیشن لنکس — Right-Side Alignment (250px Logo Space) ===== */
+/* ===== ڈیسک ٹاپ نیویگیشن لنکس — Right-Aligned (خالی جگہ بائیں جانب) ===== */
 .nav-links {
   list-style: none;
   margin: 0;
-  margin-right: auto; /* RTL میں آئٹمز کو دائیں جانب push کرتا ہے */
-  margin-left: 0;
+  margin-right: 0;
+  margin-left: auto; /* RTL میں آئٹمز کو دائیں جانب رکھتا ہے اور خالی جگہ بائیں طرف رہتی ہے */
   padding: 0;
-  padding-right: 200px;
+  padding-right: 200px; /* لوگو اور ٹائٹل کے لیے دائیں جانب 200px کا فاصلہ */
   display: flex;
   align-items: center;
   gap: 0.5rem;
