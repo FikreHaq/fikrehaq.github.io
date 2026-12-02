@@ -451,12 +451,25 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     })();
 
-    // --- D. MOBILE MENU LOGIC ---
+    // --- D. MOBILE MENU LOGIC (صرف موبائل مینیو کھلے ہونے پر نیچے کی باڈی پر کلک/ٹیب روکنا) ---
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDropdown = document.getElementById('mobileDropdownMenu');
     const mobileBackdrop = document.getElementById('mobileBackdrop');
+    const pageBodyTargets = document.querySelectorAll('main, section, footer');
     let isMobileOpen = false;
     let backdropTimer = null;
+
+    const setBodyInteractive = (interactive) => {
+        // صرف موبائل ویو (<= 750px) پر باڈی کے نیچے والے حصے کو لاک/ان لاک کریں
+        const lockBody = !interactive && window.innerWidth <= 750;
+
+        pageBodyTargets.forEach(el => {
+            el.style.pointerEvents = lockBody ? 'none' : '';
+            if ('inert' in el) {
+                el.inert = lockBody;
+            }
+        });
+    };
 
     const setMobileOpen = (open) => {
         isMobileOpen = open;
@@ -473,14 +486,20 @@ document.addEventListener('DOMContentLoaded', function () {
             clearTimeout(backdropTimer);
             if (open) {
                 mobileBackdrop.hidden = false;
+                mobileBackdrop.style.pointerEvents = 'auto';
                 requestAnimationFrame(() => mobileBackdrop.classList.add('is-open'));
             } else {
                 mobileBackdrop.classList.remove('is-open');
                 backdropTimer = setTimeout(() => {
-                    if (!isMobileOpen) mobileBackdrop.hidden = true;
+                    if (!isMobileOpen) {
+                        mobileBackdrop.hidden = true;
+                        mobileBackdrop.style.pointerEvents = '';
+                    }
                 }, 220);
             }
         }
+
+        setBodyInteractive(!open);
     };
 
     if (mobileMenuBtn) {
@@ -491,7 +510,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (mobileBackdrop) {
-        mobileBackdrop.addEventListener('click', () => setMobileOpen(false));
+        mobileBackdrop.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setMobileOpen(false);
+        });
     }
 
     if (mobileDropdown) {
@@ -501,6 +524,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    // اگر اسکرین سائز بڑھا کر ڈیسک ٹاپ کیا جائے تو باڈی کو فوراً نارمل کریں
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 750 && isMobileOpen) {
+            setMobileOpen(false);
+        } else if (!isMobileOpen) {
+            setBodyInteractive(true);
+        }
+    }, { passive: true });
 
     // --- E. MOBILE SUBMENU TOGGLE (Grid Accordion) ---
     document.querySelectorAll('.mobile-submenu-toggle').forEach(toggle => {
