@@ -1,9 +1,9 @@
-// ===== 1. DOM CONTENT LOADED (Ultra-Fast for Huge Pages) =====
+// ===== 1. DOM CONTENT LOADED (Ultra-Fast & 200px Padding-Aware UI Logic) =====
 document.addEventListener('DOMContentLoaded', function () {
 
-    // --- A. SMOOTH REVEAL ON SCROLL (صرف کم یا درمیانے کارڈز پر) ---
+    // --- A. SMOOTH REVEAL ON SCROLL (بڑے پیجز پر زیرو لیگ) ---
     const cards = document.querySelectorAll('.cat-card, .scholar-card, .bayan-item, .stat-box');
-    const MAX_ANIMATED_CARDS = 45; // بڑے پیجز پر فوری دکھائیں تاکہ پہلی تعامل یا اسکرول میں رکاوٹ نہ آئے
+    const MAX_ANIMATED_CARDS = 45;
 
     if (cards.length > 0) {
         if ('IntersectionObserver' in window && cards.length <= MAX_ANIMATED_CARDS) {
@@ -113,8 +113,6 @@ document.addEventListener('DOMContentLoaded', function () {
         refreshPageMetrics();
         handleScrollBehavior();
     }, { passive: true });
-
-    // بڑے پیج پر body کے بجائے صرف load/resize پر میٹرکس تازہ رکھیں تاکہ لیگ نہ ہو
     window.addEventListener('load', refreshPageMetrics, { once: true });
 
     scrollBtn.addEventListener('click', function (e) {
@@ -126,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // --- C. SMART RESPONSIVE "مزید..." MENU (Instant First Open) ---
+    // --- C. SMART RESPONSIVE "مزید..." MENU (200px Padding-Aware & Instant) ---
     (function initSmartMoreMenu() {
         const navbar = document.querySelector('.navbar');
         const navContainer = document.querySelector('.nav-container');
@@ -216,13 +214,20 @@ document.addEventListener('DOMContentLoaded', function () {
             moreNavItem = null;
         }
 
+        // دستیاب چوڑائی (desktopNavLinks کی padding-right اور padding-left سمیت)
         function getAvailableWidth() {
-            const containerWidth = navContainer.clientWidth || navContainer.offsetWidth || 0;
+            const containerStyles = window.getComputedStyle(navContainer);
+            const containerPadX = (parseFloat(containerStyles.paddingLeft) || 0) + (parseFloat(containerStyles.paddingRight) || 0);
+            const containerInnerWidth = (navContainer.clientWidth || navContainer.offsetWidth || 0) - containerPadX;
+
+            const linksStyles = window.getComputedStyle(desktopNavLinks);
+            const linksPadX = (parseFloat(linksStyles.paddingLeft) || 0) + (parseFloat(linksStyles.paddingRight) || 0);
+
             const logoWidth = logo ? (logo.offsetWidth || 0) : 0;
             const actionsWidth = navActions ? (navActions.offsetWidth || 0) : 0;
             const btn3dWidth = btn3d ? (btn3d.offsetWidth || 0) : 0;
 
-            return containerWidth - logoWidth - actionsWidth - btn3dWidth - SAFETY_PADDING - (GAP * 3);
+            return containerInnerWidth - logoWidth - linksPadX - actionsWidth - btn3dWidth - SAFETY_PADDING - (GAP * 3);
         }
 
         function restoreAllItems() {
@@ -346,7 +351,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // ============================================================
-        // تیز ڈراپ ڈاؤن اور سب مینیو ٹوگل (پہلی بار کھلنے میں زیرو اٹکاؤ)
+        // ڈیسک ٹاپ + "مزید..." ڈراپ ڈاؤن اور سب مینیو ٹوگل
         // ============================================================
         const allDesktopDropdownTriggers = '.nav-links .dropdown-trigger, .more-menu-wrapper .dropdown-trigger';
         let activeOpenItem = null;
