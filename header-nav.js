@@ -1,36 +1,37 @@
-// ===== 1. DOM CONTENT LOADED (UI Logic) =====
+// ===== 1. DOM CONTENT LOADED (Fast & Lag-Free UI Logic) =====
 document.addEventListener('DOMContentLoaded', function () {
 
-    // --- A. SMOOTH REVEAL ON SCROLL ---
+    // --- A. FAST SMOOTH REVEAL ON SCROLL (بڑے پیجز کے لیے آپٹیمائزڈ) ---
     const cards = document.querySelectorAll('.cat-card, .scholar-card, .bayan-item, .stat-box');
-    
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.style.opacity = '1';
-                    e.target.style.transform = 'translateY(0)';
-                    obs.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.05, rootMargin: '50px' });
+    const MAX_ANIMATED_CARDS = 80; // بہت بڑے پیجز پر سینکڑوں آبزرورز سے بچاؤ
 
-        cards.forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
-            observer.observe(el);
-        });
-    } else {
-        cards.forEach(el => {
-            el.style.opacity = '1';
-            el.style.transform = 'translateY(0)';
-        });
+    if (cards.length > 0) {
+        if ('IntersectionObserver' in window && cards.length <= MAX_ANIMATED_CARDS) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.04, rootMargin: '80px' });
+
+            cards.forEach(el => {
+                el.classList.add('fh-reveal-init');
+                observer.observe(el);
+            });
+        } else {
+            // بڑے پیجز پر فوری دکھائیں تاکہ سکرولنگ میں کوئی رکاوٹ نہ آئے
+            cards.forEach(el => {
+                el.classList.remove('fh-reveal-init');
+                el.classList.add('is-revealed');
+            });
+        }
     }
 
-    // --- B. SMART AUTO-HIDE & BIDIRECTIONAL SCROLL BUTTON ---
+    // --- B. SMART AUTO-HIDE & BIDIRECTIONAL SCROLL BUTTON (Zero Forced Reflow) ---
     let scrollBtn = document.getElementById('scrollToTopBtn');
-    
+
     if (!scrollBtn) {
         scrollBtn = document.createElement('button');
         scrollBtn.id = 'scrollToTopBtn';
@@ -43,8 +44,24 @@ document.addEventListener('DOMContentLoaded', function () {
     let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
     let scrollDirection = 'down';
     let scrollTimer = null;
+    let scrollRafId = null;
+
+    let cachedWindowHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+    let cachedFullHeight = Math.max(
+        document.body ? document.body.scrollHeight : 0,
+        document.documentElement ? document.documentElement.scrollHeight : 0
+    );
+
+    function refreshPageMetrics() {
+        cachedWindowHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+        cachedFullHeight = Math.max(
+            document.body ? document.body.scrollHeight : 0,
+            document.documentElement ? document.documentElement.scrollHeight : 0
+        );
+    }
 
     function setButtonDirection(dir) {
+        if (scrollDirection === dir) return;
         scrollDirection = dir;
         if (dir === 'down') {
             scrollBtn.classList.add('scroll-down');
@@ -57,22 +74,19 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    function handleScrollBehavior() {
-        const currentScrollY = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-        const fullHeight = Math.max(
-            document.body.scrollHeight,
-            document.documentElement.scrollHeight
-        );
+    function updateScrollButton() {
+        scrollRafId = null;
 
-        if (fullHeight <= windowHeight + 100) {
+        if (cachedFullHeight <= cachedWindowHeight + 100) {
             scrollBtn.classList.remove('show');
             return;
         }
 
+        const currentScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+
         if (currentScrollY <= 15) {
             setButtonDirection('down');
-        } else if (currentScrollY + windowHeight >= fullHeight - 15) {
+        } else if (currentScrollY + cachedWindowHeight >= cachedFullHeight - 15) {
             setButtonDirection('up');
         } else if (currentScrollY > lastScrollY + 4) {
             setButtonDirection('down');
@@ -89,23 +103,36 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 3000);
     }
 
+    function handleScrollBehavior() {
+        if (!scrollRafId) {
+            scrollRafId = requestAnimationFrame(updateScrollButton);
+        }
+    }
+
     window.addEventListener('scroll', handleScrollBehavior, { passive: true });
+    window.addEventListener('resize', () => {
+        refreshPageMetrics();
+        handleScrollBehavior();
+    }, { passive: true });
+
+    // نئے مواد (جیسے ڈائنامک لسٹ) لوڈ ہونے پر اونچائی اپ ڈیٹ کریں
+    if ('ResizeObserver' in window && document.body) {
+        const bodyObserver = new ResizeObserver(() => {
+            refreshPageMetrics();
+        });
+        bodyObserver.observe(document.body);
+    }
 
     scrollBtn.addEventListener('click', function (e) {
         e.preventDefault();
-        const fullHeight = Math.max(
-            document.body.scrollHeight,
-            document.documentElement.scrollHeight
-        );
-
-        if (scrollDirection === 'down') {
-            window.scrollTo({ top: fullHeight, behavior: 'smooth' });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        refreshPageMetrics();
+        window.scrollTo({
+            top: scrollDirection === 'down' ? cachedFullHeight : 0,
+            behavior: 'smooth'
+        });
     });
 
-    // --- C. SMART RESPONSIVE "مزید..." MENU (Crash-Proof) ---
+    // --- C. SMART RESPONSIVE "مزید..." MENU (Crash-Proof & Cached) ---
     (function initSmartMoreMenu() {
         const navbar = document.querySelector('.navbar');
         const navContainer = document.querySelector('.nav-container');
@@ -125,25 +152,33 @@ document.addEventListener('DOMContentLoaded', function () {
         let moreMenuDropdown = null;
         let moreNavItem = null;
         let originalItemsOrder = [];
-        let isAdjusting = false;
+        let itemWidthsCache = new Map();
+        let rafPending = false;
         let lastLayoutState = null;
 
-        // اسکرول پر ہیڈر اسٹیٹ
+        // اسکرول پر ہیڈر اسٹیٹ (صرف ضرورت پڑنے پر کلاس بدلیں)
         if (navbar) {
+            let isNavbarScrolled = false;
             const handleNavbarScroll = () => {
-                navbar.classList.toggle('is-scrolled', window.scrollY > 12);
+                const shouldBeScrolled = (window.scrollY || 0) > 12;
+                if (shouldBeScrolled !== isNavbarScrolled) {
+                    isNavbarScrolled = shouldBeScrolled;
+                    navbar.classList.toggle('is-scrolled', isNavbarScrolled);
+                }
             };
             window.addEventListener('scroll', handleNavbarScroll, { passive: true });
             handleNavbarScroll();
         }
 
-        // اصل ترتیب محفوظ کریں
-        function cacheOriginalOrder() {
+        function cacheOriginalOrderAndWidths() {
             originalItemsOrder = Array.from(desktopNavLinks.querySelectorAll('.nav-item'));
+            itemWidthsCache.clear();
+            originalItemsOrder.forEach(item => {
+                itemWidthsCache.set(item, item.offsetWidth || 0);
+            });
         }
-        cacheOriginalOrder();
+        cacheOriginalOrderAndWidths();
 
-        // Dynamic "مزید..." مینیو بنائیں
         function createMoreMenuStructure() {
             if (moreMenuWrapper) return;
 
@@ -179,7 +214,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Dynamic "مزید..." مینیو ہٹائیں
         function destroyMoreMenuStructure() {
             if (moreMenuWrapper && moreMenuWrapper.parentNode) {
                 moreMenuWrapper.parentNode.removeChild(moreMenuWrapper);
@@ -189,167 +223,161 @@ document.addEventListener('DOMContentLoaded', function () {
             moreNavItem = null;
         }
 
-        // دستیاب چوڑائی
         function getAvailableWidth() {
-            const containerWidth = navContainer.offsetWidth;
-            const logoWidth = logo ? logo.offsetWidth : 0;
-            const actionsWidth = navActions ? navActions.offsetWidth : 0;
-            const btn3dWidth = btn3d ? btn3d.offsetWidth : 0;
-            
+            const containerWidth = navContainer.clientWidth || navContainer.offsetWidth || 0;
+            const logoWidth = logo ? (logo.offsetWidth || 0) : 0;
+            const actionsWidth = navActions ? (navActions.offsetWidth || 0) : 0;
+            const btn3dWidth = btn3d ? (btn3d.offsetWidth || 0) : 0;
+
             return containerWidth - logoWidth - actionsWidth - btn3dWidth - SAFETY_PADDING - (GAP * 3);
         }
 
-        // تمام آئٹمز کو اصل ترتیب میں واپس لائیں
         function restoreAllItems() {
-            if (moreMenuDropdown) {
-                const movedItems = Array.from(moreMenuDropdown.querySelectorAll('.nav-item'));
-                movedItems.forEach(item => {
-                    desktopNavLinks.appendChild(item);
-                });
+            const fragment = document.createDocumentFragment();
+            originalItemsOrder.forEach(item => {
+                fragment.appendChild(item);
+            });
+            desktopNavLinks.appendChild(fragment);
+        }
+
+        function adjustNavbar(forceRecalculate) {
+            if (window.innerWidth <= BREAKPOINT) {
+                if (lastLayoutState !== 'mobile') {
+                    restoreAllItems();
+                    destroyMoreMenuStructure();
+                    lastLayoutState = 'mobile';
+                }
+                return;
             }
 
-            originalItemsOrder.forEach(item => {
-                if (item.parentNode !== desktopNavLinks) {
-                    desktopNavLinks.appendChild(item);
+            const currentWidth = navContainer.clientWidth || navContainer.offsetWidth || 0;
+            const currentStateKey = `${currentWidth}-${originalItemsOrder.length}`;
+
+            if (!forceRecalculate && lastLayoutState === currentStateKey) {
+                return;
+            }
+
+            if (rafPending) return;
+            rafPending = true;
+
+            requestAnimationFrame(() => {
+                try {
+                    // پہلے آئٹمز واپس لائیں تاکہ اصل چوڑائی درست ناپی جا سکے
+                    restoreAllItems();
+
+                    originalItemsOrder.forEach(item => {
+                        const w = item.offsetWidth;
+                        if (w > 0) itemWidthsCache.set(item, w);
+                    });
+
+                    const availableWidth = getAvailableWidth();
+                    const items = originalItemsOrder;
+
+                    if (items.length === 0) {
+                        destroyMoreMenuStructure();
+                        lastLayoutState = currentStateKey;
+                        return;
+                    }
+
+                    let currentWidthUsed = 0;
+                    const visibleItems = [];
+                    const overflowItems = [];
+
+                    for (let i = 0; i < items.length; i++) {
+                        const item = items[i];
+                        const itemWidth = (itemWidthsCache.get(item) || item.offsetWidth || 0) + GAP;
+
+                        if (i === 0) {
+                            visibleItems.push(item);
+                            currentWidthUsed += itemWidth;
+                            continue;
+                        }
+
+                        const remainingAfterThis = items.length - i - 1;
+                        const needMoreButtonAfter = remainingAfterThis > 0;
+                        const spaceNeededForMoreButton = needMoreButtonAfter ? (MORE_BUTTON_WIDTH + GAP) : 0;
+
+                        if (currentWidthUsed + itemWidth + spaceNeededForMoreButton <= availableWidth) {
+                            visibleItems.push(item);
+                            currentWidthUsed += itemWidth;
+                        } else if (currentWidthUsed + MORE_BUTTON_WIDTH + GAP <= availableWidth) {
+                            overflowItems.push(item);
+                        } else if (visibleItems.length > 1) {
+                            const lastVisible = visibleItems.pop();
+                            currentWidthUsed -= ((itemWidthsCache.get(lastVisible) || lastVisible.offsetWidth || 0) + GAP);
+                            overflowItems.unshift(lastVisible);
+                            overflowItems.push(item);
+                        } else {
+                            overflowItems.push(item);
+                        }
+                    }
+
+                    if (overflowItems.length > 0) {
+                        createMoreMenuStructure();
+                        const dropFragment = document.createDocumentFragment();
+                        overflowItems.forEach(item => dropFragment.appendChild(item));
+                        moreMenuDropdown.appendChild(dropFragment);
+                    } else {
+                        destroyMoreMenuStructure();
+                    }
+
+                    lastLayoutState = currentStateKey;
+                } catch (err) {
+                    console.warn('adjustNavbar error:', err);
+                } finally {
+                    rafPending = false;
                 }
             });
         }
 
-        // مین ایڈجسٹ فنکشن (Crash-Proof)
-        function adjustNavbar() {
-            if (isAdjusting) return;
-            
-            // موبائل ہو تو سب ری سیٹ
-            if (window.innerWidth <= BREAKPOINT) {
-                if (moreMenuWrapper) {
-                    isAdjusting = true;
-                    restoreAllItems();
-                    destroyMoreMenuStructure();
-                    lastLayoutState = 'mobile';
-                    isAdjusting = false;
-                }
-                return;
-            }
-
-            const currentWidth = navContainer.offsetWidth;
-            const currentItemsCount = originalItemsOrder.length;
-            const currentStateKey = `${currentWidth}-${currentItemsCount}`;
-            
-            if (lastLayoutState === currentStateKey) {
-                return;
-            }
-
-            isAdjusting = true;
-
-            try {
-                restoreAllItems();
-                destroyMoreMenuStructure();
-
-                requestAnimationFrame(() => {
-                    try {
-                        const availableWidth = getAvailableWidth();
-                        const items = Array.from(desktopNavLinks.querySelectorAll('.nav-item'));
-                        
-                        if (items.length === 0) {
-                            lastLayoutState = currentStateKey;
-                            isAdjusting = false;
-                            return;
-                        }
-
-                        let currentWidthUsed = 0;
-                        let visibleItems = [];
-                        let overflowItems = [];
-
-                        for (let i = 0; i < items.length; i++) {
-                            const item = items[i];
-                            const itemWidth = item.offsetWidth + GAP;
-
-                            if (i === 0) {
-                                visibleItems.push(item);
-                                currentWidthUsed += itemWidth;
-                                continue;
-                            }
-
-                            const remainingAfterThis = items.length - i - 1;
-                            const needMoreButtonAfter = remainingAfterThis > 0;
-                            const spaceNeededForMoreButton = needMoreButtonAfter ? (MORE_BUTTON_WIDTH + GAP) : 0;
-
-                            if (currentWidthUsed + itemWidth + spaceNeededForMoreButton <= availableWidth) {
-                                visibleItems.push(item);
-                                currentWidthUsed += itemWidth;
-                            } else {
-                                if (currentWidthUsed + MORE_BUTTON_WIDTH + GAP <= availableWidth) {
-                                    overflowItems.push(item);
-                                } else {
-                                    const lastVisible = visibleItems.pop();
-                                    currentWidthUsed -= (lastVisible.offsetWidth + GAP);
-                                    overflowItems.unshift(lastVisible);
-                                    overflowItems.push(item);
-                                }
-                            }
-                        }
-
-                        if (overflowItems.length > 0) {
-                            createMoreMenuStructure();
-                            overflowItems.forEach(item => {
-                                moreMenuDropdown.appendChild(item);
-                            });
-                        }
-
-                        lastLayoutState = currentStateKey;
-                    } catch (err) {
-                        console.warn('adjustNavbar inner error:', err);
-                    } finally {
-                        isAdjusting = false;
-                    }
-                });
-            } catch (err) {
-                console.warn('adjustNavbar error:', err);
-                isAdjusting = false;
-            }
-        }
-
-        // Debounced Resize Handler
         let resizeTimer = null;
         function handleResize() {
             if (resizeTimer) clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
-                adjustNavbar();
-            }, 150);
+                adjustNavbar(false);
+            }, 140);
         }
 
         window.addEventListener('resize', handleResize, { passive: true });
 
-        // ابتدائی ایڈجسٹمنٹ
-        function initialAdjust() {
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(() => {
-                    setTimeout(adjustNavbar, 100);
-                });
-            } else {
-                setTimeout(adjustNavbar, 100);
-            }
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                cacheOriginalOrderAndWidths();
+                adjustNavbar(true);
+            });
         }
 
         if (document.readyState === 'complete') {
-            initialAdjust();
+            adjustNavbar(true);
         } else {
-            window.addEventListener('load', initialAdjust);
+            window.addEventListener('load', () => adjustNavbar(true), { once: true });
         }
 
-        setTimeout(adjustNavbar, 200);
-
-// ============================================================
-        // 🔧 ڈیسک ٹاپ + "مزید..." ڈراپ ڈاؤن اور سب مینیو ٹوگل
         // ============================================================
-        
-        // تمام ڈیسک ٹاپ ڈراپ ڈاؤن ٹرگرز کے لیے مشترکہ selector
-        // (یہ desktopNavLinks اور more-menu-wrapper دونوں کو کور کرتا ہے)
+        // ڈیسک ٹاپ + "مزید..." ڈراپ ڈاؤن اور سب مینیو ٹوگل
+        // ============================================================
         const allDesktopDropdownTriggers = '.nav-links .dropdown-trigger, .more-menu-wrapper .dropdown-trigger';
         const allDesktopContainers = '#desktopNavLinks, .more-menu-wrapper';
 
+        function closeAllDesktopDropdowns(exceptItem) {
+            document.querySelectorAll(allDesktopContainers).forEach(container => {
+                container.querySelectorAll('.nav-item.is-open').forEach(el => {
+                    if (el !== exceptItem) {
+                        el.classList.remove('is-open');
+                        const t = el.querySelector('.dropdown-trigger');
+                        if (t) t.setAttribute('aria-expanded', 'false');
+                        el.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
+                            sub.classList.remove('is-sub-open');
+                            const st = sub.querySelector('.submenu-trigger');
+                            if (st) st.setAttribute('aria-expanded', 'false');
+                        });
+                    }
+                });
+            });
+        }
+
         navContainer.addEventListener('click', (e) => {
-            // 1. سب مینیو ٹرگر (عقائد و کلام، اصلاحی مجالس وغیرہ)
+            // 1. سب مینیو ٹرگر
             const submenuTrigger = e.target.closest('.submenu-trigger');
             if (submenuTrigger) {
                 e.preventDefault();
@@ -360,7 +388,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 const isOpen = subItem.classList.contains('is-sub-open');
 
-                // اسی ڈراپ ڈاؤن کے دوسرے سب مینیوز بند کریں
                 const parentDropdown = subItem.closest('.dropdown-menu');
                 if (parentDropdown) {
                     parentDropdown.querySelectorAll('.dropdown-item.is-sub-open').forEach(el => {
@@ -372,28 +399,22 @@ document.addEventListener('DOMContentLoaded', function () {
                     });
                 }
 
-                // موجودہ سب مینیو ٹوگل کریں
                 subItem.classList.toggle('is-sub-open', !isOpen);
                 submenuTrigger.setAttribute('aria-expanded', String(!isOpen));
 
-                // سب مینیو کی پوزیشننگ
                 if (!isOpen) {
                     const submenuList = subItem.querySelector('.submenu-list');
                     if (submenuList) {
                         requestAnimationFrame(() => {
                             const rect = submenuList.getBoundingClientRect();
-                            if (rect.left < 10) {
-                                submenuList.classList.add('open-left');
-                            } else {
-                                submenuList.classList.remove('open-left');
-                            }
+                            submenuList.classList.toggle('open-left', rect.left < 10);
                         });
                     }
                 }
                 return;
             }
 
-            // 2. ڈیسک ٹاپ ڈراپ ڈاؤن ٹرگر (زمرہ جات، "مزید..." وغیرہ)
+            // 2. ڈیسک ٹاپ ڈراپ ڈاؤن ٹرگر
             const dropdownTrigger = e.target.closest(allDesktopDropdownTriggers);
             if (dropdownTrigger) {
                 e.preventDefault();
@@ -403,28 +424,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!item) return;
 
                 const isOpen = item.classList.contains('is-open');
+                closeAllDesktopDropdowns(item);
 
-                // تمام ڈیسک ٹاپ ڈراپ ڈاؤنز بند کریں (desktopNavLinks + more-menu-wrapper دونوں میں)
-                document.querySelectorAll(allDesktopContainers).forEach(container => {
-                    container.querySelectorAll('.nav-item.is-open').forEach(el => {
-                        if (el !== item) {
-                            el.classList.remove('is-open');
-                            const t = el.querySelector('.dropdown-trigger');
-                            if (t) t.setAttribute('aria-expanded', 'false');
-                            el.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
-                                sub.classList.remove('is-sub-open');
-                                const st = sub.querySelector('.submenu-trigger');
-                                if (st) st.setAttribute('aria-expanded', 'false');
-                            });
-                        }
-                    });
-                });
-
-                // موجودہ ڈراپ ڈاؤن ٹوگل کریں
                 item.classList.toggle('is-open', !isOpen);
                 dropdownTrigger.setAttribute('aria-expanded', String(!isOpen));
 
-                // بند کرتے وقت اندر کے سب مینیوز بھی بند کریں
                 if (isOpen) {
                     item.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
                         sub.classList.remove('is-sub-open');
@@ -432,43 +436,20 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (st) st.setAttribute('aria-expanded', 'false');
                     });
                 }
-                return;
             }
         });
 
-        // باہر کلک پر تمام ڈیسک ٹاپ ڈراپ ڈاؤنز بند کریں
         document.addEventListener('click', (e) => {
-            // اگر کلک desktopNavLinks یا more-menu-wrapper کے باہر ہے
             if (!e.target.closest('#desktopNavLinks') && !e.target.closest('.more-menu-wrapper')) {
-                document.querySelectorAll(allDesktopContainers).forEach(container => {
-                    container.querySelectorAll('.nav-item.is-open').forEach(el => {
-                        el.classList.remove('is-open');
-                        const t = el.querySelector('.dropdown-trigger');
-                        if (t) t.setAttribute('aria-expanded', 'false');
-                        el.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
-                            sub.classList.remove('is-sub-open');
-                            const st = sub.querySelector('.submenu-trigger');
-                            if (st) st.setAttribute('aria-expanded', 'false');
-                        });
-                    });
-                });
+                closeAllDesktopDropdowns(null);
             }
         });
 
-        // Escape کلید سے ڈیسک ٹاپ ڈراپ ڈاؤنز بند کریں
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                desktopNavLinks.querySelectorAll('.nav-item.is-open, .dropdown-item.is-sub-open').forEach(el => {
-                    el.classList.remove('is-open', 'is-sub-open');
-                    const t = el.querySelector('.dropdown-trigger, .submenu-trigger');
-                    if (t) t.setAttribute('aria-expanded', 'false');
-                });
+                closeAllDesktopDropdowns(null);
             }
         });
-        // ============================================================
-        // 🔧 نیا اضافہ یہاں تک ختم
-        // ============================================================
-
     })();
 
     // --- D. MOBILE MENU LOGIC ---
@@ -516,16 +497,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (mobileDropdown) {
         mobileDropdown.addEventListener('click', (e) => {
-            // لنک پر کلک کرنے پر مینیو بند ہو
             if (e.target.closest('a.mobile-link') && isMobileOpen) {
                 setMobileOpen(false);
             }
         });
     }
 
-    // ============================================================
-    // 🔧 نیا اضافہ: موبائل سب مینیو ٹوگل (Grid Accordion)
-    // ============================================================
+    // --- E. MOBILE SUBMENU TOGGLE (Grid Accordion) ---
     document.querySelectorAll('.mobile-submenu-toggle').forEach(toggle => {
         toggle.addEventListener('click', (e) => {
             e.preventDefault();
@@ -536,7 +514,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const isOpen = group.classList.contains('is-open');
 
-            // Accordion effect: دوسرے گروپس بند کریں (اختیاری — اگر ایک سے زیادہ کھلے رکھنے ہوں تو یہ حصہ ہٹا دیں)
             document.querySelectorAll('.mobile-group.is-open').forEach(g => {
                 if (g !== group) {
                     g.classList.remove('is-open');
@@ -545,13 +522,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
-            // موجودہ گروپ ٹوگل کریں
             group.classList.toggle('is-open', !isOpen);
             toggle.setAttribute('aria-expanded', String(!isOpen));
         });
     });
-    // ============================================================
-    // 🔧 نیا اضافہ یہاں تک ختم
-    // ============================================================
 
 });
