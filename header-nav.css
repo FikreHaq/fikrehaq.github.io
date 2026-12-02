@@ -74,7 +74,7 @@
 
 /* جب آئٹم "مزید..." میں چلا جائے */
 .nav-item.is-overflowed {
-  display: none !important;
+  display: none;
 }
 
 .nav-link {
