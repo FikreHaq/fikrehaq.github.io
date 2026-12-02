@@ -452,3 +452,151 @@
   .logo { font-size: 1.25rem; }
   .logo-icon { width: 38px; height: 38px; font-size: 1.05rem; }
 }
+
+/* ===== ACTIVE STATE STYLES — فکر حق تھیم ===== */
+
+/* --- ڈیسک ٹاپ نیویگیشن لنک (Active) --- */
+.nav-link.active {
+  background: var(--gradient-soft, linear-gradient(135deg, #F5E6D3 0%, #E8C9B0 100%));
+  color: var(--brown-3, #6B4423);
+  border-color: rgba(212, 165, 116, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 6px 14px -4px rgba(139, 94, 60, 0.22),
+    0 2px 6px -2px rgba(184, 134, 107, 0.18);
+  position: relative;
+  font-weight: 700;
+}
+
+/* Active indicator bar (نیچے پتلی gradient لکیر) */
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  background: var(--gradient-main, linear-gradient(135deg, #D4A574 0%, #B8866B 50%, #8B5E3C 100%));
+  border-radius: 3px;
+  box-shadow: 0 3px 8px -2px rgba(107, 68, 35, 0.35);
+  animation: activeBarIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes activeBarIn {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Active state پر hover — معمولی اضافی ابھار */
+.nav-link.active:hover,
+.nav-link.active:focus-visible {
+  background: linear-gradient(135deg, #E8C9B0 0%, #D4A574 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 20px -4px rgba(139, 94, 60, 0.28),
+    0 4px 10px -2px rgba(184, 134, 107, 0.22);
+}
+
+.nav-link.active:hover::after {
+  box-shadow: 0 4px 10px -2px rgba(107, 68, 35, 0.45);
+}
+
+/* --- موبائل لنک (Active) --- */
+.mobile-link.active {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--pink-1, #F5E6D3) 100%);
+  color: var(--brown-3, #6B4423);
+  border: 1px solid rgba(212, 165, 116, 0.55);
+  border-right: 4px solid var(--brown-2, #8B5E3C);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 6px 14px -4px rgba(139, 94, 60, 0.18);
+  font-weight: 700;
+  position: relative;
+}
+
+.mobile-link.active i {
+  color: var(--brown-3, #6B4423);
+  transform: scale(1.08);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-link.active:hover,
+.mobile-link.active:focus-visible {
+  background: linear-gradient(135deg, var(--pink-1, #F5E6D3) 0%, var(--pink-2, #E8C9B0) 100%);
+  transform: translateX(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 20px -4px rgba(139, 94, 60, 0.24);
+}
+
+/* --- ڈراپ ڈاؤن / سب مینیو لنک (Active) --- */
+.dropdown-link.active {
+  background: var(--gradient-soft, linear-gradient(135deg, #F5E6D3 0%, #E8C9B0 100%));
+  color: var(--brown-3, #6B4423);
+  font-weight: 700;
+  padding-right: 1rem;
+  position: relative;
+}
+
+.dropdown-link.active::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: var(--gradient-main, linear-gradient(135deg, #D4A574 0%, #B8866B 50%, #8B5E3C 100%));
+  border-radius: 4px;
+  box-shadow: 0 2px 6px -2px rgba(107, 68, 35, 0.4);
+}
+
+.dropdown-link.active i:not(.submenu-caret) {
+  color: var(--brown-3, #6B4423);
+}
+
+.dropdown-link.active:hover,
+.dropdown-link.active:focus-visible {
+  background: linear-gradient(135deg, #E8C9B0 0%, #D4A574 100%);
+  color: var(--brown-3, #6B4423);
+}
+
+/* --- "مزید..." مینیو میں Active --- */
+.more-menu-wrapper .dropdown-link.active {
+  background: var(--gradient-soft, linear-gradient(135deg, #F5E6D3 0%, #E8C9B0 100%));
+  color: var(--brown-3, #6B4423);
+  font-weight: 700;
+}
+
+.more-menu-wrapper .dropdown-link.active::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: var(--gradient-main);
+  border-radius: 4px;
+}
+
+.more-menu-wrapper .dropdown-link.active:hover,
+.more-menu-wrapper .dropdown-link.active:focus-visible {
+  background: linear-gradient(135deg, #E8C9B0 0%, #D4A574 100%);
+}
+
+/* --- کم حرکت پسند صارفین کے لیے --- */
+@media (prefers-reduced-motion: reduce) {
+  .nav-link.active::after,
+  .mobile-link.active i {
+    animation: none;
+    transition: none;
+  }
+}
