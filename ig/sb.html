@@ -12,53 +12,101 @@
 </head>
 <body>
 
-    <!-- NAVBAR (ig Folder Specific) -->
-<nav class="navbar">
-  <div class="nav-container">
-    <a href="../index.html" class="logo">
-      <div class="logo-icon"><i class="fas fa-mosque"></i></div>
-      <span>فکر حق</span>
+<!-- NAVBAR -->
+<header class="navbar" id="top">
+  <nav class="nav-container" aria-label="اہم نیویگیشن">
+    <!-- لوگو (ڈیسک ٹاپ) -->
+    <a href="../index.html" class="logo" aria-label="فکر حق صفحہ اول">
+      <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
+      <span class="logo-text">فکر حق</span>
     </a>
     
-    <!-- Desktop Links -->
-    <ul class="nav-links">
-      <li><a href="index.html"><i class="fas fa-home"></i> صفحہ اول</a></li>
-      <li><a href="nb.html">نئے بیانات</a></li>
-      <li><a href="sb.html" class="active">سابقہ بیانات</a></li>
-      <li><a href="guf.html">گفتگوئیں</a></li>
+    <!-- Desktop Links (ZIP فائلوں کے لنکس بھی شامل) -->
+    <ul class="nav-links" role="menubar" id="desktopNavLinks">
+      <li class="nav-item" role="none" data-priority="1">
+        <a href="index.html" class="nav-link" role="menuitem"><i class="fas fa-home"></i> امام الغیرت</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="2">
+        <a href="nb.html" class="nav-link" role="menuitem">نئے بیانات</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="3">
+        <a href="sb.html" class="nav-link active" role="menuitem">سابقہ بیانات</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="4">
+        <a href="guf.html" class="nav-link" role="menuitem">گفتگوئیں</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="5">
+        <a href="sk.html" class="nav-link" role="menuitem"><i class="fas fa-play-circle"></i> سابقہ کلام</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="6">
+        <a href="nbzip.html" class="nav-link" role="menuitem"><i class="fas fa-file-archive"></i> نئے بیانات (Zip)</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="7">
+        <a href="sbzip.html" class="nav-link" role="menuitem"><i class="fas fa-file-zipper"></i> سابقہ بیانات (Zip)</a>
+      </li>
     </ul>
-    
-    <a href="index.html" class="btn-3d small">امام الغیرت<i class="fas fa-heart"></i></a>
-    
-    <!-- Mobile Menu Button -->
-    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">
-      <i class="fas fa-bars"></i>
-    </button>
-  </div>
-</nav>
 
-<!-- MOBILE SIDEBAR -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="mobile-sidebar" id="mobileSidebar">
-  <div class="sidebar-header">
-    <a href="../index.html" class="logo" style="font-size: 1.3rem;">
-      <div class="logo-icon" style="width: 40px; height: 40px; font-size: 1.1rem;"><i class="fas fa-mosque"></i></div>
-      <span>فکر حق</span>
-    </a>
-    <button class="close-sidebar" id="closeSidebar" aria-label="Close Menu">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-  <ul class="mobile-nav-links">
-    <li><a href="index.html" class="mobile-link"><i class="fas fa-home"></i> صفحہ اول</a></li>
-    <li><a href="nb.html" class="mobile-link"><i class="fas fa-plus-circle"></i> نئے بیانات</a></li>
-    <li><a href="sb.html" class="mobile-link active"><i class="fas fa-history"></i> سابقہ بیانات</a></li>
-    <li><a href="guf.html" class="mobile-link"><i class="fas fa-comments"></i> گفتگوئیں</a></li>
-    <li><a href="sk.html" class="mobile-link"><i class="fas fa-play-circle"></i> سابقہ کلام</a></li>
-    <li><a href="nbzip.html" class="mobile-link"><i class="fas fa-file-archive"></i> نئے بیانات (Zip)</a></li>
-    <li><a href="sbzip.html" class="mobile-link"><i class="fas fa-file-zipper"></i> سابقہ بیانات (Zip)</a></li>
-  </ul>
-</div>
+    <!-- Mobile Menu Button -->
+    <div class="nav-actions">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+        <span class="hamburger-lines" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- موبائل ہیڈر ڈراپ ڈاؤن مینیو (بغیر دوسرے لوگو اور کراس بٹن کے) -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li>
+        <a href="index.html" class="mobile-link">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span>امام الغیرت</span>
+        </a>
+      </li>
+      <li>
+        <a href="nb.html" class="mobile-link">
+          <i class="fas fa-plus-circle" aria-hidden="true"></i>
+          <span>نئے بیانات</span>
+        </a>
+      </li>
+      <li>
+        <a href="sb.html" class="mobile-link active">
+          <i class="fas fa-history" aria-hidden="true"></i>
+          <span>سابقہ بیانات</span>
+        </a>
+      </li>
+      <li>
+        <a href="guf.html" class="mobile-link">
+          <i class="fas fa-comments" aria-hidden="true"></i>
+          <span>گفتگوئیں</span>
+        </a>
+      </li>
+      <li>
+        <a href="sk.html" class="mobile-link">
+          <i class="fas fa-play-circle" aria-hidden="true"></i>
+          <span>سابقہ کلام</span>
+        </a>
+      </li>
+      <li>
+        <a href="nbzip.html" class="mobile-link">
+          <i class="fas fa-file-archive" aria-hidden="true"></i>
+          <span>نئے بیانات (Zip)</span>
+        </a>
+      </li>
+      <li>
+        <a href="sbzip.html" class="mobile-link">
+          <i class="fas fa-file-zipper" aria-hidden="true"></i>
+          <span>سابقہ بیانات (Zip)</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -330,11 +378,11 @@
     </div>
 </footer>
 
-<script type="module" src="../counter.js"></script>
-
-  <!-- آپ کی اپنی JS فائل (Firebase scripts کے بعد ہونی چاہیے) -->
-  <script src="../custom.js"></script>
+  <script src="../header-nav.js"></script>
+  <script type="module" src="../counter.js"></script>
   <script src="../search.js"></script>
   <script src="../mediaplayer.js"></script>
+  <script src="../custom.js"></script>
+  
 </body>
 </html>
