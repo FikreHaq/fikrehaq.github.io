@@ -72,7 +72,7 @@
   margin-right: auto; /* RTL میں آئٹمز کو دائیں جانب push کرتا ہے */
   margin-left: 0;
   padding: 0;
-  padding-right: 250px;
+  padding-right: 200px;
   display: flex;
   align-items: center;
   gap: 0.5rem;
