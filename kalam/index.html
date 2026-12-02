@@ -26,84 +26,97 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <header class="navbar" id="top">
-    <nav class="nav-container" aria-label="اہم نیویگیشن">
-      <a href="../index.html" class="logo" aria-label="فکر حق صفحہ اول">
-        <span class="logo-icon" aria-hidden="true"><i class="fas fa-mosque"></i></span>
-        <span>فکر حق</span>
-      </a>
-
-      <!-- Desktop Links -->
-      <ul class="nav-links">
-        <li><a href="#home">صفحہ اول</a></li>
-        <li><a href="#categories">زمرہ جات</a></li>
-        <li><a href="#scholars">علماء کرام</a></li>
-        <li><a href="#latest">تازہ ترین</a></li>
-        <li><a href="#about">تعارف</a></li>
-        <li><a href="#contact">رابطہ</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="#scholars" class="btn-3d small">
-          بیانات سنیں <i class="fas fa-headphones" aria-hidden="true"></i>
-        </a>
-
-        <!-- Mobile Menu Button -->
-        <button
-          type="button"
-          class="mobile-menu-btn"
-          id="mobileMenuBtn"
-          aria-label="مینو کھولیں"
-          aria-expanded="false"
-          aria-controls="mobileSidebar"
-        >
-          <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- MOBILE SIDEBAR -->
-  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
-  <aside
-    class="mobile-sidebar"
-    id="mobileSidebar"
-    aria-label="موبائل نیویگیشن مینو"
-    aria-hidden="true"
-  >
-    <div class="sidebar-header">
-      <a href="#home" class="logo mobile-link" style="font-size: 1.3rem;">
-        <span class="logo-icon" style="width: 40px; height: 40px; font-size: 1.1rem;" aria-hidden="true">
-          <i class="fas fa-mosque"></i>
-        </span>
-        <span>فکر حق</span>
-      </a>
-      <button
-        type="button"
-        class="close-sidebar"
-        id="closeSidebar"
-        aria-label="مینو بند کریں"
-      >
-        <i class="fas fa-times" aria-hidden="true"></i>
-      </button>
-    </div>
-
-    <ul class="mobile-nav-links">
-      <li><a href="#home" class="mobile-link"><i class="fas fa-home" aria-hidden="true"></i> صفحہ اول</a></li>
-      <li><a href="#categories" class="mobile-link"><i class="fas fa-layer-group" aria-hidden="true"></i> زمرہ جات</a></li>
-      <li><a href="#scholars" class="mobile-link"><i class="fas fa-users" aria-hidden="true"></i> علماء کرام</a></li>
-      <li><a href="#latest" class="mobile-link"><i class="fas fa-headphones" aria-hidden="true"></i> تازہ ترین</a></li>
-      <li><a href="#about" class="mobile-link"><i class="fas fa-info-circle" aria-hidden="true"></i> تعارف</a></li>
-      <li><a href="#contact" class="mobile-link"><i class="fas fa-envelope" aria-hidden="true"></i> رابطہ</a></li>
+<!-- NAVBAR -->
+<header class="navbar" id="top">
+  <nav class="nav-container" aria-label="اہم نیویگیشن">
+    <!-- لوگو (ڈیسک ٹاپ) -->
+    <a href="../index.html" class="logo" aria-label="فکر حق صفحہ اول">
+      <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
+      <span class="logo-text">فکر حق</span>
+    </a>
+    
+    <!-- Desktop Links (موبائل سائیڈبار کے لنکس کے مطابق) -->
+    <ul class="nav-links" role="menubar" id="desktopNavLinks">
+      <li class="nav-item" role="none" data-priority="1">
+        <a href="./" class="nav-link" role="menuitem"><i class="fas fa-home"></i> صفحہ اول</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="2">
+        <a href="./hsk" class="nav-link" role="menuitem"><i class="fas fa-layer-group"></i> حضرت صغیر سرکار</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="3">
+        <a href="./igsk" class="nav-link" role="menuitem"><i class="fas fa-users"></i> امام الغیرت سابقہ کلام</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="4">
+        <a href="./ignk" class="nav-link" role="menuitem"><i class="fas fa-headphones"></i> امام الغیرت حالیہ کلام</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="5">
+        <a href="./igsa" class="nav-link" role="menuitem"><i class="fas fa-info-circle"></i> امام الغیرت سابقہ اشعار</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="6">
+        <a href="./igna" class="nav-link" role="menuitem"><i class="fas fa-envelope"></i> امام الغیرت نئے اشعار</a>
+      </li>
     </ul>
 
-    <div class="sidebar-footer" style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(0, 0, 0, 0.1); text-align: center;">
-      <a href="#scholars" class="btn-3d small mobile-link" style="width: 100%; justify-content: center;">
-        بیانات سنیں <i class="fas fa-headphones" aria-hidden="true"></i>
-      </a>
+    <!-- بٹن -->
+    <a href="#scholars" class="btn-3d small">
+      بیانات سنیں <i class="fas fa-headphones" aria-hidden="true"></i>
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <div class="nav-actions">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+        <span class="hamburger-lines" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
     </div>
-  </aside>
+  </nav>
+
+  <!-- موبائل ہیڈر ڈراپ ڈاؤن مینیو -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li>
+        <a href="./" class="mobile-link">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span>صفحہ اول</span>
+        </a>
+      </li>
+      <li>
+        <a href="./hsk" class="mobile-link">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>حضرت صغیر سرکار</span>
+        </a>
+      </li>
+      <li>
+        <a href="./igsk" class="mobile-link">
+          <i class="fas fa-users" aria-hidden="true"></i>
+          <span>امام الغیرت سابقہ کلام</span>
+        </a>
+      </li>
+      <li>
+        <a href="./ignk" class="mobile-link">
+          <i class="fas fa-headphones" aria-hidden="true"></i>
+          <span>امام الغیرت حالیہ کلام</span>
+        </a>
+      </li>
+      <li>
+        <a href="./igsa" class="mobile-link">
+          <i class="fas fa-info-circle" aria-hidden="true"></i>
+          <span>امام الغیرت سابقہ اشعار</span>
+        </a>
+      </li>
+      <li>
+        <a href="./igna" class="mobile-link">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <span>امام الغیرت نئے اشعار</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
 
   <!-- MAIN CONTENT -->
   <main>
@@ -215,7 +228,9 @@
     </div>
   </footer>
 
+  <script src="../header-nav.js"></script>
   <script type="module" src="../counter.js"></script>
   <script src="../custom.js"></script>
+  
 </body>
 </html>
