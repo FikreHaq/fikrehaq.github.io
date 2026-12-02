@@ -1,9 +1,9 @@
-// ===== 1. DOM CONTENT LOADED (Fast & Lag-Free UI Logic) =====
+// ===== 1. DOM CONTENT LOADED (Ultra-Fast for Huge Pages) =====
 document.addEventListener('DOMContentLoaded', function () {
 
-    // --- A. FAST SMOOTH REVEAL ON SCROLL (بڑے پیجز کے لیے آپٹیمائزڈ) ---
+    // --- A. SMOOTH REVEAL ON SCROLL (صرف کم یا درمیانے کارڈز پر) ---
     const cards = document.querySelectorAll('.cat-card, .scholar-card, .bayan-item, .stat-box');
-    const MAX_ANIMATED_CARDS = 80; // بہت بڑے پیجز پر سینکڑوں آبزرورز سے بچاؤ
+    const MAX_ANIMATED_CARDS = 45; // بڑے پیجز پر فوری دکھائیں تاکہ پہلی تعامل یا اسکرول میں رکاوٹ نہ آئے
 
     if (cards.length > 0) {
         if ('IntersectionObserver' in window && cards.length <= MAX_ANIMATED_CARDS) {
@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 observer.observe(el);
             });
         } else {
-            // بڑے پیجز پر فوری دکھائیں تاکہ سکرولنگ میں کوئی رکاوٹ نہ آئے
             cards.forEach(el => {
                 el.classList.remove('fh-reveal-init');
                 el.classList.add('is-revealed');
@@ -29,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // --- B. SMART AUTO-HIDE & BIDIRECTIONAL SCROLL BUTTON (Zero Forced Reflow) ---
+    // --- B. SMART AUTO-HIDE & BIDIRECTIONAL SCROLL BUTTON ---
     let scrollBtn = document.getElementById('scrollToTopBtn');
 
     if (!scrollBtn) {
@@ -115,13 +114,8 @@ document.addEventListener('DOMContentLoaded', function () {
         handleScrollBehavior();
     }, { passive: true });
 
-    // نئے مواد (جیسے ڈائنامک لسٹ) لوڈ ہونے پر اونچائی اپ ڈیٹ کریں
-    if ('ResizeObserver' in window && document.body) {
-        const bodyObserver = new ResizeObserver(() => {
-            refreshPageMetrics();
-        });
-        bodyObserver.observe(document.body);
-    }
+    // بڑے پیج پر body کے بجائے صرف load/resize پر میٹرکس تازہ رکھیں تاکہ لیگ نہ ہو
+    window.addEventListener('load', refreshPageMetrics, { once: true });
 
     scrollBtn.addEventListener('click', function (e) {
         e.preventDefault();
@@ -132,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // --- C. SMART RESPONSIVE "مزید..." MENU (Crash-Proof & Cached) ---
+    // --- C. SMART RESPONSIVE "مزید..." MENU (Instant First Open) ---
     (function initSmartMoreMenu() {
         const navbar = document.querySelector('.navbar');
         const navContainer = document.querySelector('.nav-container');
@@ -156,7 +150,6 @@ document.addEventListener('DOMContentLoaded', function () {
         let rafPending = false;
         let lastLayoutState = null;
 
-        // اسکرول پر ہیڈر اسٹیٹ (صرف ضرورت پڑنے پر کلاس بدلیں)
         if (navbar) {
             let isNavbarScrolled = false;
             const handleNavbarScroll = () => {
@@ -262,7 +255,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             requestAnimationFrame(() => {
                 try {
-                    // پہلے آئٹمز واپس لائیں تاکہ اصل چوڑائی درست ناپی جا سکے
                     restoreAllItems();
 
                     originalItemsOrder.forEach(item => {
@@ -354,26 +346,29 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // ============================================================
-        // ڈیسک ٹاپ + "مزید..." ڈراپ ڈاؤن اور سب مینیو ٹوگل
+        // تیز ڈراپ ڈاؤن اور سب مینیو ٹوگل (پہلی بار کھلنے میں زیرو اٹکاؤ)
         // ============================================================
         const allDesktopDropdownTriggers = '.nav-links .dropdown-trigger, .more-menu-wrapper .dropdown-trigger';
-        const allDesktopContainers = '#desktopNavLinks, .more-menu-wrapper';
+        let activeOpenItem = null;
+
+        function closeSubmenusInside(item) {
+            if (!item) return;
+            const openSubs = item.querySelectorAll('.dropdown-item.is-sub-open');
+            for (let i = 0; i < openSubs.length; i++) {
+                openSubs[i].classList.remove('is-sub-open');
+                const st = openSubs[i].querySelector('.submenu-trigger');
+                if (st) st.setAttribute('aria-expanded', 'false');
+            }
+        }
 
         function closeAllDesktopDropdowns(exceptItem) {
-            document.querySelectorAll(allDesktopContainers).forEach(container => {
-                container.querySelectorAll('.nav-item.is-open').forEach(el => {
-                    if (el !== exceptItem) {
-                        el.classList.remove('is-open');
-                        const t = el.querySelector('.dropdown-trigger');
-                        if (t) t.setAttribute('aria-expanded', 'false');
-                        el.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
-                            sub.classList.remove('is-sub-open');
-                            const st = sub.querySelector('.submenu-trigger');
-                            if (st) st.setAttribute('aria-expanded', 'false');
-                        });
-                    }
-                });
-            });
+            if (activeOpenItem && activeOpenItem !== exceptItem) {
+                activeOpenItem.classList.remove('is-open');
+                const t = activeOpenItem.querySelector('.dropdown-trigger');
+                if (t) t.setAttribute('aria-expanded', 'false');
+                closeSubmenusInside(activeOpenItem);
+                activeOpenItem = null;
+            }
         }
 
         navContainer.addEventListener('click', (e) => {
@@ -387,16 +382,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!subItem) return;
 
                 const isOpen = subItem.classList.contains('is-sub-open');
-
                 const parentDropdown = subItem.closest('.dropdown-menu');
                 if (parentDropdown) {
-                    parentDropdown.querySelectorAll('.dropdown-item.is-sub-open').forEach(el => {
-                        if (el !== subItem) {
-                            el.classList.remove('is-sub-open');
-                            const t = el.querySelector('.submenu-trigger');
+                    const siblings = parentDropdown.querySelectorAll('.dropdown-item.is-sub-open');
+                    for (let i = 0; i < siblings.length; i++) {
+                        if (siblings[i] !== subItem) {
+                            siblings[i].classList.remove('is-sub-open');
+                            const t = siblings[i].querySelector('.submenu-trigger');
                             if (t) t.setAttribute('aria-expanded', 'false');
                         }
-                    });
+                    }
                 }
 
                 subItem.classList.toggle('is-sub-open', !isOpen);
@@ -405,10 +400,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!isOpen) {
                     const submenuList = subItem.querySelector('.submenu-list');
                     if (submenuList) {
-                        requestAnimationFrame(() => {
-                            const rect = submenuList.getBoundingClientRect();
-                            submenuList.classList.toggle('open-left', rect.left < 10);
-                        });
+                        const rect = submenuList.getBoundingClientRect();
+                        submenuList.classList.toggle('open-left', rect.left < 10);
                     }
                 }
                 return;
@@ -426,27 +419,28 @@ document.addEventListener('DOMContentLoaded', function () {
                 const isOpen = item.classList.contains('is-open');
                 closeAllDesktopDropdowns(item);
 
-                item.classList.toggle('is-open', !isOpen);
-                dropdownTrigger.setAttribute('aria-expanded', String(!isOpen));
-
-                if (isOpen) {
-                    item.querySelectorAll('.dropdown-item.is-sub-open').forEach(sub => {
-                        sub.classList.remove('is-sub-open');
-                        const st = sub.querySelector('.submenu-trigger');
-                        if (st) st.setAttribute('aria-expanded', 'false');
-                    });
+                if (!isOpen) {
+                    item.classList.add('is-open');
+                    dropdownTrigger.setAttribute('aria-expanded', 'true');
+                    activeOpenItem = item;
+                } else {
+                    item.classList.remove('is-open');
+                    dropdownTrigger.setAttribute('aria-expanded', 'false');
+                    closeSubmenusInside(item);
+                    if (activeOpenItem === item) activeOpenItem = null;
                 }
             }
         });
 
         document.addEventListener('click', (e) => {
+            if (!activeOpenItem) return;
             if (!e.target.closest('#desktopNavLinks') && !e.target.closest('.more-menu-wrapper')) {
                 closeAllDesktopDropdowns(null);
             }
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
+            if (e.key === 'Escape' && activeOpenItem) {
                 closeAllDesktopDropdowns(null);
             }
         });
@@ -479,7 +473,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 mobileBackdrop.classList.remove('is-open');
                 backdropTimer = setTimeout(() => {
                     if (!isMobileOpen) mobileBackdrop.hidden = true;
-                }, 240);
+                }, 220);
             }
         }
     };
