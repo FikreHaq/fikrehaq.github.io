@@ -12,50 +12,109 @@
 <body>
 
 <!-- NAVBAR -->
-<nav class="navbar">
-  <div class="nav-container">
-    <a href="../index.html" class="logo">
-      <div class="logo-icon"><i class="fas fa-mosque"></i></div>
-      <span>فکر حق</span>
+<header class="navbar" id="top">
+  <nav class="nav-container" aria-label="اہم نیویگیشن">
+    <!-- لوگو (ڈیسک ٹاپ) -->
+    <a href="../index.html" class="logo" aria-label="فکر حق صفحہ اول">
+      <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
+      <span class="logo-text">فکر حق </span>
     </a>
     
     <!-- Desktop Links -->
-    <ul class="nav-links">
-      <li><a href="index.html" class="active"><i class="fas fa-home"></i> سرِ ورق علماءِ حق اہلسنت</a></li>
+    <ul class="nav-links" role="menubar" id="desktopNavLinks">
+      <li class="nav-item" role="none" data-priority="1">
+        <a href="index.html" class="nav-link" role="menuitem"><i class="fas fa-home"></i> علماءِ کرام</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="2">
+        <a href="nm.html" class="nav-link" role="menuitem"><i class="fas fa-user"></i> مفتی نور محمد چشتی</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="3">
+        <a href="uh.html" class="nav-link" role="menuitem"><i class="fas fa-user"></i> پیر سید عثمان حیدر شاہ</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="4">
+        <a href="sl.html" class="nav-link" role="menuitem"><i class="fas fa-user"></i> مفتی صفدر محمود چشتی</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="5">
+        <a href="za.html" class="nav-link" role="menuitem"><i class="fas fa-user"></i> علامہ ذوالفقار احمد چشتی</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="6">
+        <a href="sm.html" class="nav-link active" role="menuitem"><i class="fas fa-user"></i> علامہ سلطان محمود چشتی</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="7">
+        <a href="ja.html" class="nav-link" role="menuitem"><i class="fas fa-user"></i> علامہ جاوید احمد چشتی</a>
+      </li>
+      <li class="nav-item" role="none" data-priority="8">
+        <a href="na.html" class="nav-link" role="menuitem"><i class="fas fa-user"></i> علامہ نسیم احمد چشتی</a>
+      </li>
     </ul>
-    
-    <a href="index.html" class="btn-3d small">علمائے کرام <i class="fas fa-heart"></i></a>
-    
-    <!-- Mobile Menu Button -->
-    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">
-      <i class="fas fa-bars"></i>
-    </button>
-  </div>
-</nav>
 
-<!-- MOBILE SIDEBAR -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="mobile-sidebar" id="mobileSidebar">
-  <div class="sidebar-header">
-    <a href="../index.html" class="logo" style="font-size: 1.3rem;">
-      <div class="logo-icon" style="width: 40px; height: 40px; font-size: 1.1rem;"><i class="fas fa-mosque"></i></div>
-      <span>فکر حق</span>
-    </a>
-    <button class="close-sidebar" id="closeSidebar" aria-label="Close Menu">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-  <ul class="mobile-nav-links">
-    <li><a href="index.html" class="mobile-link"><i class="fas fa-home"></i> علمائے کرام</a></li>
-    <li><a href="nm.html" class="mobile-link"><i class="fas fa-user"></i> مفتی نور محمد چشتی</a></li>
-    <li><a href="uh.html" class="mobile-link"><i class="fas fa-user"></i> پیر سید عثمان حیدر شاہ</a></li>
-    <li><a href="sl.html" class="mobile-link"><i class="fas fa-user"></i> مفتی صفدر محمود چشتی</a></li>
-    <li><a href="za.html" class="mobile-link"><i class="fas fa-user"></i> علامہ ذوالفقار احمد چشتی</a></li>
-    <li><a href="sm.html" class="mobile-link active"><i class="fas fa-user"></i> علامہ سلطان محمود چشتی</a></li>
-    <li><a href="ja.html" class="mobile-link"><i class="fas fa-user"></i> علامہ جاوید احمد چشتی</a></li>
-    <li><a href="na.html" class="mobile-link"><i class="fas fa-user"></i> علامہ نسیم احمد چشتی</a></li>
-  </ul>
-</div>
+    <!-- Mobile Menu Button -->
+    <div class="nav-actions">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+        <span class="hamburger-lines" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- موبائل ہیڈر ڈراپ ڈاؤن مینیو -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li>
+        <a href="index.html" class="mobile-link">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span>علمائے کرام</span>
+        </a>
+      </li>
+      <li>
+        <a href="nm.html" class="mobile-link">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span>مفتی نور محمد چشتی</span>
+        </a>
+      </li>
+      <li>
+        <a href="uh.html" class="mobile-link">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span>پیر سید عثمان حیدر شاہ</span>
+        </a>
+      </li>
+      <li>
+        <a href="sl.html" class="mobile-link">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span>مفتی صفدر محمود چشتی</span>
+        </a>
+      </li>
+      <li>
+        <a href="za.html" class="mobile-link">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span>علامہ ذوالفقار احمد چشتی</span>
+        </a>
+      </li>
+      <li>
+        <a href="sm.html" class="mobile-link active">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span>علامہ سلطان محمود چشتی</span>
+        </a>
+      </li>
+      <li>
+        <a href="ja.html" class="mobile-link">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span>علامہ جاوید احمد چشتی</span>
+        </a>
+      </li>
+      <li>
+        <a href="na.html" class="mobile-link">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span>علامہ نسیم احمد چشتی</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -191,11 +250,11 @@
     </div>
 </footer>
 
-<script type="module" src="../counter.js"></script>
-
-  <!-- آپ کی اپنی JS فائل (Firebase scripts کے بعد ہونی چاہیے) -->
-  <script src="../custom.js"></script>
+  <script src="../header-nav.js"></script>
+  <script type="module" src="../counter.js"></script>
   <script src="../search.js"></script>
   <script src="../mediaplayer.js"></script>
+  <script src="../custom.js"></script>
+  
 </body>
 </html>
