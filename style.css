@@ -59,6 +59,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ===== پورے صفحے پر غلطی سے ٹیکسٹ سلیکٹ ہونے اور ٹچ ہائی لائٹ کو روکنا ===== */
+body {
+  -webkit-user-select: none; /* Safari / Chrome / Android */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* Edge */
+  user-select: none;         /* Standard */
+  -webkit-touch-callout: none; /* موبائل پر لانگ پریس کا اضافی پاپ اپ روکنے کے لیے */
+  -webkit-tap-highlight-color: transparent; /* ٹچ کرنے پر نیلے ڈبے کو ختم کرنے کے لیے */
+}
+
+/* سرچ باکس، فارم فیلڈز اور کاپی ہونے والے مخصوص حصوں میں سلیکشن برقرار رکھنا */
+input,
+textarea,
+select,
+[contenteditable="true"],
+.selectable-text {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
 /* ===== پس منظر کا پروفیشنل واٹر مارک لوگو ===== */
 body::before {
   content: "";
