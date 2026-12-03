@@ -86,6 +86,10 @@
   border-radius: 10px 18px 10px 18px;
 }
 
+.logo-title a {
+  text-decoration: none;
+}
+
 /* ===== حصہ دوم: خودکار نیویگیشن زون (بقیہ پوری چوڑائی) ===== */
 .desktop-nav-zone {
   display: flex;
