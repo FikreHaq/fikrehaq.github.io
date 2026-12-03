@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- PWA اور تھیم سیٹنگز -->
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#8B5E3C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+
+  <!-- SEO اور صفحے کا ٹائٹل -->
+  <title>زمرہ جاتِ بیانات - فکرِ حق | علمی، عقائدی اور اصلاحی موضوعات</title>
+  <meta name="description" content="فکرِ حق پر عقائد و کلام، توحید و رسالت، ختمِ نبوت، فضائلِ صحابہؓ، اصلاحی مجالس، فقہ و شریعت اور تفسیر و حدیث کے موضوعات پر علماءِ اہلسنت کے بیانات ملاحظہ کریں۔">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="زمرہ جاتِ بیانات - فکرِ حق">
+  <meta property="og:description" content="عقائد و کلام، اصلاحی مجالس، فقہ و شریعت اور سیرت و تاریخ کے موضوعات پر علماءِ حق اہلسنت کے بیانات کا منظم مرکز۔">
+  <meta property="og:image" content="https://fikrehaq.github.io/icon-512.png">
+  <meta property="og:type" content="website">
+
+  <!-- گوگل فونٹس -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome آئیکنز -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  
+</head>
+<body>
+
+  <!-- NAVBAR -->
+<header class="navbar" id="top">
+  <nav class="nav-container" aria-label="اہم نیویگیشن">
+    <!-- لوگو اور ٹائٹل -->
+    <a href="index.html" class="logo" aria-label="فکر حق صفحہ اول">
+      <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
+      <span class="logo-text">فکر حق - زمرہ جات</span>
+    </a>
+
+    <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
+    <ul class="nav-links" role="menubar" id="desktopNavLinks">
+      <li class="nav-item" role="none" data-priority="1">
+        <a href="#home" class="nav-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> صفحہ اول</a>
+      </li>
+
+      <li class="nav-item has-dropdown" role="none" data-priority="2">
+        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>زمرہ جات</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-label="زمرہ جات مینیو">
+          <li class="dropdown-item has-submenu" role="none">
+            <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+              <span><i class="fas fa-book-open" aria-hidden="true"></i> عقائد و کلام</span>
+              <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="submenu-list" role="menu" aria-label="عقائد و کلام سب مینیو">
+              <li role="none"><a href="#aqeedah-tawheed" class="dropdown-link" role="menuitem"><span><i class="fas fa-star-and-crescent" aria-hidden="true"></i> توحید و رسالت</span></a></li>
+              <li role="none"><a href="#aqeedah-khatme-nubuwwat" class="dropdown-link" role="menuitem"><span><i class="fas fa-mosque" aria-hidden="true"></i> ختم نبوت</span></a></li>
+              <li role="none"><a href="#aqeedah-sahaba" class="dropdown-link" role="menuitem"><span><i class="fas fa-award" aria-hidden="true"></i> فضائل صحابہؓ</span></a></li>
+            </ul>
+          </li>
+          <li class="dropdown-item has-submenu" role="none">
+            <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+              <span><i class="fas fa-microphone-alt" aria-hidden="true"></i> اصلاحی مجالس</span>
+              <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="submenu-list" role="menu" aria-label="اصلاحی مجالس سب مینیو">
+              <li role="none"><a href="#islah-tazkiyah" class="dropdown-link" role="menuitem"><span><i class="fas fa-heart" aria-hidden="true"></i> تزکیہ نفس</span></a></li>
+              <li role="none"><a href="#islah-tarbiyat" class="dropdown-link" role="menuitem"><span><i class="fas fa-people-roof" aria-hidden="true"></i> تربیت اولاد و خاندان</span></a></li>
+              <li role="none"><a href="#islah-muashrah" class="dropdown-link" role="menuitem"><span><i class="fas fa-hands-helping" aria-hidden="true"></i> اصلاح معاشرہ</span></a></li>
+            </ul>
+          </li>
+          <li class="dropdown-divider" role="separator"></li>
+          <li class="dropdown-item" role="none">
+            <a href="#categories" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-th-large" aria-hidden="true"></i> تمام زمرہ جات دیکھیں</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="3">
+        <a href="#scholars" class="nav-link" role="menuitem"><i class="fas fa-users" aria-hidden="true"></i> علماء کرام</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="4">
+        <a href="#latest" class="nav-link" role="menuitem"><i class="fas fa-headphones" aria-hidden="true"></i> تازہ ترین</a>
+      </li>
+
+      <li class="nav-item has-dropdown" role="none" data-priority="5">
+        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+          <i class="fas fa-headphones-alt" aria-hidden="true"></i>
+          <span>آڈیو و کتب مخزن</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-label="آڈیو و کتب مخزن مینیو">
+          <li class="dropdown-item" role="none">
+            <a href="#audio-archive" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-file-audio" aria-hidden="true"></i> صوتی بیانات</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#pdf-library" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-file-pdf" aria-hidden="true"></i> کتب و رسائل</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#series" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-list-ol" aria-hidden="true"></i> سلسلہ وار دروس</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-item has-dropdown" role="none" data-priority="6">
+        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+          <i class="fas fa-share-alt" aria-hidden="true"></i>
+          <span>سرکاری چینلز و اعلانات</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-label="سرکاری چینلز و اعلانات مینیو">
+          <li class="dropdown-item" role="none">
+            <a href="#whatsapp-channel" class="dropdown-link" role="menuitem">
+              <span><i class="fab fa-whatsapp" aria-hidden="true"></i> اعلامیۂ فکرِ حق (واٹس ایپ)</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#facebook-page" class="dropdown-link" role="menuitem">
+              <span><i class="fab fa-facebook" aria-hidden="true"></i> فکرِ حق (فیس بک)</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#pwa-install" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> ایپ انسٹال کریں</span>
+            </a>
+          </li>
+          <li class="dropdown-divider" role="separator"></li>
+          <li class="dropdown-item" role="none">
+            <a href="#announcements" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-bullhorn" aria-hidden="true"></i> اعلانات و رہنمائی</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="7">
+        <a href="#about" class="nav-link" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i> تعارف</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="8">
+        <a href="#contact" class="nav-link" role="menuitem"><i class="fas fa-envelope" aria-hidden="true"></i> رابطہ</a>
+      </li>
+    </ul>
+
+    <!-- موبائل ٹوگل بٹن -->
+    <div class="nav-actions">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+        <span class="hamburger-lines" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- موبائل بیک ڈراپ اور ڈراپ ڈاؤن مینیو -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li>
+        <a href="#home" class="mobile-link">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span>صفحہ اول</span>
+        </a>
+      </li>
+
+      <li class="mobile-group">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+          <span><i class="fas fa-layer-group" aria-hidden="true"></i> زمرہ جات</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="#aqeedah-tawheed" class="mobile-link"><i class="fas fa-star-and-crescent" aria-hidden="true"></i><span>توحید و رسالت</span></a></li>
+            <li><a href="#aqeedah-khatme-nubuwwat" class="mobile-link"><i class="fas fa-mosque" aria-hidden="true"></i><span>ختم نبوت</span></a></li>
+            <li><a href="#aqeedah-sahaba" class="mobile-link"><i class="fas fa-award" aria-hidden="true"></i><span>فضائل صحابہؓ</span></a></li>
+            <li><a href="#islah-tazkiyah" class="mobile-link"><i class="fas fa-heart" aria-hidden="true"></i><span>تزکیہ نفس</span></a></li>
+            <li><a href="#islah-tarbiyat" class="mobile-link"><i class="fas fa-people-roof" aria-hidden="true"></i><span>تربیت اولاد و خاندان</span></a></li>
+            <li><a href="#islah-muashrah" class="mobile-link"><i class="fas fa-hands-helping" aria-hidden="true"></i><span>اصلاح معاشرہ</span></a></li>
+            <li><a href="#categories" class="mobile-link"><i class="fas fa-th-large" aria-hidden="true"></i><span>تمام زمرہ جات دیکھیں</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li><a href="#scholars" class="mobile-link"><i class="fas fa-users" aria-hidden="true"></i><span>علماء کرام</span></a></li>
+      <li><a href="#latest" class="mobile-link"><i class="fas fa-headphones" aria-hidden="true"></i><span>تازہ ترین</span></a></li>
+
+      <li class="mobile-group">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+          <span><i class="fas fa-headphones-alt" aria-hidden="true"></i> آڈیو و کتب مخزن</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="#audio-archive" class="mobile-link"><i class="fas fa-file-audio" aria-hidden="true"></i><span>صوتی بیانات</span></a></li>
+            <li><a href="#pdf-library" class="mobile-link"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>کتب و رسائل</span></a></li>
+            <li><a href="#series" class="mobile-link"><i class="fas fa-list-ol" aria-hidden="true"></i><span>سلسلہ وار دروس</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="mobile-group">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+          <span><i class="fas fa-share-alt" aria-hidden="true"></i> سرکاری چینلز و اعلانات</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="#whatsapp-channel" class="mobile-link"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>اعلامیۂ فکرِ حق (واٹس ایپ)</span></a></li>
+            <li><a href="#facebook-page" class="mobile-link"><i class="fab fa-facebook" aria-hidden="true"></i><span>فکرِ حق (فیس بک)</span></a></li>
+            <li><a href="#pwa-install" class="mobile-link"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span>ایپ انسٹال کریں</span></a></li>
+            <li><a href="#announcements" class="mobile-link"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>اعلانات و رہنمائی</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li><a href="#about" class="mobile-link"><i class="fas fa-info-circle" aria-hidden="true"></i><span>تعارف</span></a></li>
+      <li><a href="#contact" class="mobile-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>رابطہ</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<section>
+ساؤنڈ ریکارڈنگ | پنجابی<br>04-12-2017 | 02:04:51 | 28.58 MB
+<a href="https://archive.org/download/IGNB3/148%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%D9%85%D8%AD%D9%81%D9%88%D8%B8%20%DA%A9%D8%B1%D9%86%DB%92%20%DA%A9%DB%92%20%D8%A8%D9%86%DB%8C%D8%A7%D8%AF%DB%8C%20%D8%A7%D8%B5%D9%88%D9%84%20%D8%8C%20%DA%A9%D9%86%D8%AF%D9%88%D9%88%D8%A7%D9%84%20%D8%AD%D8%AC%D8%B1%DB%81%20%D8%B4%D8%A7%DB%81%20%D9%85%D9%82%DB%8C%D9%85%20.mp3">ایمان محفوظ کرنے کے بنیادی اصول ، کندووال حجرہ شاہ مقیم</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>05-12-2017 | 02:44:37 | 37.68 MB
+<a href="https://archive.org/download/IGNB3/149%20%D9%85%D8%B3%D8%A6%D9%84%DB%81%20%D8%AE%D8%AA%D9%85%20%D9%86%D8%A8%D9%88%D8%AA%20%D8%A7%D9%88%D8%B1%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%D9%85%D8%AD%D9%81%D9%88%D8%B8%20%DA%A9%D8%B1%D9%86%DB%92%20%DA%A9%D8%A7%20%D8%A7%D8%B5%D9%88%D9%84%20%D8%8C%20%DA%AF%D8%B1%DB%8C%D9%86%20%D9%B9%D8%A7%D8%A4%D9%86%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">مسئلہ ختم نبوت اور ایمان محفوظ کرنے کا اصول ، گرین ٹاؤن لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>21-03-2018 | 00:54:22 | 24.9 MB
+<a href="https://archive.org/download/IGNB5/237%20%D8%A7%DB%8C%DA%A9%20%D8%AD%D8%AF%DB%8C%D8%AB%20%D9%85%D8%A8%D8%A7%D8%B1%DA%A9%20%DA%A9%DB%8C%20%D8%B1%D9%88%D8%B4%D9%86%DB%8C%20%D9%85%DB%8C%DA%BA%20%D9%85%D8%B3%D9%84%D9%85%D8%A7%D9%86%D9%88%DA%BA%20%DA%A9%D9%88%20%D8%AF%D8%B9%D9%88%D8%AA%20%D9%81%DA%A9%D8%B1%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%D8%8C%20%D8%A8%D9%88%D8%B1%DB%92%20%D9%88%D8%A7%D9%84%D8%A7%20.mp3">ایک حدیث مبارک کی روشنی میں مسلمانوں کو دعوت فکر ایمان ، بورے والا</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>22-03-2019 | 01:30:03 | 20.61 MB
+<a href="https://archive.org/download/IGNB09/406%20%D8%A7%D9%BE%D9%86%DB%92%20%D8%A2%D9%BE%20%DA%A9%D9%88%20%D8%AF%DB%8C%D9%86%20%DA%A9%DB%92%20%D8%AA%D8%A7%D8%A8%D8%B9%20%D8%B1%DA%A9%DA%BE%D9%86%D8%A7%20%D8%A7%D9%88%D8%B1%20%D8%AF%DB%8C%D9%86%20%DA%A9%D9%88%20%D8%A7%D9%BE%D9%86%DB%92%20%D8%AA%D8%A7%D8%A8%D8%B9%20%D9%86%DB%81%20%D8%B1%DA%A9%DA%BE%D9%86%D8%A7%20%D8%A7%D8%B5%D9%84%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%DB%81%DB%92%20%D8%8C%20%D9%88%D8%B5%D9%84%DB%8C%D8%A7%DA%BA%20%D9%88%D8%A7%D9%84%D8%A7%20%DA%A9%D9%85%D8%A7%D9%84%DB%8C%DB%81%20%D9%B9%D9%88%D8%A8%DB%81%20%D9%B9%DB%8C%DA%A9%20%D8%B3%D9%86%DA%AF%DA%BE%20.mp3">اپنے آپ کو دین کے تابع رکھنا اور دین کو اپنے تابع نہ رکھنا اصل ایمان ہے ، وصلیاں والا کمالیہ ٹوبہ ٹیک سنگھ</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>26-07-2019 | 01:02:36 | 14.33 MB
+<a href="https://archive.org/download/IGNB09/439%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%DA%A9%DB%8C%20%D8%B6%D8%B1%D9%88%D8%B1%DB%8C%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%20%DA%AF%D8%A7%D8%A4%DA%BA%20%DA%A9%D8%B1%D8%A8%D8%A7%D9%B9%DA%BE%20%D8%A8%DB%8C%D8%AF%DB%8C%D8%A7%DA%BA%20%D8%B1%D9%88%DA%88%20%D9%84%D8%A7%DB%81%D9%88%D8%B1.mp3">ایمان کی ضروری پہچان گاؤں کرباٹھ بیدیاں روڈ لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | سرائیکی<br>27-02-1442 | 14-10-2020 | 01:00:17 | 13.80 MB
+<a href="https://archive.org/download/IGNB11/549%20%D8%B3%DB%8C%D8%A7%D8%B3%D8%AA%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B2%D9%86%D8%AF%DB%81%20%D8%A8%D8%A7%D8%AF%20%DA%A9%D8%A7%20%D9%86%D8%B9%D8%B1%DB%81%20%D8%B9%DB%8C%D9%86%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%DB%81%DB%92%20%D8%A7%D9%88%D8%B1%20%D9%85%D8%AE%D8%A7%D9%84%D9%81%DB%8C%D9%86%20%DA%A9%DB%92%20%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6%D8%A7%D8%AA%20%DA%A9%D8%A7%20%D8%B1%D8%AF%20%D8%A8%D9%84%DB%8C%D8%BA%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">سیاست معاویہ زندہ باد کا نعرہ عین ایمان ہے اور مخالفین کے اعتراضات کا رد بلیغ ، سندر لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>15-03-1443 | 22-10-2021 | 01:25:28 | 19.56 MB
+<a href="https://archive.org/download/IGSB13/638%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%DB%8C%DA%BA%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%20%D8%B1%DB%81%D9%86%D8%A7%20%D9%85%D9%85%DA%A9%D9%86%20%D9%86%DB%81%DB%8C%DA%BA%20%D8%AA%D9%88%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%D8%AF%D8%A7%D8%B1%20%D8%A8%D9%86%D9%86%D8%A7%20%DA%A9%DB%8C%D8%B3%DB%92%20%D9%85%D9%85%DA%A9%D9%86%20%DB%81%D9%88%DA%AF%D8%A7%20%D8%8C%20%D9%84%DB%8C%DB%81%20.mp3">غیر اسلامی نظام میں ایماندار رہنا ممکن نہیں تو ایمان دار بننا کیسے ممکن ہوگا ، لیہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>20-03-1443 | 26-10-2021 | 00:00:00 | 29.26 MB
+<a href="https://archive.org/download/IGSB13/640%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%DB%8C%DA%BA%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%20%D8%B1%DB%81%D9%86%D8%A7%20%D9%85%D9%85%DA%A9%D9%86%20%D9%86%DB%81%DB%8C%DA%BA%20%D8%AA%D9%88%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%20%D8%A8%D9%86%D9%86%D8%A7%20%DA%A9%DB%8C%D8%B3%DB%92%20%D9%85%D9%85%DA%A9%D9%86%20%DB%81%D9%88%DA%AF%D8%A7%20%D8%8C%20%DB%8C%DB%81%D8%A7%DA%91%DB%8C%20.mp3">غیر اسلامی نظام میں ایماندار رہنا ممکن نہیں تو ایماندار بننا کیسے ممکن ہوگا ، یہاڑی</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۴۴۳ - ۱۰ - ۲۶ | 27-05-2022 | 01:39:34 | 22.79 MB
+<a href="https://archive.org/download/IGNB15/703%20%D8%A2%D8%AE%D8%B1%D8%AA%20%D9%BE%D8%B1%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%D9%84%D8%A7%D9%86%D8%A7%20%D8%8C%20%D9%BE%D9%84%20%D8%A8%D8%A7%D8%B1%DB%8C%DA%A9%D8%A7%20%D8%B6%D9%84%D8%B9%20%D8%A8%DB%81%D8%A7%D9%88%D9%84%D9%86%DA%AF%D8%B1%20.mp3">آخرت پر ایمان لانا ، پل باریکا ضلع بہاولنگر</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>۱۴۴۳ - ۱۰ - ۱۹ | 19-05-2022 | 01:30:15 | 20.66 MB
+<a href="https://archive.org/download/IGNB15/704%20%D8%A2%D8%AE%D8%B1%D8%AA%20%D9%BE%D8%B1%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%D9%84%D8%A7%D9%86%D8%A7%20%D8%8C%20%DB%81%DB%8C%DA%88%20%D8%B4%DB%8C%D8%B1%20%DA%AF%DA%91%DA%BE%20%D9%88%DB%81%D8%A7%DA%91%DB%8C%20.mp3">آخرت پر ایمان لانا ، ہیڈ شیر گڑھ وہاڑی</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>03:36:48 | 49.62 MB
+<a href="https://archive.org/download/IGNB18/851%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%D8%A7%D8%A8%DB%8C%20%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%88%D8%B1%20%D8%A8%DB%92%20%DA%AF%D9%86%D8%A7%DB%81%20%D8%A8%DB%92%20%D8%AE%D8%B7%D8%A7%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">ایمان ابی طالب اور بے گناہ بے خطا معاویہ ، فرید آباد لاہور</a>
+</section>
+
+      <!-- 5. علماءِ کرام کے صفحات تک براہِ راست رسائی -->
+    <section id="scholars-links">
+      <div class="container">
+        <div class="about-section">
+          <div class="section-title">
+            <h2>علماءِ کرام کے بیانات ملاحظہ کریں</h2>
+            <p>موضوعات کے ساتھ ساتھ ہر عالمِ دین کے تمام بیانات الگ صفحے پر بھی دستیاب ہیں</p>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px;">
+            <a href="../hk/index.html" class="btn-3d small">مجددِ دوراں <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../hs/index.html" class="btn-3d small">حکیم الاسلام <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../ig/index.html" class="btn-3d small">امام الغیرت <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../ma/index.html" class="btn-3d small">محقق العصر <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../bs/index.html" class="btn-3d small">محب الرضا <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../ok/index.html" class="btn-3d small">علمائے اہلسنت <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../kalam/index.html" class="btn-3d small">کلامِ حق <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- FOOTER -->
+<footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
+    <div class="fh-footer-inner" id="fhpage-footer-inner-box">
+        <div class="fh-footer-brand" id="fhpage-footer-brand-box">
+            <h3 class="fh-footer-title" id="fhpage-footer-brand-title">فکر حق</h3>
+            <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
+        </div>
+
+        <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
+            <!-- 1. سیشن کے مطابق کُل وزٹس -->
+            <div class="fh-stat-pill" id="fhpage-total-visits-pill">
+                <span class="fh-stat-label" id="fhpage-total-visits-label">کُل زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-total-visits-count">...</strong>
+            </div>
+
+            <!-- 2. سیشن کے مطابق اس صفحے کے وزٹس -->
+            <div class="fh-stat-pill" id="fhpage-page-visits-pill">
+                <span class="fh-stat-label" id="fhpage-page-visits-label">اس صفحے کے زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-page-visits-count">...</strong>
+            </div>
+
+            <!-- 3. نیا خانہ: ہر اوپن/ریفریش پر بڑھنے والے کُل ملاحظات -->
+            <div class="fh-stat-pill" id="fhpage-total-views-pill">
+                <span class="fh-stat-label" id="fhpage-total-views-label">کُل ملاحظات</span>
+                <strong class="fh-stat-value" id="fhpage-total-views-count">...</strong>
+            </div>
+
+            <!-- 4. نیا خانہ: ہر اوپن/ریفریش پر بڑھنے والے اس صفحے کے ملاحظات -->
+            <div class="fh-stat-pill" id="fhpage-page-views-pill">
+                <span class="fh-stat-label" id="fhpage-page-views-label">اس صفحے کے ملاحظات</span>
+                <strong class="fh-stat-value" id="fhpage-page-views-count">...</strong>
+            </div>
+
+            <!-- 5. نیا خانہ: پوری ویب سائٹ پر براہِ راست موجود افراد -->
+            <div class="fh-stat-pill fh-stat-live" id="fhpage-live-total-pill">
+                <span class="fh-stat-label" id="fhpage-live-total-label">ویب سائٹ پر آن لائن</span>
+                <strong class="fh-stat-value" id="fhpage-live-total-count">...</strong>
+            </div>
+
+            <!-- 6. نیا خانہ: اس صفحے پر براہِ راست موجود افراد -->
+            <div class="fh-stat-pill fh-stat-live" id="fhpage-live-page-pill">
+                <span class="fh-stat-label" id="fhpage-live-page-label">اس صفحے پر آن لائن زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-live-page-count">...</strong>
+            </div>
+        </div>
+
+        <div class="fh-footer-bottom" id="fhpage-footer-bottom-bar">
+            <p class="fh-copyright" id="fhpage-copyright-text">
+                &copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکر حق</strong> — جملہ حقوق محفوظ ہیں۔
+            </p>
+        </div>
+    </div>
+</footer>
+
+  <script src="../header-nav.js"></script>
+  <script type="module" src="../counter.js"></script>
+  <script src="../custom.js"></script>
+  
+</body>
+</html>
