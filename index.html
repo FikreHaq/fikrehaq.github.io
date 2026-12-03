@@ -455,8 +455,8 @@ html:not(.fa-loaded) .fa-brands {
     <section id="latest">
       <div class="container">
         <div class="section-title">
-          <h2>تازہ بیانات</h2>
-          <p>اہلِ شام - علمائے حق اہلسنت کے بیانات</p>
+          <h2>تازہ بیانات و دروس</h2>
+          <p>اہلِ شام اور علماءِ حق اہلسنت کے تازہ ترین خطابات و علمی سلسلے</p>
         </div>
 
         <div class="bayan-list">
@@ -499,21 +499,50 @@ html:not(.fa-loaded) .fa-brands {
 
         <div style="text-align:center;margin-top:40px;">
           <a href="#scholars" class="btn-3d">
-            تمام بیانات ملاحظہ کریں <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <i class="fas fa-users" aria-hidden="true"></i> تمام بیانات ملاحظہ کریں
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- AUDIO & BOOKS ARCHIVE -->
+    <section id="audio-archive">
+      <div class="container">
+        <div class="section-title">
+          <h2>آڈیو و کتب مخزن</h2>
+          <p>MP3 بیانات، PDF کتب و رسائل اور سلسلہ وار دروس کا منظم ذخیرہ</p>
+        </div>
+
+        <div class="categories-grid" id="pdf-library">
+          <div class="cat-card" id="series">
+            <div class="cat-icon"><i class="fas fa-file-audio" aria-hidden="true"></i></div>
+            <h3>MP3 بیانات</h3>
+            <p>علماءِ کرام کے علمی، اصلاحی اور فکری بیانات کی آڈیو فائلیں</p>
+          </div>
+          <div class="cat-card">
+            <div class="cat-icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></div>
+            <h3>PDF کتب و رسائل</h3>
+            <p>تحقیقی، عقائدی اور تربیتی کتب و رسائل کا مطالعہ و ڈاؤن لوڈ</p>
+          </div>
+          <div class="cat-card">
+            <div class="cat-icon"><i class="fas fa-list-ol" aria-hidden="true"></i></div>
+            <h3>سلسلہ وار دروس</h3>
+            <p>ترتیب وار علمی دروس اور موضوعاتی مجالس کا مکمل مجموعہ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & ANNOUNCEMENTS -->
     <section>
       <div id="about" class="container">
         <div class="about-section">
           <div class="section-title">
-            <h2>ہمارے بارے میں</h2>
+            <h2>تعارف و اعلانات</h2>
+            <p id="announcements">مرکز کا تعارف، تازہ اعلانات اور صارفین کے لیے رہنمائی</p>
           </div>
           <p class="about-desc">
-            فکرِ حق - علماءِ حق اہلسنت کے بیانات کا مرکز۔ ہماری کاوش ہے کہ اہلسنت و جماعت کے علماءِ کرام کے علمی و دینی بیانات کو ایک پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔
+            فکرِ حق - علماءِ حق اہلسنت کے بیانات کا مرکز۔ ہماری کاوش ہے کہ اہلسنت و جماعت کے علماءِ کرام کے علمی و دینی بیانات کو ایک پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔ نئی اپڈیٹس اور اعلانات باقاعدگی سے شائع کیے جاتے ہیں۔
           </p>
           <div class="stats">
             <div class="stat-box">
@@ -531,28 +560,25 @@ html:not(.fa-loaded) .fa-brands {
           </div>
         </div>
 
-        <div style="text-align:center;margin-top:40px;">
+        <div id="contact" style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:40px;">
           <a href="rabta/index.html" class="btn-3d small">
-            رابطہ کیجیے <i class="fas fa-envelope" aria-hidden="true"></i>
+            <i class="fas fa-envelope" aria-hidden="true"></i> رابطہ کیجیے
           </a>
-        </div>
-        
-        <div style="text-align:center;margin-top:40px;">
-          <a href="app/index.html" class="btn-3d small">
-            ویب سائٹ اور ایپ اپڈیٹ <i class="fas fa-sync-alt" aria-hidden="true"></i>
+          <a href="app/index.html" id="pwa-install" class="btn-3d small">
+            <i class="fas fa-mobile-screen-button" aria-hidden="true"></i> ویب سائٹ اور ایپ اپڈیٹ
           </a>
         </div>
       </div>
     </section>
   </main>
 
-<section class="fh-social-section" aria-label="سوشل میڈیا لنکس">
+<section class="fh-social-section" id="channels" aria-label="سرکاری چینلز و اعلانات">
   <div class="fh-social-wrapper">
     <p class="fh-social-intro">
       سوشل میڈیا پر فکرِ حق کی بروقت اپڈیٹس کے لیے <strong>فکرِ حق</strong> فیس بک پیج کو فالو کیجیے اور <strong>اعلامیۂ فکرِ حق</strong> واٹس ایپ چینل کو ضرور جوائن کیجیے تاکہ اطلاعات بروقت پہنچیں؛ ساتھ ہی نوٹیفیکیشن بیل آئیکن بھی ضرور چالو کیجیے۔
     </p>
 
-    <a href="https://www.facebook.com/FikreHaq?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="fh-dumbbell-btn fh-fb-theme" aria-label="فکرِ حق فیس بک پیج">
+    <a href="https://www.facebook.com/FikreHaq?mibextid=ZbWKwL" id="facebook-page" target="_blank" rel="noopener noreferrer" class="fh-dumbbell-btn fh-fb-theme" aria-label="فکرِ حق فیس بک پیج">
       <div class="fh-orb fh-orb-right">
         <img src="https://fikrehaq.github.io/icon-512.png" alt="فکرِ حق لوگو">
       </div>
@@ -566,7 +592,7 @@ html:not(.fa-loaded) .fa-brands {
       </div>
     </a>
 
-    <a href="https://whatsapp.com/channel/0029VaCjK2OA89MeHf8w2N1b" target="_blank" rel="noopener noreferrer" class="fh-dumbbell-btn fh-wa-theme" aria-label="اعلامیۂ فکرِ حق واٹس ایپ چینل">
+    <a href="https://whatsapp.com/channel/0029VaCjK2OA89MeHf8w2N1b" id="whatsapp-channel" target="_blank" rel="noopener noreferrer" class="fh-dumbbell-btn fh-wa-theme" aria-label="اعلامیۂ فکرِ حق واٹس ایپ چینل">
       <div class="fh-orb fh-orb-right">
         <img src="https://fikrehaq.github.io/icon-512.png" alt="فکرِ حق لوگو">
       </div>
