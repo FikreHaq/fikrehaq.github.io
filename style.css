@@ -447,6 +447,42 @@ a.new-tag,
     0 9px 18px -3px rgba(21, 128, 61, 0.48);
 }
 
+/* ===== .new-tag کے اندر موجود آئیکن ڈبے کا پروفیشنل جھومتا ہوا اینیمیشن ===== */
+@keyframes fhIconSway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -2px, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(0, -2px, 0) rotate(6deg);
+  }
+}
+
+.new-tag .cat-icon {
+  transform-origin: center top;
+  will-change: transform;
+  animation: fhIconSway 2.8s ease-in-out infinite;
+}
+
+/* ہوور یا فوکس پر جھومنے کی رفتار اور نرمی کو اور بہتر بنانا */
+.new-tag:hover .cat-icon,
+.new-tag:focus-visible .cat-icon {
+  animation-duration: 1.5s;
+}
+
+/* کم حرکت پسند صارفین کے لیے اینیمیشن بند رکھنا */
+@media (prefers-reduced-motion: reduce) {
+  .new-tag .cat-icon {
+    animation: none;
+    transform: none;
+  }
+}
+
 /* ===== علماء و مشائخ کارڈز ===== */
 .scholars-grid {
   display: flex;
