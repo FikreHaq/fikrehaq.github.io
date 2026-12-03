@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- PWA اور تھیم سیٹنگز -->
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#8B5E3C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+
+  <!-- SEO اور صفحے کا ٹائٹل -->
+  <title>زمرہ جاتِ بیانات - فکرِ حق | علمی، عقائدی اور اصلاحی موضوعات</title>
+  <meta name="description" content="فکرِ حق پر عقائد و کلام، توحید و رسالت، ختمِ نبوت، فضائلِ صحابہؓ، اصلاحی مجالس، فقہ و شریعت اور تفسیر و حدیث کے موضوعات پر علماءِ اہلسنت کے بیانات ملاحظہ کریں۔">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="زمرہ جاتِ بیانات - فکرِ حق">
+  <meta property="og:description" content="عقائد و کلام، اصلاحی مجالس، فقہ و شریعت اور سیرت و تاریخ کے موضوعات پر علماءِ حق اہلسنت کے بیانات کا منظم مرکز۔">
+  <meta property="og:image" content="https://fikrehaq.github.io/icon-512.png">
+  <meta property="og:type" content="website">
+
+  <!-- گوگل فونٹس -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome آئیکنز -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  
+</head>
+<body>
+
+  <!-- NAVBAR -->
+<header class="navbar" id="top">
+  <nav class="nav-container" aria-label="اہم نیویگیشن">
+    <!-- لوگو اور ٹائٹل -->
+    <a href="index.html" class="logo" aria-label="فکر حق صفحہ اول">
+      <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
+      <span class="logo-text">فکر حق - زمرہ جات</span>
+    </a>
+
+    <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
+    <ul class="nav-links" role="menubar" id="desktopNavLinks">
+      <li class="nav-item" role="none" data-priority="1">
+        <a href="#home" class="nav-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> صفحہ اول</a>
+      </li>
+
+      <li class="nav-item has-dropdown" role="none" data-priority="2">
+        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>زمرہ جات</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-label="زمرہ جات مینیو">
+          <li class="dropdown-item has-submenu" role="none">
+            <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+              <span><i class="fas fa-book-open" aria-hidden="true"></i> عقائد و کلام</span>
+              <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="submenu-list" role="menu" aria-label="عقائد و کلام سب مینیو">
+              <li role="none"><a href="#aqeedah-tawheed" class="dropdown-link" role="menuitem"><span><i class="fas fa-star-and-crescent" aria-hidden="true"></i> توحید و رسالت</span></a></li>
+              <li role="none"><a href="#aqeedah-khatme-nubuwwat" class="dropdown-link" role="menuitem"><span><i class="fas fa-mosque" aria-hidden="true"></i> ختم نبوت</span></a></li>
+              <li role="none"><a href="#aqeedah-sahaba" class="dropdown-link" role="menuitem"><span><i class="fas fa-award" aria-hidden="true"></i> فضائل صحابہؓ</span></a></li>
+            </ul>
+          </li>
+          <li class="dropdown-item has-submenu" role="none">
+            <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+              <span><i class="fas fa-microphone-alt" aria-hidden="true"></i> اصلاحی مجالس</span>
+              <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="submenu-list" role="menu" aria-label="اصلاحی مجالس سب مینیو">
+              <li role="none"><a href="#islah-tazkiyah" class="dropdown-link" role="menuitem"><span><i class="fas fa-heart" aria-hidden="true"></i> تزکیہ نفس</span></a></li>
+              <li role="none"><a href="#islah-tarbiyat" class="dropdown-link" role="menuitem"><span><i class="fas fa-people-roof" aria-hidden="true"></i> تربیت اولاد و خاندان</span></a></li>
+              <li role="none"><a href="#islah-muashrah" class="dropdown-link" role="menuitem"><span><i class="fas fa-hands-helping" aria-hidden="true"></i> اصلاح معاشرہ</span></a></li>
+            </ul>
+          </li>
+          <li class="dropdown-divider" role="separator"></li>
+          <li class="dropdown-item" role="none">
+            <a href="#categories" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-th-large" aria-hidden="true"></i> تمام زمرہ جات دیکھیں</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="3">
+        <a href="#scholars" class="nav-link" role="menuitem"><i class="fas fa-users" aria-hidden="true"></i> علماء کرام</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="4">
+        <a href="#latest" class="nav-link" role="menuitem"><i class="fas fa-headphones" aria-hidden="true"></i> تازہ ترین</a>
+      </li>
+
+      <li class="nav-item has-dropdown" role="none" data-priority="5">
+        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+          <i class="fas fa-headphones-alt" aria-hidden="true"></i>
+          <span>آڈیو و کتب مخزن</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-label="آڈیو و کتب مخزن مینیو">
+          <li class="dropdown-item" role="none">
+            <a href="#audio-archive" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-file-audio" aria-hidden="true"></i> صوتی بیانات</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#pdf-library" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-file-pdf" aria-hidden="true"></i> کتب و رسائل</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#series" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-list-ol" aria-hidden="true"></i> سلسلہ وار دروس</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-item has-dropdown" role="none" data-priority="6">
+        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+          <i class="fas fa-share-alt" aria-hidden="true"></i>
+          <span>سرکاری چینلز و اعلانات</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-label="سرکاری چینلز و اعلانات مینیو">
+          <li class="dropdown-item" role="none">
+            <a href="#whatsapp-channel" class="dropdown-link" role="menuitem">
+              <span><i class="fab fa-whatsapp" aria-hidden="true"></i> اعلامیۂ فکرِ حق (واٹس ایپ)</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#facebook-page" class="dropdown-link" role="menuitem">
+              <span><i class="fab fa-facebook" aria-hidden="true"></i> فکرِ حق (فیس بک)</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#pwa-install" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> ایپ انسٹال کریں</span>
+            </a>
+          </li>
+          <li class="dropdown-divider" role="separator"></li>
+          <li class="dropdown-item" role="none">
+            <a href="#announcements" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-bullhorn" aria-hidden="true"></i> اعلانات و رہنمائی</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="7">
+        <a href="#about" class="nav-link" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i> تعارف</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="8">
+        <a href="#contact" class="nav-link" role="menuitem"><i class="fas fa-envelope" aria-hidden="true"></i> رابطہ</a>
+      </li>
+    </ul>
+
+    <!-- موبائل ٹوگل بٹن -->
+    <div class="nav-actions">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+        <span class="hamburger-lines" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- موبائل بیک ڈراپ اور ڈراپ ڈاؤن مینیو -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li>
+        <a href="#home" class="mobile-link">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span>صفحہ اول</span>
+        </a>
+      </li>
+
+      <li class="mobile-group">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+          <span><i class="fas fa-layer-group" aria-hidden="true"></i> زمرہ جات</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="#aqeedah-tawheed" class="mobile-link"><i class="fas fa-star-and-crescent" aria-hidden="true"></i><span>توحید و رسالت</span></a></li>
+            <li><a href="#aqeedah-khatme-nubuwwat" class="mobile-link"><i class="fas fa-mosque" aria-hidden="true"></i><span>ختم نبوت</span></a></li>
+            <li><a href="#aqeedah-sahaba" class="mobile-link"><i class="fas fa-award" aria-hidden="true"></i><span>فضائل صحابہؓ</span></a></li>
+            <li><a href="#islah-tazkiyah" class="mobile-link"><i class="fas fa-heart" aria-hidden="true"></i><span>تزکیہ نفس</span></a></li>
+            <li><a href="#islah-tarbiyat" class="mobile-link"><i class="fas fa-people-roof" aria-hidden="true"></i><span>تربیت اولاد و خاندان</span></a></li>
+            <li><a href="#islah-muashrah" class="mobile-link"><i class="fas fa-hands-helping" aria-hidden="true"></i><span>اصلاح معاشرہ</span></a></li>
+            <li><a href="#categories" class="mobile-link"><i class="fas fa-th-large" aria-hidden="true"></i><span>تمام زمرہ جات دیکھیں</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li><a href="#scholars" class="mobile-link"><i class="fas fa-users" aria-hidden="true"></i><span>علماء کرام</span></a></li>
+      <li><a href="#latest" class="mobile-link"><i class="fas fa-headphones" aria-hidden="true"></i><span>تازہ ترین</span></a></li>
+
+      <li class="mobile-group">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+          <span><i class="fas fa-headphones-alt" aria-hidden="true"></i> آڈیو و کتب مخزن</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="#audio-archive" class="mobile-link"><i class="fas fa-file-audio" aria-hidden="true"></i><span>صوتی بیانات</span></a></li>
+            <li><a href="#pdf-library" class="mobile-link"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>کتب و رسائل</span></a></li>
+            <li><a href="#series" class="mobile-link"><i class="fas fa-list-ol" aria-hidden="true"></i><span>سلسلہ وار دروس</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="mobile-group">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+          <span><i class="fas fa-share-alt" aria-hidden="true"></i> سرکاری چینلز و اعلانات</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="#whatsapp-channel" class="mobile-link"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>اعلامیۂ فکرِ حق (واٹس ایپ)</span></a></li>
+            <li><a href="#facebook-page" class="mobile-link"><i class="fab fa-facebook" aria-hidden="true"></i><span>فکرِ حق (فیس بک)</span></a></li>
+            <li><a href="#pwa-install" class="mobile-link"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span>ایپ انسٹال کریں</span></a></li>
+            <li><a href="#announcements" class="mobile-link"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>اعلانات و رہنمائی</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li><a href="#about" class="mobile-link"><i class="fas fa-info-circle" aria-hidden="true"></i><span>تعارف</span></a></li>
+      <li><a href="#contact" class="mobile-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>رابطہ</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- یہاں آپ کا موجودہ NAVBAR آئے گا -->
+
+  <main>
+    <!-- 1. صفحے کا تعارفی حصہ (HERO) -->
+    <section class="hero" id="top-categories">
+      <div class="hero-content fade-up">
+        <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <div class="badge"><i class="fas fa-layer-group" aria-hidden="true"></i> موضوعاتی درجہ بندی</div>
+
+        <h1>زمرہ جاتِ بیانات</h1>
+        <p class="tagline">علمی، عقائدی، فقہی اور اصلاحی موضوعات کا منظم مرکز</p>
+        <p class="hero-desc">
+          سامعین و قارئین کی سہولت کے لیے علماءِ حق اہلسنت کے بیانات و دروس کو مختلف موضوعاتی زمرہ جات میں تقسیم کیا گیا ہے تاکہ ہر موضوع تک رسائی آسان ہو۔
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#aqeedah-section" class="btn-3d">
+            <i class="fas fa-book-open" aria-hidden="true"></i> عقائد و کلام
+          </a>
+          <a href="#islah-section" class="btn-3d outline">
+            <i class="fas fa-microphone-alt" aria-hidden="true"></i> اصلاحی مجالس
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. عقائد و کلام کے زمرہ جات -->
+    <section id="aqeedah-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>عقائد و کلام</h2>
+          <p>بنیادی اسلامی عقائد اور تحفظِ ناموسِ رسالت ﷺ پر علمی بیانات</p>
+        </div>
+
+        <div class="categories-grid">
+          <a href="./tor.html" class="new-tag">
+            <article class="cat-card" id="aqeedah-tawheed">
+             <div class="cat-icon"><i class="fas fa-star-and-crescent" aria-hidden="true"></i></div>
+             <h3>توحید و رسالت</h3>
+             <p>عقیدۂ توحید، عظمتِ مصطفیٰ ﷺ اور مقامِ رسالت پر مدلل بیانات</p>
+            </article>
+          </a>
+
+          <a href="./ken.html" class="new-tag">
+          <article class="cat-card" id="aqeedah-khatme-nubuwwat">
+            <div class="cat-icon"><i class="fas fa-mosque" aria-hidden="true"></i></div>
+            <h3>ختمِ نبوت</h3>
+            <p>عقیدۂ ختمِ نبوت ﷺ کی اہمیت، قرآنی و حدیثی دلائل اور تحفظِ ایمان</p>
+          </article>
+          </a>
+
+          <article class="cat-card" id="aqeedah-sahaba">
+            <div class="cat-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
+            <h3>فضائلِ صحابہؓ و اہلِ بیتؓ</h3>
+            <p>صحابۂ کرام و اہلِ بیتِ عظام رضوان اللہ علیہم اجمعین کے مناقب و فضائل</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section>
+  ساؤنڈ ریکارڈنگ | پنجابی<br>28-10-2017 | 02:20:16 | 32.11 MB
+<a href="https://archive.org/download/IGNB3/126%20%D8%B4%D8%A7%D9%86%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%D8%A8%D8%B2%D8%A8%D8%A7%D9%86%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D8%A7%DA%A9%D8%B1%D8%A7%D9%85%20%D8%8C%20%D8%AC%D9%84%D8%A7%D9%84%D9%BE%D9%88%D8%B1%20%D8%A8%DA%BE%D9%B9%DB%8C%D8%A7%DA%BA%20.mp3">شان اہلبیت بزبان صحابہ اکرام ، جلالپور بھٹیاں</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>10-08-2018 | 02:14:19 | 30.74 MB
+<a href="https://archive.org/download/IGNB7/305%20%D8%B4%D8%A7%D9%86%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%B4%D8%A7%D9%86%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%D8%8C%20%D8%A7%DA%88%D8%A7%20%D8%B4%DB%8C%D8%B1%20%D8%A2%D8%A8%D8%A7%D8%AF%20%DA%86%D9%86%DB%8C%D9%88%D9%B9%20%D8%B1%D9%88%DA%88%20%D8%AC%DA%BE%D9%86%DA%AF%20.mp3">شان صحابہ اور شان اہلبیت ، اڈا شیر آباد چنیوٹ روڈ جھنگ</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>16-08-2018 | 01:37:37 | 22.35 MB
+<a href="https://archive.org/download/IGNB7/306%20%D8%B4%D8%A7%D9%86%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D8%A8%D8%B2%D8%A8%D8%A7%D9%86%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%8C%20%D8%AC%D9%84%D8%A7%D9%84%20%D9%86%D9%88%D8%B4%DB%81%D8%B1%20%D9%85%D9%88%DA%91%DA%A9%DA%BE%D9%86%DA%88%D8%A7%20%D9%86%D9%86%DA%A9%D8%A7%D9%86%DB%81%20.mp3">شان صحابہ بزبان مولا علی سرکار ، جلال نوشہر موڑکھنڈا ننکانہ</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>14-04-2019 | 00:50:29 | 11.56 MB
+<a href="https://archive.org/download/IGNB09/421%20%D8%B4%D8%A7%D9%86%20%D8%A7%DB%81%D9%84%20%D8%A8%DB%8C%D8%AA%20%D8%B4%D8%A7%D9%85%DA%A9%DB%8C%20%D8%A8%DA%BE%D9%B9%DB%8C%D8%A7%DA%BA%20%D9%86%D8%B2%D8%AF%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%A7%DA%88%DB%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">شان اہل بیت شامکی بھٹیاں نزد سندر اڈہ لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | سرائیکی و پنجابی<br>20-02-1441 | 19-10-2019 | 01:16:36 | 17.54 MB
+<a href="https://archive.org/download/IGNB10/458%20%D8%B9%D8%B8%D9%85%D8%AA%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D8%A8%D8%B2%D8%A8%D8%A7%D9%86%20%D8%A7%DB%81%D9%84%20%D8%A8%DB%8C%D8%AA%20%D9%85%D8%A7%D9%86%DB%81%20%D8%A7%D8%AD%D9%85%D8%AF%D8%A7%D9%86%DB%8C%20%D8%AC%D8%A7%D9%85%20%D9%BE%D9%88%D8%B1%20%D8%B1%D9%88%DA%88%20%DA%88%DB%8C%D8%B1%DB%81%20%D8%BA%D8%A7%D8%B2%DB%8C%20%D8%AE%D8%A7%D9%86.mp3">عظمت صحابہ بزبان اہل بیت مانہ احمدانی جام پور روڈ ڈیرہ غازی خان</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>23-05-1441 | 19-01-2020 | 01:09:28 | 15.90 MB
+<a href="https://archive.org/download/IGNB10/500%20%DB%8C%D8%B2%DB%8C%D8%AF%20%D9%BE%D9%84%DB%8C%D8%AF%20%DA%A9%DB%8C%20%D8%A8%DB%8C%D8%B9%D8%AA%20%DA%A9%D8%B1%D9%86%DB%92%20%D9%88%D8%A7%D9%84%DB%92%20%D9%84%D9%88%DA%AF%D9%88%DA%BA%20%D9%BE%D8%B1%20%D9%84%D8%B9%D9%86%D8%AA%20%DA%A9%D8%B1%D9%86%DB%92%20%D9%88%D8%A7%D9%84%DB%92%20%D9%84%D9%88%DA%AF%20%D8%BA%D9%81%D9%84%D8%AA%20%D9%85%DB%8C%DA%BA%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%A7%DB%81%D9%84%20%D8%A8%DB%8C%D8%AA%20%DA%A9%DB%92%20%DA%AF%D8%B3%D8%AA%D8%A7%D8%AE%20%D8%A8%D9%86%D8%AA%DB%92%20%DB%81%DB%8C%DA%BA%20%D8%B3%D8%AA%D9%88%DA%A9%DB%8C%20%D9%82%D8%B5%D9%88%D8%B1.mp3">یزید پلید کی بیعت کرنے والے لوگوں پر لعنت کرنے والے لوگ غفلت میں صحابہ اور اہل بیت کے گستاخ بنتے ہیں ستوکی قصور</a>
+<br>
+موبائل ریکارڈنگ | اردو<br>18-07-1441 | 13-03-2020 | 02:59:41 | 41.13 MB
+<a href="https://archive.org/download/IGNB11/521%20%D9%BE%DA%86%DA%BE%D8%AA%D8%B1%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%DA%A9%D8%B1%D8%A7%D9%85%20%DA%A9%D8%A7%20%D8%A7%D9%88%D8%B1%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%DA%A9%D8%B1%D8%A7%D9%85%20%DA%A9%D8%A7%20%DB%8C%D8%B2%DB%8C%D8%AF%20%D9%BE%D9%84%DB%8C%D8%AF%20%DA%A9%DB%8C%20%D8%A8%DB%8C%D8%B9%D8%AA%20%DA%A9%D8%B1%D9%86%D8%A7%20%D8%8C%20%D8%AD%D8%A7%D9%81%D8%B8%20%D8%A2%D8%A8%D8%A7%D8%AF%20.mp3">پچھتر صحابہ کرام کا اور اہلبیت کرام کا یزید پلید کی بیعت کرنا ، حافظ آباد</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>15-05-1442 | 28-12-2020 | 01:37:17 | 22.27 MB
+<a href="https://archive.org/download/IGNB12/578%20%D9%85%D8%AF%D8%AB%D8%B1%20%D8%B4%D8%A7%DB%81%20%DA%A9%D8%A7%D8%B8%D9%85%DB%8C%20%DA%A9%D8%A7%20%D8%B3%D9%84%D8%B3%D9%84%DB%81%20%D9%88%D8%A7%D8%B1%20%D8%B1%D8%AF%20%D9%82%D8%B3%D8%B7%20%D8%A7%D9%88%D9%84%20%D9%85%D8%B3%D8%A6%D9%84%DB%81%20%DB%8C%D8%B2%DB%8C%D8%AF%20%D9%85%DB%8C%DA%BA%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%DA%A9%DB%92%20%D8%B1%D8%AE%D8%B5%D8%AA%20%D9%BE%D8%B1%20%D8%B9%D9%85%D9%84%20%DA%A9%D8%B1%D9%86%DB%92%20%DA%A9%D8%A7%20%D9%85%D8%B3%D8%A6%D9%84%DB%81%20.mp3">مدثر شاہ کاظمی کا سلسلہ وار رد قسط اول مسئلہ یزید میں صحابہ کے رخصت پر عمل کرنے کا مسئلہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>24-05-1442 | 06-01-2021 | 01:53:54 | 26.07 MB
+<a href="https://archive.org/download/IGNB12/580%20%D9%85%D8%AF%D8%AB%D8%B1%20%D8%B4%D8%A7%DB%81%20%DA%A9%D8%A7%D8%B8%D9%85%DB%8C%20%DA%A9%D8%A7%20%D8%B3%D9%84%D8%B3%D9%84%DB%81%20%D9%88%D8%A7%D8%B1%20%D8%B1%D8%AF%20%D9%82%D8%B3%D8%B7%20%D8%AF%D9%88%D9%85%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%D8%B1%D8%B6%DB%8C%20%D8%A7%D9%84%D9%84%DB%81%20%D8%B9%D9%86%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%DA%A9%D8%A7%20%DB%8C%D8%B2%DB%8C%D8%AF%DB%8C%D9%88%DA%BA%20%DA%A9%DB%92%20%D9%BE%DB%8C%DA%86%DA%BE%DB%92%20%D9%86%D9%85%D8%A7%D8%B2%20%D9%BE%DA%91%DA%BE%D9%86%D8%A7%20.mp3">مدثر شاہ کاظمی کا سلسلہ وار رد قسط دوم امام حسین رضی اللہ عنہ اور اہلبیت کا یزیدیوں کے پیچھے نماز پڑھنا</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>12-06-1442 | 24-01-2021 | 01:24:31 | 19.35 MB
+<a href="https://archive.org/download/IGNB12/583%20%D9%85%D8%B3%D8%A6%D9%84%DB%81%20%D8%AE%D8%B1%D9%88%D8%AC%20%D9%85%DB%8C%DA%BA%20%D8%A7%D8%AD%D8%A7%D8%AF%DB%8C%D8%AB%D9%90%20%D9%85%D8%A8%D8%A7%D8%B1%DA%A9%DB%81%20%D9%85%D8%B0%DB%81%D8%A8%D9%90%20%D8%A7%DB%81%D9%84%D8%B3%D9%86%D8%AA%20%D8%A7%D9%88%D8%B1%20%D9%85%D8%B0%DB%81%D8%A8%D9%90%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%D8%8C%20%D9%BE%D8%B1%D8%A7%D9%86%DB%8C%20%D8%A8%DA%BE%DB%8C%D9%86%DB%8C%20%D8%B4%D8%B1%D9%82%D9%BE%D9%88%D8%B1%20.mp3">مسئلہ خروج میں احادیثِ مبارکہ مذہبِ اہلسنت اور مذہبِ اہلبیت ، پرانی بھینی شرقپور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>16-08-1442 | 27-03-2021 | 01:51:24 | 25.50 MB
+<a href="https://archive.org/download/IGSB13/603%20%D8%B8%D8%A7%D9%84%D9%85%D9%88!%20%D8%A7%D8%B5%D8%AD%D8%A7%D8%A8%20%D8%A7%D9%88%D8%B1%20%D8%A7%D8%B9%D8%B1%D8%A7%D8%A8%20%D9%85%DB%8C%DA%BA%20%D9%81%D8%B1%D9%82%20%D8%AA%D9%88%20%DA%A9%D8%B1%D9%88%20%D8%8C%20%D9%85%D8%A7%D9%86%DA%AF%D8%A7%20.mp3">ظالمو! اصحاب اور اعراب میں فرق تو کرو ، مانگا</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>18-08-1442 | 29-03-2021 | 01:32:54 | 21.27 MB
+<a href="https://archive.org/download/IGSB13/604%20%D8%B8%D8%A7%D9%84%D9%85%D9%88!%20%D8%A7%D8%B5%D8%AD%D8%A7%D8%A8%20%D8%A7%D9%88%D8%B1%20%D8%A7%D8%B9%D8%B1%D8%A7%D8%A8%20%D9%85%DB%8C%DA%BA%20%D9%81%D8%B1%D9%82%20%D8%AA%D9%88%20%DA%A9%D8%B1%D9%88%20%D8%B6%D9%84%D8%B9%20%D9%84%DB%8C%DB%81%20.mp3">ظالمو! اصحاب اور اعراب میں فرق تو کرو ضلع لیہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>26-08-1442 | 06-04-2021 | 02:30:13 | 27.78 MB
+<a href="https://archive.org/download/IGSB13/606%20%DA%A9%D8%B3%DB%8C%20%D8%A8%DA%BE%DB%8C%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%8C%20%DA%A9%DB%92%20%D8%AE%D9%84%D8%A7%D9%81%20%DA%A9%D9%88%D8%A6%DB%8C%20%D8%AD%D8%AF%DB%8C%D8%AB%20%D9%BE%DA%91%DA%BE%20%DA%A9%D8%B1%20%D9%86%DB%81%20%D8%A7%D8%B3%DA%A9%D8%A7%20%D8%A7%D8%B9%D8%AA%D9%82%D8%A7%D8%AF%20%D8%B1%DA%A9%DA%BE%D9%86%D8%A7%20%D8%AC%D8%A7%D8%A6%D8%B2%20%DB%81%DB%92%20%D8%A7%D9%88%D8%B1%20%D9%86%DB%81%20%DB%81%DB%8C%20%D8%A8%DB%8C%D8%A7%D9%86%20%DA%A9%D8%B1%D9%86%D8%A7%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">کسی بھی صحابی کے خلاف کوئی حدیث پڑھ کر نہ اسکا اعتقاد رکھنا جائز ہے اور نہ ہی بیان کرنا ، سندر لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>24-08-1442 | 04-04-2021 | 01:35:52 | 21.94 MB
+<a href="https://archive.org/download/IGSB13/608%20%D8%B8%D8%A7%D9%84%D9%85%D9%88!%20%D8%A7%D8%B5%D8%AD%D8%A7%D8%A8%20%D9%88%20%D8%A7%D8%B9%D8%B1%D8%A7%D8%A8%20%D9%85%DB%8C%DA%BA%20%D8%AA%D9%85%DB%8C%D8%B2%20%D8%AA%D9%88%20%DA%A9%D8%B1%D9%88%20%D8%8C%20%DA%A9%D9%88%D9%B9%D9%84%DB%81%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">ظالمو! اصحاب و اعراب میں تمیز تو کرو ، کوٹلہ شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>10-12-1442 | 19-08-2021 | 02:13:28 | 30.55 MB
+<a href="https://archive.org/download/IGSB13/620%20%D9%81%D8%B6%D8%A7%D8%A6%D9%84%20%D8%A7%DB%81%D9%84%20%D8%A8%DB%8C%D8%AA%20%D8%A7%D9%88%D8%B1%20%D9%81%D8%B6%D8%A7%D8%A6%D9%84%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%DA%A9%D8%A7%20%D8%AA%D9%82%D8%A7%D8%A8%D9%84%DB%8C%20%D8%AC%D8%A7%D8%A6%D8%B2%DB%81%D8%8C%20%DA%A9%D9%85%D8%A7%D9%84%DB%8C%DB%81%20%D9%B9%D9%88%D8%A8%DB%81%20%D9%B9%DB%8C%DA%A9%20%D8%B3%D9%86%DA%AF%DA%BE%20.mp3">فضائل اہل بیت اور فضائل صحابہ کا تقابلی جائزہ، کمالیہ ٹوبہ ٹیک سنگھ</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>24-01-1443 | 02-09-2021 | 01:51:20 | 24.68 MB
+<a href="https://archive.org/download/IGSB13/622%20%D9%81%D8%B6%D8%A7%D8%A6%D9%84%D9%90%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%D8%A7%D8%A6%DB%8C%20%D9%81%D8%AA%D9%86%DB%81%20%D8%A7%D9%88%D8%B1%20%D9%85%D8%B3%D9%84%DA%A9%20%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D9%84%20%D8%8C%20%D8%B9%D9%84%DB%8C%20%D9%BE%D9%88%D8%B1%20.mp3">فضائلِ اہلبیت میں سبائی فتنہ اور مسلک اعتدال ، علی پور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>03-02-1443 | 11-09-2021 | 01:37:42 | 18.92 MB
+<a href="https://archive.org/download/IGSB13/624%20%D9%81%D8%B6%D8%A7%D8%A6%D9%84%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%D8%A7%D8%A6%DB%8C%20%D8%BA%D9%84%D9%88%20%DA%A9%D8%A7%20%D9%81%D8%AA%D9%86%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%B1%D8%A7%DB%81%20%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D9%84%20%D8%8C%20%D9%85%D9%88%DB%81%D9%84%D9%86%D9%88%D8%A7%D9%84%20%D9%84%D8%A7%DA%BE%D9%88%D8%B1%20.mp3">فضائل اہلبیت میں سبائی غلو کا فتنہ اور راہ اعتدال ، موہلنوال لاھور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01-02-1443 | 09-09-2021 | 01:41:01 | 22.61 MB
+<a href="https://archive.org/download/IGSB13/625%20%D9%81%D8%B6%D8%A7%D8%A6%D9%84%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%D8%A7%D8%A6%DB%8C%20%D8%BA%D9%84%D9%88%20%DA%A9%D8%A7%20%D9%81%D8%AA%D9%86%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%B1%D8%A7%DB%81%D9%90%20%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D9%84%20%D8%8C%20%D9%85%D9%84%D8%AA%D8%A7%D9%86%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">فضائل اہلبیت میں سبائی غلو کا فتنہ اور راہِ اعتدال ، ملتان شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>17-02-1443 | 25-09-2021 | 01:30:37 | 20.66 MB
+<a href="https://archive.org/download/IGSB13/628%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%DA%A9%D8%B1%D8%A7%D9%85%20%DA%A9%DB%8C%20%D8%AA%DA%A9%D9%84%DB%8C%D9%81%20%D8%AA%D9%88%DB%81%DB%8C%D9%86%20%D8%A7%D9%88%D8%B1%20%D8%A7%D9%84%D9%84%DB%81%20%D8%B1%D8%B3%D9%88%D9%84%20%DA%A9%DB%8C%20%D8%AA%D9%88%DB%81%DB%8C%D9%86%20%D9%85%DB%8C%DA%BA%20%D9%81%D8%B1%D9%82%20%D8%8C%20%D8%B3%DB%81%DA%86%D9%BE%D8%A7%D9%84%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">اہلبیت کرام کی تکلیف توہین اور اللہ رسول کی توہین میں فرق ، سہچپال لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01-03-1443 | 08-10-2021 | 01:14:35 | 17.07 MB
+<a href="https://archive.org/download/IGSB13/630%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%DA%A9%D8%B1%D8%A7%D9%85%20%DA%A9%DB%92%20%D8%AE%D9%84%D8%A7%D9%81%20%D8%A7%DA%AF%D8%B1%20%DA%A9%D9%88%D8%A6%DB%8C%20%D8%B1%D9%88%D8%A7%DB%8C%D8%AA%20%D8%A2%D8%A6%DB%92%20%D8%A7%D8%B3%DB%92%20%D8%A8%DB%8C%D8%A7%D9%86%20%DA%A9%D8%B1%D9%86%D8%A7%20%D8%AC%D8%A7%D8%A6%D8%B2%20%D9%86%DB%81%DB%8C%DA%BA%20%D8%8C%20%D9%82%D8%B5%D9%88%D8%B1%20.mp3">صحابہ کرام کے خلاف اگر کوئی روایت آئے اسے بیان کرنا جائز نہیں ، قصور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>03-03-1443 | 10-10-2021 | 01:45:51 | 24.23 MB
+<a href="https://archive.org/download/IGSB13/631%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%DA%A9%D8%B1%D8%A7%D9%85%20%DA%A9%DB%92%20%D8%AE%D9%84%D8%A7%D9%81%20%D8%A7%DA%AF%D8%B1%20%DA%A9%D9%88%D8%A6%DB%8C%20%D8%B1%D9%88%D8%A7%DB%8C%D8%AA%20%D8%A2%20%D8%AC%D8%A7%D8%A6%DB%92%20%D8%AA%D9%88%20%D8%A7%D8%B3%DB%92%20%D8%A8%DB%8C%D8%A7%D9%86%20%DA%A9%D8%B1%D9%86%D8%A7%20%D8%AC%D8%A7%D8%A6%D8%B2%20%D9%86%DB%81%DB%8C%DA%BA%20%D8%8C%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">صحابہ کرام کے خلاف اگر کوئی روایت آ جائے تو اسے بیان کرنا جائز نہیں ، لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>29-02-1443 | 07-10-2021 | 01:45:50 | 24.00 MB
+<a href="https://archive.org/download/IGSB13/633%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%DA%A9%D8%B1%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DB%81%D9%85%20%D8%A7%D9%84%D8%B1%D8%B6%D9%88%D8%A7%D9%86%20%DA%A9%DB%8C%20%D8%B5%D9%81%D8%A7%D8%A6%DB%8C%20%D8%A7%D9%88%D8%B1%20%D8%B4%DB%81%D8%A7%D8%AF%D8%AA%20%D8%A7%D9%84%DB%81%DB%8C%20%D9%85%D9%84%D8%AA%D8%A7%D9%86%20.mp3">صحابہ کرام علیہم الرضوان کی صفائی اور شہادت الہی ملتان</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>02-03-1443 | 09-10-2021 | 01:36:42 | 20.38 MB
+<a href="https://archive.org/download/IGSB13/634%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%DA%A9%D8%B1%D8%A7%D9%85%20%DA%A9%DB%92%20%D8%AE%D9%84%D8%A7%D9%81%20%D8%A7%DA%AF%D8%B1%20%DA%A9%D9%88%D8%A6%DB%8C%20%D8%B1%D9%88%D8%A7%DB%8C%D8%AA%20%D8%A2%20%D8%AC%D8%A7%D8%A6%DB%92%20%D8%AA%D9%88%20%D8%A7%D8%B3%DB%92%20%D8%A8%DB%8C%D8%A7%D9%86%20%DA%A9%D8%B1%D9%86%D8%A7%20%D8%AC%D8%A7%D8%A6%D8%B2%20%D9%86%DB%81%DB%8C%DA%BA%20%D8%8C%20%D9%88%D8%B2%DB%8C%D8%B1%20%D8%A2%D8%A8%D8%A7%D8%AF%20.mp3">صحابہ کرام کے خلاف اگر کوئی روایت آ جائے تو اسے بیان کرنا جائز نہیں ، وزیر آباد</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>26-08-1443 | 30-03-2022 | 01:04:20 | 14.73 MB
+<a href="https://archive.org/download/IGSB14/688%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D8%A7%DA%A9%D8%B1%D8%A7%D9%85%D8%93%20%D8%A7%D9%88%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D9%BE%D8%B3%D9%86%D8%AF%20%D8%A7%DB%81%D9%84%D9%90%20%D8%AF%DB%8C%DB%81%D8%A7%D8%AA%20%DA%A9%DB%8C%20%D8%B2%D9%86%D8%AF%DA%AF%DB%8C%D9%88%DA%BA%20%D9%85%DB%8C%DA%BA%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%AA%20%D8%B1%D8%AD%D9%85%D8%A7%D9%86%20%D8%B3%D8%A7%D8%A4%D9%86%DA%A9%D8%A7%20%D9%85%D9%86%DA%88%DB%8C%20%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B6%D9%84%D8%B9%20%D8%A7%D9%88%DA%A9%D8%A7%DA%91%DB%81%20.mp3">صحابہ اکرامؓ اور اسلام پسند اہلِ دیہات کی زندگیوں میں مناسبت رحمان ساؤنکا منڈی احمد آباد ضلع اوکاڑہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۴۴۳ - ۱۲ - ۰۵ | 04-07-2022 | 01:04:44 | 14.78 MB
+<a href="https://archive.org/download/IGNB15/711%20%D8%B1%DB%8C%D8%A7%D8%B6%20%D8%B4%D8%A7%DB%81%20%DA%A9%DB%8C%20%D8%B9%D9%84%D9%85%DB%8C%20%D8%A8%D9%88%D9%86%DA%AF%DB%8C%D8%A7%DA%BA%20%D8%A7%D9%88%D8%B1%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%DA%A9%DB%8C%20%DA%AF%D8%B3%D8%AA%D8%A7%D8%AE%DB%8C%D8%A7%DA%BA%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">ریاض شاہ کی علمی بونگیاں اور اہلبیت کی گستاخیاں ، سندر شریف لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۴۴۴ - ۰۲ - ۱۹ | 16-09-2022 | 01:43:59 | 19.50 MB
+<a href="https://archive.org/download/IGNB15/726%20%DB%81%D8%B1%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%8C%20%D8%B5%D8%A7%D8%AD%D8%A8%D9%90%20%D8%B4%D8%A7%D9%86%20%DB%81%DB%92%20%D8%8C%20%D8%AD%D8%A7%D9%81%D8%B8%20%D8%A2%D8%A8%D8%A7%D8%AF%20.mp3">ہر صحابی صاحبِ شان ہے ، حافظ آباد</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>۱۱۴۴ - ۰۳ - ۲۷ | 24-10-2022 | 00:00:00 | 8.32 MB
+<a href="https://archive.org/download/IGNB15/733%20%D8%B8%DB%81%D9%88%D8%B1%20%D9%81%DB%8C%D8%B6%DB%8C%20%DA%A9%DB%8C%20%D8%B4%D8%A7%D9%86%D9%90%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D9%88%20%D8%A7%DB%81%D9%84%20%D8%A8%DB%8C%D8%AA%20%D9%85%DB%8C%DA%BA%20%DA%AF%D8%B3%D8%AA%D8%A7%D8%AE%DB%8C%D8%A7%DA%BA%20%D9%BE%DB%81%D9%84%DB%8C%20%D9%82%D8%B3%D8%B7%20%D8%AD%D8%B5%DB%81%20%D8%A7%D9%88%D9%84%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">ظہور فیضی کی شانِ صحابہ و اہل بیت میں گستاخیاں پہلی قسط حصہ اول ، سندر شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>۱۱۴۴ - ۰۳ - ۲۹ | 26-10-2022 | 00:00:00 | 5.38 MB
+<a href="https://archive.org/download/IGNB15/734%20%D8%B8%DB%81%D9%88%D8%B1%20%D9%81%DB%8C%D8%B6%DB%8C%20%DA%A9%DB%8C%20%D8%B4%D8%A7%D9%86%D9%90%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D9%88%20%D8%A7%DB%81%D9%84%20%D8%A8%DB%8C%D8%AA%20%D9%85%DB%8C%DA%BA%20%DA%AF%D8%B3%D8%AA%D8%A7%D8%AE%DB%8C%D8%A7%DA%BA%20%D9%BE%DB%81%D9%84%DB%8C%20%D9%82%D8%B3%D8%B7%20%D8%AD%D8%B5%DB%81%20%D8%AF%D9%88%D9%85%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">ظہور فیضی کی شانِ صحابہ و اہل بیت میں گستاخیاں پہلی قسط حصہ دوم ، سندر شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۱۴۴ - ۰۴ - ۰۳ | 29-10-2022 | 00:39:02 | 8.94 MB
+<a href="https://archive.org/download/IGNB15/740%20%D8%AA%D9%86%D8%A7%D8%B2%D8%B9%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%DA%A9%D8%B1%D8%A7%D9%85%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%DA%A9%D8%B1%D8%A7%D9%85%20%DA%A9%DB%92%20%D8%A2%D9%BE%D8%B3%DB%8C%20%D8%AC%DA%BE%DA%AF%DA%91%DB%92%20%D8%AA%DB%8C%D8%B3%D8%B1%DB%8C%20%D9%82%D8%B3%D8%B7%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">تنازع اہلبیت کرام اہلبیت کرام کے آپسی جھگڑے تیسری قسط ، سندر شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۱۴۴ - ۰۴ - ۰۴ | 30-10-2022 | 01:22:45 | 18.94 MB
+<a href="https://archive.org/download/IGNB15/746%20%D8%AA%D9%81%D8%A7%D9%88%D8%AA%20%D8%A7%D9%81%DB%81%D8%A7%D9%85%20%D9%85%DB%8C%DA%BA%20%D8%A7%D8%B5%D8%AD%D8%A7%D8%A8%20%D8%B7%D9%84%D9%82%D8%A7%D8%A1%20%D9%BE%D8%B1%20%D8%A7%D8%AA%DB%81%D8%A7%D9%85%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">تفاوت افہام میں اصحاب طلقاء پر اتہام سندر شریف لاہور</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>۲۰۲۳ | 01:30:26 | 20.70 MB
+<a href="https://archive.org/download/IGNB16/785%20%D8%A7%D8%AD%D8%A7%D8%AF%DB%8C%D8%AB%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%D9%85%DB%8C%DA%BA%20%D8%BA%D9%84%D8%B7%20%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D8%A7%DA%BA%20%D9%86%D9%88%D8%B4%DB%81%D8%B1%DB%81%20%DA%A9%DA%BE%D9%88%DA%A9%DA%BE%D8%B1%D8%A7%DA%BA%20%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%20%D8%B3%D8%A7%DB%81%DB%8C%D9%88%D8%A7%D9%84%20%D8%B6%D9%84%D8%B9%20%D8%B3%D8%B1%DA%AF%D9%88%D8%AF%DA%BE%D8%A7%20.mp3">احادیث اہلبیت میں غلط بیانیاں نوشہرہ کھوکھراں تحصیل ساہیوال ضلع سرگودھا</a>
+<br>
+موبائل ریکارڈنگ | سرائیکی<br>01:06:17 | 22.76 MB
+<a href="https://archive.org/download/IGNB17/834%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D8%A7%DA%A9%D8%B1%D8%A7%D9%85%20%D8%A7%DB%81%D9%84%D9%90%D8%A8%DB%8C%D8%AA%20%D8%B9%D8%B8%D8%A7%D9%85%20%DA%A9%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%B9%D9%82%DB%8C%D8%AF%DB%81%20%D8%B1%DA%A9%DA%BE%D9%86%DB%92%20%DA%A9%DB%92%20%D8%AA%DB%8C%D9%86%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%8C%20%D8%AC%D9%84%D8%A7%D9%84%D9%BE%D9%88%D8%B1%20%D9%BE%DB%8C%D8%B1%20%D9%88%D8%A7%D9%84%D8%A7%20%D9%85%D9%84%D8%AA%D8%A7%D9%86%20.mp3">صحابہ اکرام اہلِبیت عظام کے متعلق عقیدہ رکھنے کے تین قانون ، جلالپور پیر والا ملتان</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:49:24 | 37.56 MB
+<a href="https://archive.org/download/IGNB17/835%20%D8%A7%DB%81%D9%84%D9%90%D8%A8%DB%8C%D8%AA%D9%90%20%D8%A7%DA%A9%D8%B1%D8%A7%D9%85%20%D8%A7%D9%88%D8%B1%20%D9%85%D8%B3%D9%B8%D9%84%DB%81%20%D8%A7%DB%8C%D8%B0%D8%A7%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.Mp3">اہلِبیتِ اکرام اور مسٸلہ ایذا ، فرید آباد شریف لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:15:01 | 17.17 MB
+<a href="https://archive.org/download/IGNB17/837%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%DA%A9%D8%B1%D8%A7%D9%85%20%DA%A9%DB%8C%20%D9%81%D8%B6%DB%8C%D9%84%D8%AA%20%DA%A9%D8%A7%20%D8%A7%D8%B9%D9%84%D9%B0%DB%8C%20%D8%AA%D8%B1%DB%8C%D9%86%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DB%81%20.mp3">صحابہ کرام کی فضیلت کا اعلٰی ترین پیمانہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:23:46 | 19.18 MB
+<a href="https://archive.org/download/IGNB17/838%20%DB%81%D8%B1%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%8C%D9%90%20%D9%86%D8%A8%DB%8C%EF%B7%BA%20%D8%AC%D9%86%D8%AA%DB%8C%20%D8%AC%D9%86%D8%AA%DB%8C%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">ہر صحابیِ نبیﷺ جنتی جنتی ، فرید آباد لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | سرائیکی<br>01:30:31 | 31.08 MB
+<a href="https://archive.org/download/IGNB17/841%20%DB%81%D8%B1%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%8C%D9%90%20%D9%86%D8%A8%DB%8C%EF%B7%BA%20%D8%AC%D9%86%D8%AA%DB%8C%20%D8%AC%D9%86%D8%AA%DB%8C%20%D8%8C%20%D9%85%D8%B8%D9%81%D8%B1%20%DA%AF%DA%91%DA%BE%20.mp3">ہر صحابیِ نبیﷺ جنتی جنتی ، مظفر گڑھ</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>00:57:14 | 19.65 MB
+<a href="https://archive.org/download/IGNB19/924%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%AD%D9%86%D8%A8%D9%84%20%D8%A7%D9%88%D8%B1%20%D8%A7%D9%86%20%DA%A9%DB%92%20%D8%A7%D8%B5%D8%AD%D8%A7%D8%A8%20%DA%A9%D9%88%20%DB%8C%D8%B2%DB%8C%D8%AF%20%DA%A9%DB%92%20%DA%A9%D9%81%D8%B1%20%DA%A9%D8%A7%20%D9%82%D8%A7%D8%A6%D9%84%20%D9%82%D8%B1%D8%A7%D8%B1%20%D8%AF%DB%8C%D9%86%D8%A7%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">امام احمد بن حنبل اور ان کے اصحاب کو یزید کے کفر کا قائل قرار دینا، فریدآباد شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:42:49 | 23.54 MB
+<a href="https://archive.org/download/IGNB19/928%20%D8%A7%DB%81%D9%84%D9%90%20%D8%A8%DB%8C%D8%AA%20%DA%A9%D9%88%20%D8%A8%DB%92%20%D9%BE%D8%A7%D9%84%D8%A7%D9%86%20%D8%A7%D9%88%D9%86%D9%B9%D9%88%DA%BA%20%D9%BE%D8%B1%20%D9%86%D9%86%DA%AF%DB%92%20%D8%B3%D8%B1%20%D9%84%DB%92%20%D8%AC%D8%A7%D9%86%DB%92%20%DA%A9%DB%92%20%D8%AF%D8%B9%D9%88%DB%92%20%DA%A9%D8%A7%20%D8%A7%D8%A8%D8%B7%D8%A7%D9%84%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">اہلِ بیت کو بے پالان اونٹوں پر ننگے سر لے جانے کے دعوے کا ابطال، فریدآباد شریف</a>
+
+  <h2>
+    شان صدیق اکبر سرکار رضی اللہ تعالیٰ عنہ
+  </h2>
+  
+  ساؤنڈ ریکارڈنگ | پنجابی<br>16-03-2017 | 01:25:15 | 19.5M
+<a href="https://archive.org/download/IGNB2/52%20%D8%B4%D8%A7%D9%86%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D8%A8%D8%B2%D8%A8%D8%A7%D9%86%20%D9%82%D8%B1%D8%A2%D9%86%20%D9%BE%D8%A7%DA%A9%20%D8%AD%D9%88%DB%8C%D9%84%DB%8C%20%D9%84%DA%A9%DA%BE%D8%A7.mp3">شان سیدنا صدیق اکبر بزبان قرآن پاک حویلی لکھا</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>19-03-2017 | 01:33:35 | 21.4M
+<a href="https://archive.org/download/IGNB2/56%20%D8%B1%D8%B3%D9%88%D9%84%20%D8%A7%D9%88%D8%B1%20%D8%B1%D8%B3%D8%A7%D9%84%D8%AA%20%DA%A9%DB%92%20%D9%BE%DB%81%D9%84%DB%92%20%D9%86%DA%AF%D9%87%D8%A8%D8%A7%D9%86%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%DB%81%DB%8C%D9%86%20%D9%81%D8%AA%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B1%D8%A7%D8%A6%DB%8C%D9%88%D9%86%DA%88%20%D8%B1%D9%88%DA%88%20%D9%84%D8%A7%DB%81%D9%88%D8%B1.mp3">رسول اور رسالت کے پہلے نگهبان صدیق اکبر ہین فتح آباد رائیونڈ روڈ لاہور</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>23-03-2017 | 01:29:47 | 20.6M
+<a href="https://archive.org/download/IGNB2/58%20%D8%AD%D8%B6%D8%B1%D8%AA%20%D8%A7%D8%A8%D9%88%D8%A8%DA%A9%D8%B1%20%D8%B5%D8%AF%DB%8C%D9%82%20%DA%A9%D8%A7%20%D8%AB%D8%A7%D9%86%DB%8C%20%DB%81%D9%88%D9%86%D8%A7%20%D8%AC%D9%88%D8%A6%DB%8C%D8%A7%D9%86%D9%88%D8%A7%D9%84%DB%81%20%D9%85%D9%88%DA%91%20%D8%B4%DB%8C%D8%AE%D9%88%D9%BE%D9%88%D8%B1%D8%A7.mp3">حضرت ابوبکر صدیق کا ثانی ہونا جوئیانوالہ موڑ شیخوپورا</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>20-03-2017 | 01:13:28 | 16.8M
+<a href="https://archive.org/download/IGNB2/68%20%D8%B4%D8%A7%D9%86%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D8%B4%D8%A7%DB%81%D8%AF%D8%B1%DB%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1.mp3">شان سیدنا صدیق اکبر شاہدرہ لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>19-03-2018 | 01:25:48 | 19.6 MB
+<a href="https://archive.org/download/IGNB5/242%20%D8%A7%D8%AF%D8%A8%20%D9%88%20%D8%BA%DB%8C%D8%B1%D8%AA%20%D8%A7%D9%88%D8%B1%20%D8%A7%D8%B5%D9%84%D8%A7%D8%AD%DB%8C%20%D8%A8%D8%A7%D8%AA%DB%8C%DA%BA%20%D8%8C%20%DA%AF%D8%A7%D8%A4%DA%BA%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%85%D9%88%DA%91%DA%A9%DA%BE%D9%86%DA%88%D8%A7%20%D9%86%D9%86%DA%A9%D8%A7%D9%86%DB%81%20.mp3">ادب و غیرت اور اصلاحی باتیں ، گاؤں صدیق آباد موڑکھنڈا ننکانہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>08-02-2019 | 01:08:06 | 15.59 MB
+<a href="https://archive.org/download/IGNB8/382%20%D9%81%D8%B6%DB%8C%D9%84%D8%AA%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%8C%20%D8%B3%DB%81%D8%AC%D9%BE%D8%A7%D9%84%20%D9%86%DB%8C%D9%88%20%D8%A7%DB%8C%D8%A6%D8%B1%20%D9%BE%D9%88%D8%B1%D9%B9%20%D8%B1%D9%88%DA%88%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">فضیلت سیدنا صدیق اکبر سرکار ، سہجپال نیو ایئر پورٹ روڈ لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>13-02-2019 | 01:20:07 | 18.34 MB
+<a href="https://archive.org/download/IGNB8/383%20%D8%B4%D8%A7%D9%86%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%8C%20%D8%B7%D9%84%D8%B9%D8%AA%20%D9%BE%D8%A7%D8%B1%DA%A9%20%D8%A8%D8%A7%D8%A8%D9%88%20%D8%B5%D8%A7%D8%A8%D9%88%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">شان سیدنا صدیق اکبر سرکار ، طلعت پارک بابو صابو لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>12-06-1441 | 06-02-2020 | 01:38:38 | 22.58 MB
+<a href="https://archive.org/download/IGNB11/507%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D9%81%D8%B6%DB%8C%D9%84%D8%AA%20%D9%BE%D8%B1%20%D8%A7%DB%81%D9%84%D8%B3%D9%86%D8%AA%20%DA%A9%DB%92%20%D8%AF%D8%B9%D9%88%D9%B0%DB%8C%20%D8%A7%D8%AC%D9%85%D8%A7%D8%B9%20%D9%BE%D8%B1%20%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6%D8%A7%D8%AA%20%DA%A9%DB%92%20%D8%AC%D9%88%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%8C%20%D8%B3%D8%A7%DB%81%DB%8C%D9%88%D8%A7%D9%84%20.mp3">سیدنا صدیق اکبر سرکار کی فضیلت پر اہلسنت کے دعوٰی اجماع پر اعتراضات کے جوابات ، ساہیوال</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>14-04-1443 | 20-11-2021 | 01:45:26 | 24.14 MB
+<a href="https://archive.org/download/IGSB14/657%20%D8%AF%DB%8C%D9%86%20%DA%A9%D9%88%20%D8%A8%D8%AF%D9%84%D9%86%DB%92%20%DA%A9%D8%A7%20%DA%A9%D9%81%D8%B1%20%D8%8C%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%85%D9%88%DA%91%20%DA%A9%DA%BE%D9%86%DA%88%D8%A7%20%D9%86%D9%86%DA%A9%D8%A7%D9%86%DB%81%20%D8%B5%D8%A7%D8%AD%D8%A8%20.mp3">دین کو بدلنے کا کفر ، صدیق آباد موڑ کھنڈا ننکانہ صاحب</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>04-07-1443 | 06-02-2022 | 00:00:00 | 16.61 MB
+<a href="https://archive.org/download/IGSB14/670%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D9%86%DB%92%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D8%AE%D9%84%D8%A7%D9%81%D8%AA%20%D8%B3%DB%92%20%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%20%DA%A9%D8%A8%DA%BE%DB%8C%20%D9%86%DB%81%DB%8C%DA%BA%20%D9%81%D8%B1%D9%85%D8%A7%DB%8C%D8%A7%20%D8%8C%20%DA%A9%D9%84%D8%A7%D9%84%D8%A7%D9%86%D9%88%D8%A7%D9%84%DB%81%20%DA%A9%DA%BE%D9%88%DB%81%20%D9%86%D8%B2%D8%AF%20%D9%85%D8%A7%D9%86%DA%AF%D8%A7%20%D9%85%D9%86%DA%88%DB%8C%20.mp3">مولا علی سرکار نے سیدنا صدیق اکبر سرکار کی خلافت سے انکار کبھی نہیں فرمایا ، کلالانوالہ کھوہ نزد مانگا منڈی</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>10-07-1443 | 12-02-2022 | 01:53:01 | 25.32 MB
+<a href="https://archive.org/download/IGSB14/672%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D8%AE%D9%84%D8%A7%D9%81%D8%AA%20%D8%A7%D9%88%D8%B1%20%D9%85%D8%AD%D8%A8%D9%88%D8%A8%20%D8%AE%D8%AF%D8%A7%20%D8%B5%D9%84%DB%8C%20%D8%A7%D9%84%D9%84%D9%91%D9%B0%D9%87%20%D8%B9%D9%84%DB%8C%DB%81%20%D9%88%D8%B3%D9%84%D9%85%20%DA%A9%DB%92%20%D8%AC%D9%86%D8%A7%D8%B2%DB%81%20%D8%B3%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%B6%D8%B1%D9%88%D8%B1%DB%8C%20%D9%88%D8%B6%D8%A7%D8%AD%D8%AA%20%D9%88%DB%81%D8%A7%DA%91%DB%8C%20.mp3">سیدنا صدیق اکبر سرکار کی خلافت اور محبوب خدا صلی اللّٰه علیہ وسلم کے جنازہ سے متعلق ضروری وضاحت وہاڑی</a>
+<br>
+ساؤنڈ ریکارڈنگ | سرائیکی<br>01:27:59 | 30.21 MB
+<a href="https://archive.org/download/IGNB17/847%20%D8%A7%D9%85%D8%AA%20%DA%A9%DB%92%20%D8%B3%D8%A8%20%D8%B3%DB%92%20%D8%A8%DB%81%D8%A7%D8%AF%D8%B1%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%DB%81%DB%8C%DA%BA%20%D8%8C%20%D9%82%D8%B5%D8%A8%DB%81%20%DA%AF%D8%AC%D8%B1%D8%A7%D8%AA%20.mp3">امت کے سب سے بہادر صدیق اکبر ہیں ، قصبہ گجرات</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01:21:15 | 27.90 MB
+<a href="https://archive.org/download/IGNB18/874%20%D8%B4%D8%A7%D9%86%20%D8%A7%D8%A8%D9%88%20%D8%A8%DA%A9%D8%B1%20%D8%B5%D8%AF%DB%8C%D9%82%20%D9%88%20%D8%B9%D9%85%D8%B1%20%D9%81%D8%A7%D8%B1%D9%88%D9%82%20%D9%86%D8%A6%DB%92%20%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%20%D9%85%DB%8C%DA%BA%20%D8%8C%20%D8%B9%D9%84%DB%8C%20%D9%BE%D9%88%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">شان ابو بکر صدیق و عمر فاروق نئے انداز میں ، علی پور شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01:15:44 | 26.00 MB
+<a href="https://archive.org/download/IGNB18/875%20%D8%A7%D9%81%D8%B6%D9%84%DB%8C%D8%AA%D9%90%20%D8%A7%D8%A8%D9%88%20%D8%A8%DA%A9%D8%B1%20%D9%88%20%D8%B9%D9%85%D8%B1%20%D9%86%D8%A6%DB%92%20%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%20%D9%85%DB%8C%DA%BA%20%D8%8C%20%D9%85%DB%8C%D8%A7%D9%86%D9%88%D8%A7%D9%84%DB%8C%20.mp3">افضلیتِ ابو بکر و عمر نئے انداز میں ، میانوالی</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>00:54:38 | 18.76 MB
+<a href="https://archive.org/download/IGNB18/878%20%D8%A7%D9%81%D8%B6%D9%84%DB%8C%D8%AA%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D9%86%D8%A6%DB%92%20%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%20%DA%A9%DB%92%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">افضلیت سیدنا صدیق اکبر نئے انداز کے ساتھ ، فرید آباد شریف لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01:20:29 | 27.63 MB
+<a href="https://archive.org/download/IGNB18/880%20%D8%A7%D8%A8%D9%88%20%D8%A8%DA%A9%D8%B1%20%D9%88%20%D8%B9%D9%85%D8%B1%20%DA%A9%DB%8C%20%D9%88%DB%81%DB%8C%20%DA%A9%D8%B1%DB%92%20%DA%AF%D8%A7%20%D8%AA%DA%A9%D9%81%DB%8C%D8%B1%20%D8%AC%D9%88%20%DB%81%D9%88%DA%AF%D8%A7%20%D8%A8%D8%AF%D8%AA%D8%B1%20%D8%A7%D8%B2%20%D8%AE%D9%86%D8%B2%DB%8C%D8%B1%20%D8%8C%20%D8%A2%D8%B2%D8%A7%D8%AF%20%DA%A9%D8%B4%D9%85%DB%8C%D8%B1%20.mp3">ابو بکر و عمر کی وہی کرے گا تکفیر جو ہوگا بدتر از خنزیر ، آزاد کشمیر</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:21:23 | 27.94 MB
+<a href="https://archive.org/download/IGNB18/881%20%D8%A7%D8%A8%D9%88%20%D8%A8%DA%A9%D8%B1%20%D9%88%20%D8%B9%D9%85%D8%B1%20%DA%A9%DB%8C%20%D8%AA%DA%A9%D9%81%DB%8C%D8%B1%20%D9%86%DB%81%DB%8C%DA%BA%20%DA%A9%D8%B1%DB%92%20%DA%AF%D8%A7%20%D9%85%DA%AF%D8%B1%20%D8%AC%D9%88%20%D8%A8%D8%AF%D8%AA%D8%B1%20%D8%A7%D8%B2%20%20%D8%AE%D9%86%D8%B2%DB%8C%D8%B1%20%DB%81%DB%92%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">ابو بکر و عمر کی تکفیر نہیں کرے گا مگر جو بدتر از خنزیر ہے ، فرید آباد شریف</a>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۱۴۴ - ۰۴ - ۲۸ | 23-11-2022 | 02:01:30 | 27.81 MB
+<a href="https://archive.org/download/IGNB15/747%20%D8%AA%D9%81%D8%B6%DB%8C%D9%84%D9%90%20%D8%B4%DB%8C%D8%AE%DB%8C%D9%86%20%D8%A8%D8%B2%D8%A8%D8%A7%D9%86%D9%90%20%D8%A8%D8%A7%D8%A8%D8%A7%DB%93%20%D8%AD%D8%B3%D9%86%DB%8C%D9%86%20%DA%A9%D8%B1%DB%8C%D9%85%DB%8C%D9%86%20%D8%B1%D8%B6%DB%8C%20%D8%A7%D9%84%D9%84%DB%81%20%D8%AA%D8%B9%D8%A7%D9%84%DB%8C%D9%B0%20%D8%B9%D9%86%DA%BE%D9%85%20%D8%8C%20%D8%B9%D9%84%DB%8C%20%D9%BE%D9%88%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">تفضیلِ شیخین بزبانِ باباۓ حسنین کریمین رضی اللہ تعالیٰ عنھم ، علی پور شریف</a>
+  
+  <h2>
+    شان فاروق اعظم سردار رضی اللہ تعالیٰ عنہ
+  </h2>
+
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>04-04-1442 | 10-11-2021 | 00:35:17 | 8.08 MB
+<a href="https://archive.org/download/IGSB14/651%20%D8%B3%DB%8C%D8%AF%DB%81%20%D8%A7%D9%85%20%DA%A9%D9%84%D8%AB%D9%88%D9%85%20%DA%A9%D8%A7%20%D9%86%DA%A9%D8%A7%D8%AD%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D9%81%D8%A7%D8%B1%D9%88%D9%82%20%D8%A7%D8%B9%D8%B8%D9%85%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%B3%DB%92%20%D8%AB%D8%A7%D8%A8%D8%AA%20%D8%A7%D9%88%D8%B1%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B1%20%D9%B9%DA%86%20%D8%A8%D9%B9%D9%88%D8%B1%DB%8C%20%DA%A9%D8%A7%20%D8%B1%D8%AF%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">سیدہ ام کلثوم کا نکاح سیدنا فاروق اعظم سرکار سے ثابت اور عبدالقادر ٹچ بٹوری کا رد ، سندر شریف لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01:21:15 | 27.90 MB
+<a href="https://archive.org/download/IGNB18/874%20%D8%B4%D8%A7%D9%86%20%D8%A7%D8%A8%D9%88%20%D8%A8%DA%A9%D8%B1%20%D8%B5%D8%AF%DB%8C%D9%82%20%D9%88%20%D8%B9%D9%85%D8%B1%20%D9%81%D8%A7%D8%B1%D9%88%D9%82%20%D9%86%D8%A6%DB%92%20%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%20%D9%85%DB%8C%DA%BA%20%D8%8C%20%D8%B9%D9%84%DB%8C%20%D9%BE%D9%88%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">شان ابو بکر صدیق و عمر فاروق نئے انداز میں ، علی پور شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01:15:44 | 26.00 MB
+<a href="https://archive.org/download/IGNB18/875%20%D8%A7%D9%81%D8%B6%D9%84%DB%8C%D8%AA%D9%90%20%D8%A7%D8%A8%D9%88%20%D8%A8%DA%A9%D8%B1%20%D9%88%20%D8%B9%D9%85%D8%B1%20%D9%86%D8%A6%DB%92%20%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%20%D9%85%DB%8C%DA%BA%20%D8%8C%20%D9%85%DB%8C%D8%A7%D9%86%D9%88%D8%A7%D9%84%DB%8C%20.mp3">افضلیتِ ابو بکر و عمر نئے انداز میں ، میانوالی</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01:20:29 | 27.63 MB
+<a href="https://archive.org/download/IGNB18/880%20%D8%A7%D8%A8%D9%88%20%D8%A8%DA%A9%D8%B1%20%D9%88%20%D8%B9%D9%85%D8%B1%20%DA%A9%DB%8C%20%D9%88%DB%81%DB%8C%20%DA%A9%D8%B1%DB%92%20%DA%AF%D8%A7%20%D8%AA%DA%A9%D9%81%DB%8C%D8%B1%20%D8%AC%D9%88%20%DB%81%D9%88%DA%AF%D8%A7%20%D8%A8%D8%AF%D8%AA%D8%B1%20%D8%A7%D8%B2%20%D8%AE%D9%86%D8%B2%DB%8C%D8%B1%20%D8%8C%20%D8%A2%D8%B2%D8%A7%D8%AF%20%DA%A9%D8%B4%D9%85%DB%8C%D8%B1%20.mp3">ابو بکر و عمر کی وہی کرے گا تکفیر جو ہوگا بدتر از خنزیر ، آزاد کشمیر</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:21:23 | 27.94 MB
+<a href="https://archive.org/download/IGNB18/881%20%D8%A7%D8%A8%D9%88%20%D8%A8%DA%A9%D8%B1%20%D9%88%20%D8%B9%D9%85%D8%B1%20%DA%A9%DB%8C%20%D8%AA%DA%A9%D9%81%DB%8C%D8%B1%20%D9%86%DB%81%DB%8C%DA%BA%20%DA%A9%D8%B1%DB%92%20%DA%AF%D8%A7%20%D9%85%DA%AF%D8%B1%20%D8%AC%D9%88%20%D8%A8%D8%AF%D8%AA%D8%B1%20%D8%A7%D8%B2%20%20%D8%AE%D9%86%D8%B2%DB%8C%D8%B1%20%DB%81%DB%92%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">ابو بکر و عمر کی تکفیر نہیں کرے گا مگر جو بدتر از خنزیر ہے ، فرید آباد شریف</a>
+
+  <h2>
+    شان حضرت عثمان غنی رضی اللہ تعالیٰ عنہ
+  </h2>
+
+  ساؤنڈ ریکارڈنگ | پنجابی<br>25-01-2018 | 03:12:53 | 44.1M
+<a href="https://archive.org/download/IGNB4/194%20%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B9%D8%AB%D9%85%D8%A7%D9%86%20%D8%BA%D9%86%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%D8%93%20%D8%A7%D9%88%D8%B1%20%D9%88%D9%88%D9%B9%D9%88%DA%BA%20%DA%A9%D8%A7%20%D9%81%D8%B1%D9%82%20%D8%8C%20%D8%A8%DA%BE%D8%B3%D8%B1%D9%BE%D9%88%D8%B1%DB%81%20%D9%82%D8%B5%D9%88%D8%B1%20.mp3">انتخاب سیدنا عثمان غنی سرکارؓ اور ووٹوں کا فرق ، بھسرپورہ قصور</a>
+<br>
+موبائل ریکارڈنگ | اردو<br>27-01-2018 | 03:06:42 | 42.7M
+<a href="https://archive.org/download/IGNB4/196%20%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B9%D8%AB%D9%85%D8%A7%D9%86%20%D8%BA%D9%86%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%D8%93%20%D8%A7%D9%88%D8%B1%20%D9%88%D9%88%D9%B9%D9%86%DA%AF%20%DA%A9%D8%A7%20%D9%81%D8%B1%D9%82%20%D8%8C%20%D9%85%D8%AF%D8%B1%D8%B3%DB%81%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">انتخاب سیدنا عثمان غنی سرکارؓ اور ووٹنگ کا فرق ، مدرسہ سندر شریف لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>21-06-1441 | 15-02-2020 | 01:24:41 | 19.39 MB
+<a href="https://archive.org/download/IGNB11/508%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B9%D8%AB%D9%85%D8%A7%D9%86%20%D8%BA%D9%86%DB%8C%20%D8%B1%D8%B6%DB%8C%20%EF%B7%B2%20%D8%AA%D8%B9%D8%A7%D9%84%D9%B0%DB%8C%20%D8%B9%D9%86%DB%81%20%D9%BE%D8%B1%20%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D8%A7%D8%AA%20%DA%A9%D8%A7%20%D8%A7%D8%B2%D8%A7%D9%84%DB%81%20%D8%8C%20%D8%AC%D9%88%DB%81%D8%B1%20%D9%B9%D8%A7%D8%A4%D9%86%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">سیدنا عثمان غنی رضی ﷲ تعالٰی عنہ پر الزامات کا ازالہ ، جوہر ٹاؤن لاہور</a>
+
+  <h2>
+    شان حضرت مولا علی رضی اللہ تعالیٰ عنہ
+  </h2>
+
+  ساؤنڈ ریکارڈنگ | پنجابی<br>18-04-2018 | 02:03:41 | 28.3 MB
+<a href="https://archive.org/download/IGNB6/255%20%D8%B4%D8%A7%D9%86%20%D8%B4%DB%8C%D8%AE%DB%8C%D9%86%20%D8%A8%D8%B2%D8%A8%D8%A7%D9%86%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%8C%20%D9%85%D8%AF%D8%B1%D8%B3%DB%81%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%A7%DA%88%D8%A7%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">شان شیخین بزبان مولا علی ، مدرسہ سندر شریف سندر اڈا لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>16-08-2018 | 01:37:37 | 22.35 MB
+<a href="https://archive.org/download/IGNB7/306%20%D8%B4%D8%A7%D9%86%20%D8%B5%D8%AD%D8%A7%D8%A8%DB%81%20%D8%A8%D8%B2%D8%A8%D8%A7%D9%86%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%8C%20%D8%AC%D9%84%D8%A7%D9%84%20%D9%86%D9%88%D8%B4%DB%81%D8%B1%20%D9%85%D9%88%DA%91%DA%A9%DA%BE%D9%86%DA%88%D8%A7%20%D9%86%D9%86%DA%A9%D8%A7%D9%86%DB%81%20.mp3">شان صحابہ بزبان مولا علی سرکار ، جلال نوشہر موڑکھنڈا ننکانہ</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>04-07-1443 | 06-02-2022 | 00:00:00 | 16.61 MB
+<a href="https://archive.org/download/IGSB14/670%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D9%86%DB%92%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%B5%D8%AF%DB%8C%D9%82%20%D8%A7%DA%A9%D8%A8%D8%B1%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D8%AE%D9%84%D8%A7%D9%81%D8%AA%20%D8%B3%DB%92%20%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%20%DA%A9%D8%A8%DA%BE%DB%8C%20%D9%86%DB%81%DB%8C%DA%BA%20%D9%81%D8%B1%D9%85%D8%A7%DB%8C%D8%A7%20%D8%8C%20%DA%A9%D9%84%D8%A7%D9%84%D8%A7%D9%86%D9%88%D8%A7%D9%84%DB%81%20%DA%A9%DA%BE%D9%88%DB%81%20%D9%86%D8%B2%D8%AF%20%D9%85%D8%A7%D9%86%DA%AF%D8%A7%20%D9%85%D9%86%DA%88%DB%8C%20.mp3">مولا علی سرکار نے سیدنا صدیق اکبر سرکار کی خلافت سے انکار کبھی نہیں فرمایا ، کلالانوالہ کھوہ نزد مانگا منڈی</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>28-09-1443 | 30-04-2022 | 01:00:13 | 20.68 MB
+<a href="https://archive.org/download/IGSB14/694%20%D9%81%D8%B6%D8%A7%D9%B8%D9%84%D9%90%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B1%D8%B6%DB%8C%20%D8%A7%D9%84%D9%84%DB%81%20%D8%B9%D9%86%DB%81%D9%97%20%D9%85%DB%8C%DA%BA%20%D9%85%DB%8C%D8%A7%D9%86%DB%81%20%D8%B1%D9%88%DB%8C%20%D8%A7%D9%88%D8%B1%20%D8%B1%D8%A7%DB%81%D9%90%20%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D9%84%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">فضاٸلِ مولا علی رضی اللہ عنہٗ میں میانہ روی اور راہِ اعتدال سندر شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی و سرائیکی<br>۱۱۴۴ - ۰۴ - ۰۱ | 27-10-2022 | 00:32:03 | 7.34 MB
+<a href="https://archive.org/download/IGNB15/739%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%DA%A9%DB%92%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%AD%D8%AF%20%D8%B3%DB%92%20%D8%B2%DB%8C%D8%A7%D8%AF%DB%81%20%D9%85%D8%AD%D8%A8%D8%AA%20%DA%A9%D8%B1%D9%86%DB%92%20%D9%88%D8%A7%D9%84%DB%92%20%D8%A8%DA%BE%DB%8C%20%D8%AC%DB%81%D9%86%D9%85%DB%8C%20%DB%81%DB%8C%DA%BA%20%D8%AF%D9%88%D8%B3%D8%B1%DB%8C%20%D9%82%D8%B3%D8%B7%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">مولا علی کے ساتھ حد سے زیادہ محبت کرنے والے بھی جہنمی ہیں دوسری قسط ، سندر شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۱۴۴ - ۰۴ - ۱۱ | 06-11-2022 | 01:23:25 | 19.09 MB
+<a href="https://archive.org/download/IGNB15/742%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%92%20%D8%A8%DA%BE%D8%A7%D8%A6%DB%8C%D9%88%DA%BA%20%DA%A9%DB%92%20%D8%AF%D8%B4%D9%85%D9%86%D9%88%DA%BA%20%DA%A9%D8%A7%20%D8%AA%D8%B9%D8%A7%D8%B1%D9%81%20%D8%8C%20%DA%A9%D9%88%D9%B9%20%D8%B1%D8%A7%D8%AF%DA%BE%D8%A7%20%DA%A9%D8%B4%D9%86%20%D9%82%D8%B5%D9%88%D8%B1%20.mp3">مولا علی سرکار کے بھائیوں کے دشمنوں کا تعارف ، کوٹ رادھا کشن قصور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۱۴۴ - ۰۵ - ۰۱ | 26-11-2022 | 01:51:07 | 25.43 MB
+<a href="https://archive.org/download/IGNB15/748%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%B3%DB%92%20%D8%AA%D9%81%D8%B6%DB%8C%D9%84%20%D8%B4%DB%8C%D8%AE%DB%8C%D9%86%20%DA%A9%D8%A7%20%D8%AA%D9%88%D8%A7%D8%AA%D8%B1%D8%A7%D9%8B%20%D8%AB%D8%A8%D9%88%D8%AA%20%D8%8C%20%DA%A9%D9%88%D9%B9%20%D9%84%DA%A9%DA%BE%D9%BE%D8%AA%20%D8%B1%D9%88%DA%88%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">مولا علی سرکار سے تفضیل شیخین کا تواتراً ثبوت ، کوٹ لکھپت روڈ لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:26:15 | 19.74 MB
+<a href="https://archive.org/download/IGNB17/848%20%D8%AA%D9%81%D8%B1%D8%AF%D8%A7%D8%AA%D9%90%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">تفرداتِ مولا علی سرکار ، فرید آباد لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>00:28:50 | 9.90 MB
+<a href="https://archive.org/download/IGNB18/884%20%D9%BE%D9%84%20%D8%B5%D8%B1%D8%A7%D8%B7%20%D9%BE%D8%B1%20%D9%85%D9%88%D9%84%D8%A7%20%D8%B9%D9%84%DB%8C%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D9%88%D9%84%D8%A7%DB%8C%D8%AA%20%DA%A9%DB%92%20%D8%B3%D9%88%D8%A7%D9%84%20%DA%A9%DB%8C%20%DA%A9%DB%81%D8%A7%D9%86%DB%8C%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">پل صراط پر مولا علی سرکار کی ولایت کے سوال کی کہانی ، فرید آباد شریف</a>
+
+  <h2>
+    شان حضرت امیر معاویہ رضی اللہ تعالیٰ عنہ
+  </h2>
+
+  ساؤنڈ ریکارڈنگ | پنجابی<br>14-03-2018 | 02:33:41 | 35.2 MB
+<a href="https://archive.org/download/IGNB5/233%20%D8%AF%D9%81%D8%A7%D8%B9%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%D8%92%20%D8%8C%20%D8%A8%D9%84%D8%A7%D9%84%20%D8%B4%D8%A7%D8%AF%DB%8C%20%DB%81%D8%A7%D9%84%20%D8%AD%D9%88%DB%8C%D9%84%DB%8C%20%D9%84%DA%A9%DA%BE%D8%A7%20%D8%A7%D9%88%DA%A9%D8%A7%DA%91%DB%81%20.mp3">دفاع سیدنا امیر معاویہؒ ، بلال شادی ہال حویلی لکھا اوکاڑہ</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>16-04-2018 | 02:55:36 | 39.8 MB
+<a href="https://archive.org/download/IGNB6/265%20%D8%AF%D9%81%D8%A7%D8%B9%20%D8%AD%D8%B6%D8%B1%D8%AA%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%8C%20%D8%AD%D9%88%DB%8C%D9%84%DB%8C%D8%A7%DA%BA%20%D8%A7%DB%8C%D8%A8%D9%B9%20%D8%A2%D8%A8%D8%A7%D8%AF%20.mp3">دفاع حضرت امیر معاویہ ، حویلیاں ایبٹ آباد</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01-05-2019 | 01:26:17 | 19.75 MB
+<a href="https://archive.org/download/IGNB09/424%20%D8%B4%D8%A7%D9%86%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%AC%DA%BE%D9%88%DA%A9%20%D9%85%D8%B3%D9%88%D8%AE%DB%8C%D9%84%20%D9%BE%D8%B1%D9%88%D8%A2%20%DA%88%DB%8C%D8%B1%DB%81%20%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%DB%8C%D9%84%20%D8%AE%D8%A7%D9%86.mp3">شان امیر معاویہ سرکار جھوک مسوخیل پروآ ڈیرہ اسماعیل خان</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>28-01-1441 | 27-09-2019 | 01:38:41 | 22.59 MB
+<a href="https://archive.org/download/IGNB10/452%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B1%D8%B6%DB%8C%20%EF%B7%B2%20%D8%AA%D8%B9%D8%A7%D9%84%D9%B0%DB%8C%20%D8%B9%D9%86%DB%81%20%DA%A9%D9%88%20%D8%A8%D8%B1%D8%A7%20%D8%A8%D9%88%D9%84%D9%86%DB%92%20%D9%88%D8%A7%D9%84%DB%92%20%D8%B3%D9%84%D9%81%20%D8%B5%D8%A7%D9%84%D8%AD%DB%8C%D9%86%20%DA%A9%DB%92%20%D9%81%D8%AA%D9%88%D9%88%DA%BA%20%DA%A9%DB%8C%20%D8%B2%D8%AF%20%D9%85%DB%8C%DA%BA%20%DA%86%D9%88%D9%86%DA%AF%DB%8C%20%D9%85%D8%B1%DB%8C%D8%AF%DA%A9%DB%92%20%D9%84%D8%A7%DB%81%D9%88%D8%B1.mp3">سیدنا معاویہ رضی ﷲ تعالٰی عنہ کو برا بولنے والے سلف صالحین کے فتووں کی زد میں چونگی مریدکے لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | سرائیکی<br>20-04-1441 | 18-12-2019 | 01:17:57 | 17.85 MB
+<a href="https://archive.org/download/IGNB10/485%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D8%AD%DA%A9%D9%88%D9%85%D8%AA%20%D8%B1%D8%B3%D9%88%D9%84%20%EF%B7%B2%EF%B7%BA%20%DA%A9%DB%8C%20%D8%AD%DA%A9%D9%88%D9%85%D8%AA%20%DB%81%DB%92%20%D8%A8%D8%B3%D8%AA%DB%8C%20%D8%AC%D8%B9%D9%81%D8%B1%DB%8C%DA%BA%20%D8%AC%D9%84%D8%A7%D9%84%D9%BE%D9%88%D8%B1%20%D9%BE%DB%8C%D8%B1%20%D9%88%D8%A7%D9%84%D8%A7%20%D9%85%D9%84%D8%AA%D8%A7%D9%86.mp3">سیدنا معاویہ سرکار کی حکومت رسول ﷲﷺ کی حکومت ہے بستی جعفریں جلالپور پیر والا ملتان</a>
+<br>
+ساؤنڈ ریکارڈنگ | سرائیکی<br>21-04-1441 | 19-12-2019 | 01:09:53 | 16.00 MB
+<a href="https://archive.org/download/IGNB10/486%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D8%AD%DA%A9%D9%88%D9%85%D8%AA%20%D8%B1%D8%B3%D9%88%D9%84%20%EF%B7%B2%EF%B7%BA%20%DA%A9%DB%8C%20%D8%AD%DA%A9%D9%88%D9%85%D8%AA%20%DB%81%DB%92%20%D9%BE%D9%84%20%DA%A9%D9%84%D8%A7%DA%86%DB%8C%20%D9%88%D8%A7%D9%84%D8%A7%20%D9%86%D8%B2%D8%AF%20%D8%B9%D8%B2%DB%8C%D8%B2%20%D9%81%D8%A7%D8%B1%D9%85%20%D9%84%DB%8C%DB%81.mp3">سیدنا معاویہ سرکار کی حکومت رسول ﷲﷺ کی حکومت ہے پل کلاچی والا نزد عزیز فارم لیہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | سرائیکی<br>27-02-1442 | 14-10-2020 | 01:00:17 | 13.80 MB
+<a href="https://archive.org/download/IGNB11/549%20%D8%B3%DB%8C%D8%A7%D8%B3%D8%AA%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B2%D9%86%D8%AF%DB%81%20%D8%A8%D8%A7%D8%AF%20%DA%A9%D8%A7%20%D9%86%D8%B9%D8%B1%DB%81%20%D8%B9%DB%8C%D9%86%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%DB%81%DB%92%20%D8%A7%D9%88%D8%B1%20%D9%85%D8%AE%D8%A7%D9%84%D9%81%DB%8C%D9%86%20%DA%A9%DB%92%20%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6%D8%A7%D8%AA%20%DA%A9%D8%A7%20%D8%B1%D8%AF%20%D8%A8%D9%84%DB%8C%D8%BA%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">سیاست معاویہ زندہ باد کا نعرہ عین ایمان ہے اور مخالفین کے اعتراضات کا رد بلیغ ، سندر لاہور</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>08-07-1442 | 18-02-2021 | 01:31:00 | 19.94 MB
+<a href="https://archive.org/download/IGNB12/588%20%D8%AD%D8%B6%D8%B1%D8%AA%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%D9%90%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D8%AE%D8%B7%D8%A7%D8%A1%20%DA%A9%DB%92%20%D8%A7%D8%AC%D8%AA%DB%81%D8%A7%D8%AF%DB%8C%20%DB%81%D9%88%D9%86%DB%92%20%DA%A9%DB%92%20%D8%AF%D9%84%D8%A7%D8%A6%D9%84%20%D8%A7%D9%88%D8%B1%20%D8%A7%D8%B3%D8%A8%D8%A7%D8%A8%20%D8%8C%20%D8%A8%DA%BE%DA%A9%D8%B1%20.mp3">حضرت سیدنا امیرِ معاویہ سرکار کی خطاء کے اجتہادی ہونے کے دلائل اور اسباب ، بھکر</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>09-01-1443 | 18-08-2021 | 01:16:14 | 17.45 MB
+<a href="https://archive.org/download/IGSB13/621%20%D8%B9%D8%B1%D8%B3%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D9%88%20%D8%B4%D8%A7%D9%86%20%D8%B4%DB%81%D8%AF%D8%A7%D8%A1%20%DA%A9%D8%B1%D8%A8%D9%84%D8%A7%20%D8%AD%D8%B3%D9%86%DB%8C%D9%86%20%DA%A9%D8%B1%DB%8C%D9%85%DB%8C%D9%86%20.mp3">عرس سیدنا امیر معاویہ و شان شہداء کربلا حسنین کریمین</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>04-03-1443 | 11-10-2021 | 01:58:05 | 27.03 MB
+<a href="https://archive.org/download/IGSB13/632%20%D8%AD%D8%B6%D8%B1%D8%AA%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%92%20%D8%A8%D8%A7%D8%B1%DB%92%20%D8%AC%DA%BE%D9%88%D9%B9%20%D8%A7%D9%88%D8%B1%20%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6%D8%A7%D8%AA%20%DA%A9%D8%A7%20%D8%B1%D8%AF%20%D8%A8%D9%84%DB%8C%D8%BA%20%D8%8C%20%D8%B4%DB%8C%D8%AE%D9%88%D9%BE%D9%88%D8%B1%DB%81%20.mp3">حضرت سیدنا امیر معاویہ سرکار کے بارے جھوٹ اور اعتراضات کا رد بلیغ ، شیخوپورہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>26-07-1443 | 28-02-2022 | 01:57:50 | 26.97 MB
+<a href="https://archive.org/download/IGSB14/675%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%DA%A9%DB%8C%20%D9%86%D8%A6%DB%8C%20%D8%A8%D8%A7%D8%AA%DB%8C%DA%BA%20%D8%8C%20%D9%BE%D9%86%DA%88%DB%8C%20%D8%B3%D9%B9%D8%A7%D9%BE%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">سیدنا امیر معاویہ اور امام حسین کی نئی باتیں ، پنڈی سٹاپ لاہور</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>۱۴۴۴ - ۰۲ - ۲۷ | 24-09-2022 | 00:00:00 | 35.33 MB
+<a href="https://archive.org/download/IGNB15/729%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%D8%A7%20%D8%AE%D9%84%D9%81%D8%A7%D8%A1%20%D8%A7%D8%B1%D8%A8%D8%B9%DB%81%20%D8%B3%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%B9%D9%82%DB%8C%D8%AF%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%B9%D8%B4%D9%82%20%D8%B1%D8%B3%D8%A7%D9%84%D8%AA%20%DA%A9%DB%92%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D9%88%D8%B5%D8%A7%D9%84%20%D8%8C%20%DA%86%D9%88%D9%86%DA%AF%DB%8C%20%D8%A7%D9%85%D8%B1%D8%B3%D8%AF%DA%BE%D9%88%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">سیدنا امیر معاویہ سرکار کا خلفاء اربعہ سے متعلق عقیدہ اور عشق رسالت کے ساتھ وصال ، چونگی امرسدھو لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>۱۴۴۴ - ۰۲ - ۲۶ | 23-09-2022 | 00:00:00 | 34.81 MB
+<a href="https://archive.org/download/IGNB15/730%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%D8%A7%20%D8%AE%D9%84%D9%81%D8%A7%D8%A1%20%D8%A7%D8%B1%D8%A8%D8%B9%DB%81%20%D8%B3%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%B9%D9%82%DB%8C%D8%AF%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%B9%D8%B4%D9%82%20%D8%B1%D8%B3%D8%A7%D9%84%D8%AA%20%DA%A9%DB%92%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D9%88%D8%B5%D8%A7%D9%84%20%D8%8C%20%DA%A9%DA%86%DA%BE%DB%8C%20%D9%85%D8%AF%DA%BE%D8%B1%DB%8C%D8%A7%D9%86%D9%88%D8%A7%D9%84%DB%81%20%D8%AD%D8%A7%D9%81%D8%B8%20%D8%A2%D8%A8%D8%A7%D8%AF%20.mp3">سیدنا امیر معاویہ سرکار کا خلفاء اربعہ سے متعلق عقیدہ اور عشق رسالت کے ساتھ وصال ، کچھی مدھریانوالہ حافظ آباد</a>
+<br>
+ساؤنڈ ریکارڈنگ | عربی<br>۱۴۴۴-۰۲-۲۳ | 20-09-2022 | 00:26:13 | 6.00 MB
+<a href="https://archive.org/download/IGNB16/756%20%D8%A7%D9%84%D8%B1%D8%AF%20%D8%B9%D9%84%DB%8C%20%DA%A9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%AD%DB%8C%D8%AF%D8%B1%DB%8C%20%D8%A7%D9%84%D8%B1%D8%A7%D9%81%D8%B6%DB%8C%20%D8%A7%D9%84%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C%20%D9%81%DB%8C%20%D8%A7%D8%AA%DB%81%D8%A7%D9%85%DB%81%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%8C%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">الرد علی کمال الحیدری الرافضی الایرانی فی اتہامہ سیدنا امیر معاویہ ، سندر شریف لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۴۴۴-۰۷-۱۲ | 04-02-2023 | 01:33:28 | 32.09 MB
+<a href="https://archive.org/download/IGNB16/766%20%D8%B5%D8%AD%DB%8C%D8%AD%20%D8%A8%D8%AE%D8%A7%D8%B1%DB%8C%20%D9%85%D8%B3%D9%84%D9%85%20%DA%A9%DB%8C%20%D8%AD%D8%AF%DB%8C%D8%AB%20%D9%85%D8%A8%D8%A7%D8%B1%DA%A9%DB%81%20%D9%85%DB%8C%DA%BA%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D8%B4%D8%A7%D9%86%20%D8%8C%20%DA%AF%D8%B1%DB%8C%D9%86%20%D9%B9%D8%A7%D9%88%D9%86%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">صحیح بخاری مسلم کی حدیث مبارکہ میں سیدنا امیر معاویہ سرکار کی شان ، گرین ٹاون لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۴۴۴-۰۷-۱۷ | 09-02-2023 | 00:52:22 | 17.98 MB
+<a href="https://archive.org/download/IGNB16/768%20%D8%B5%D8%AD%DB%8C%D8%AD%20%D8%A8%D8%AE%D8%A7%D8%B1%DB%8C%20%D9%85%D8%B3%D9%84%D9%85%20%DA%A9%DB%8C%20%D8%AD%D8%AF%DB%8C%D8%AB%20%D9%85%D8%A8%D8%A7%D8%B1%DA%A9%DB%81%20%D9%85%DB%8C%DA%BA%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%8C%20%D8%B4%D8%A7%D9%86%20%D8%8C%20%D8%A8%DB%8C%DA%AF%D9%85%20%DA%A9%D9%88%D9%B9%20%D8%B4%D8%A7%DB%81%D8%AF%D8%B1%DB%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">صحیح بخاری مسلم کی حدیث مبارکہ میں سیدنا امیر معاویہ سرکار کی شان ، بیگم کوٹ شاہدرہ لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>۲۰۲۳ | 00:42:09 | 9.65 MB
+<a href="https://archive.org/download/IGNB16/787%20%D8%B4%DB%8C%D8%B9%DB%81%20%D9%85%D8%B0%DB%81%D8%A8%20%D9%85%DB%8C%DA%BA%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%D9%86%DB%92%20%DB%8C%D8%B2%DB%8C%D8%AF%20%DA%A9%DB%92%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%A7%D8%B3%20%D8%B7%D8%B1%D8%AD%20%D8%B5%D9%84%D8%AD%20%DA%A9%D8%B1%20%D9%84%DB%8C%20%D8%AA%DA%BE%DB%8C%20%D8%AC%D8%B3%20%D8%B7%D8%B1%D8%AD%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%D9%86%20%D9%86%DB%92%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%DB%92%20%D8%A2%D8%B3%D8%AA%D8%A7%D9%86%DB%81%20%D8%B9%D8%A7%D9%84%DB%8C%DB%81%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">شیعہ مذہب میں امام حسین نے یزید کے ساتھ اس طرح صلح کر لی تھی جس طرح امام حسن نے سیدنا معاویہ سے آستانہ عالیہ سندر شریف لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>02:14:14 | 30.73 MB
+<a href="https://archive.org/download/IGNB17/803%20%D9%81%D8%AA%D9%88%D8%AD%D8%A7%D8%AA%D9%90%20%D8%A7%D9%85%DB%8C%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D9%85%D9%86%DB%8C%D9%86%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B1%D8%B6%DB%8C%20%D8%A7%D9%84%D9%84%DB%81%20%D8%AA%D8%B9%D8%A7%D9%84%DB%8C%D9%B0%20%D8%B9%D9%86%DB%81%20%D9%BE%D9%86%DA%88%DB%8C%20%D8%B3%D9%B9%D8%A7%D9%BE%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">فتوحاتِ امیر المومنین سیدنا امیر معاویہ رضی اللہ تعالیٰ عنہ پنڈی سٹاپ لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>02:03:01 | 28.16 MB
+<a href="https://archive.org/download/IGNB17/804%20%D9%81%D8%AA%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%8C%20%D8%B9%D9%84%DB%8C%20%D9%BE%D9%88%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">فتوحات امیر معاویہ سرکار ، علی پور شریف</a>
+<br>
+موبائل ریکارڈنگ | پنجابی<br>00:34:53 | 11.98 MB
+<a href="https://archive.org/download/IGNB17/823%20%D8%B9%D8%B1%D8%B3%20%D8%AD%D8%B6%D8%B1%D8%AA%20%D8%B9%D9%84%DB%8C%20%DA%A9%DB%92%20%D9%85%D9%88%D9%82%D8%B9%20%D9%BE%D8%B1%20%D8%B4%D8%A7%D9%86%D9%90%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%8C%20%D8%AC%D9%86%DA%88%20.mp3">عرس حضرت علی کے موقع پر شانِ معاویہ سرکار ، جنڈ</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:27:35 | 30.07 MB
+<a href="https://archive.org/download/IGNB17/832%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%AD%D8%B3%D9%86%DB%8C%D9%86%20%DA%A9%D8%B1%DB%8C%D9%85%DB%8C%D9%86%20%D8%B3%DB%92%20%D8%A7%D9%81%D8%B6%D9%84%20%DB%81%DB%8C%DA%BA%20.mp3">سیدنا امیر معاویہ حسنین کریمین سے افضل ہیں</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>03:36:48 | 49.62 MB
+<a href="https://archive.org/download/IGNB18/851%20%D8%A7%DB%8C%D9%85%D8%A7%D9%86%20%D8%A7%D8%A8%DB%8C%20%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%88%D8%B1%20%D8%A8%DB%92%20%DA%AF%D9%86%D8%A7%DB%81%20%D8%A8%DB%92%20%D8%AE%D8%B7%D8%A7%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">ایمان ابی طالب اور بے گناہ بے خطا معاویہ ، فرید آباد لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>01:08:25 | 23.49 MB
+<a href="https://archive.org/download/IGNB19/918%20%D8%AE%D8%B7%D8%A7%D8%A6%DB%92%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%D8%8C%20%D9%85%D8%AC%D8%AF%D8%AF%20%D8%A7%D9%84%D9%81%20%D8%AB%D8%A7%D9%86%DB%8C%D8%92%20%DA%A9%DB%8C%20%D9%86%D8%B8%D8%B1%20%D9%85%DB%8C%DA%BA%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">خطائے سیدنا امیر معاویہ سرکار، مجدد الف ثانیؒ کی نظر میں ، فرید آباد شریف</a>
+
+  <h2>
+    شان سیدنا امام حسن رضی اللہ تعالیٰ عنہ
+  </h2>
+
+  ساؤنڈ ریکارڈنگ | پنجابی<br>20-05-1441 | 16-01-2020 | 02:18:28 | 31.70 MB
+<a href="https://archive.org/download/IGNB10/498%20%D8%B5%D9%88%D8%B1%D8%AA%20%D9%88%20%D8%B3%DB%8C%D8%B1%D8%AA%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%D9%86%20%D8%B9%D9%84%DB%8C%DB%81%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%A8%D8%B3%D8%AA%DB%8C%20%D9%BE%D9%B9%DA%BE%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D8%A7%20%D9%85%D9%88%D8%B6%D8%B9%20%DA%86%D9%88%D9%B9%D8%A7%D9%84%DB%81%20%D9%84%D9%88%D8%AF%DA%BE%D8%B1%D8%A7%DA%BA.mp3">صورت و سیرت سیدنا امام حسن علیہ السلام بستی پٹھان والا موضع چوٹالہ لودھراں</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>۱۴۴۳ - ۱۲ - ۱۴ | 13-07-2022 | 00:00:00 | 23.16 MB
+<a href="https://archive.org/download/IGNB15/716%20%D8%B4%D8%A7%D9%86%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%A7%D8%B9%D9%84%DB%8C%20%D9%85%D9%82%D8%A7%D9%85%20%D8%AD%D8%B3%D9%86%20%D9%BE%D8%A7%DA%A9%20%D8%8C%20%DA%AF%D9%86%DA%AF%D9%88%D8%A7%D9%84%20%D8%AD%D8%AC%D8%B1%DB%81%20%D8%B4%D8%A7%DB%81%20%D9%85%D9%82%DB%8C%D9%85%20%D8%B6%D9%84%D8%B9%20%D8%A7%D9%88%DA%A9%D8%A7%DA%91%DB%81%20.mp3">شان امام اعلی مقام حسن پاک ، گنگوال حجرہ شاہ مقیم ضلع اوکاڑہ</a>
+<br>
+
+  <h2>
+    شان سیدنا امام حسین رضی اللہ تعالیٰ عنہ
+  </h2>
+
+  ساؤنڈ ریکارڈنگ | پنجابی<br>21-09-2018 | 02:28:46 | 34.05 MB
+<a href="https://archive.org/download/IGNB7/321%20%D8%AC%D8%A7%DB%81%D9%84%D8%A7%D9%86%DB%81%20%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%88%D8%B1%20%D8%B0%DA%A9%D8%B1%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%D8%8C%20%DA%A9%D9%85%D8%A7%D9%84%DB%8C%DB%81%20.mp3">جاہلانہ رسومات اور ذکر سیدنا امام حسین سرکار ، کمالیہ</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>17-01-1442 | 05-09-2020 | 01:16:32 | 17.82 MB
+<a href="https://archive.org/download/IGNB11/540%20%D8%AD%D8%B6%D8%B1%D8%AA%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%D8%B1%D8%B6%DB%8C%20%D8%A7%D9%84%D9%84%DB%81%20%D8%AA%D8%B9%D8%A7%D9%84%DB%8C%20%D8%B9%D9%86%DB%81%20%D8%B3%DB%92%20%D9%85%D9%86%D8%A7%D9%81%D9%82%D8%AA%20%DA%A9%DB%8C%D9%88%DA%BA%20.mp3">حضرت امام حسین رضی اللہ تعالی عنہ سے منافقت کیوں</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>24-05-1442 | 06-01-2021 | 01:53:54 | 26.07 MB
+<a href="https://archive.org/download/IGNB12/580%20%D9%85%D8%AF%D8%AB%D8%B1%20%D8%B4%D8%A7%DB%81%20%DA%A9%D8%A7%D8%B8%D9%85%DB%8C%20%DA%A9%D8%A7%20%D8%B3%D9%84%D8%B3%D9%84%DB%81%20%D9%88%D8%A7%D8%B1%20%D8%B1%D8%AF%20%D9%82%D8%B3%D8%B7%20%D8%AF%D9%88%D9%85%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%D8%B1%D8%B6%DB%8C%20%D8%A7%D9%84%D9%84%DB%81%20%D8%B9%D9%86%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%A7%DB%81%D9%84%D8%A8%DB%8C%D8%AA%20%DA%A9%D8%A7%20%DB%8C%D8%B2%DB%8C%D8%AF%DB%8C%D9%88%DA%BA%20%DA%A9%DB%92%20%D9%BE%DB%8C%DA%86%DA%BE%DB%92%20%D9%86%D9%85%D8%A7%D8%B2%20%D9%BE%DA%91%DA%BE%D9%86%D8%A7%20.mp3">مدثر شاہ کاظمی کا سلسلہ وار رد قسط دوم امام حسین رضی اللہ عنہ اور اہلبیت کا یزیدیوں کے پیچھے نماز پڑھنا</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>26-07-1443 | 28-02-2022 | 01:57:50 | 26.97 MB
+<a href="https://archive.org/download/IGSB14/675%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D8%A7%D9%85%DB%8C%D8%B1%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%A7%D9%88%D8%B1%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%DA%A9%DB%8C%20%D9%86%D8%A6%DB%8C%20%D8%A8%D8%A7%D8%AA%DB%8C%DA%BA%20%D8%8C%20%D9%BE%D9%86%DA%88%DB%8C%20%D8%B3%D9%B9%D8%A7%D9%BE%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">سیدنا امیر معاویہ اور امام حسین کی نئی باتیں ، پنڈی سٹاپ لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>۲۰۲۳ | 00:42:09 | 9.65 MB
+<a href="https://archive.org/download/IGNB16/787%20%D8%B4%DB%8C%D8%B9%DB%81%20%D9%85%D8%B0%DB%81%D8%A8%20%D9%85%DB%8C%DA%BA%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%D9%86%DB%92%20%DB%8C%D8%B2%DB%8C%D8%AF%20%DA%A9%DB%92%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%A7%D8%B3%20%D8%B7%D8%B1%D8%AD%20%D8%B5%D9%84%D8%AD%20%DA%A9%D8%B1%20%D9%84%DB%8C%20%D8%AA%DA%BE%DB%8C%20%D8%AC%D8%B3%20%D8%B7%D8%B1%D8%AD%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%D9%86%20%D9%86%DB%92%20%D8%B3%DB%8C%D8%AF%D9%86%D8%A7%20%D9%85%D8%B9%D8%A7%D9%88%DB%8C%DB%81%20%D8%B3%DB%92%20%D8%A2%D8%B3%D8%AA%D8%A7%D9%86%DB%81%20%D8%B9%D8%A7%D9%84%DB%8C%DB%81%20%D8%B3%D9%86%D8%AF%D8%B1%20%D8%B4%D8%B1%DB%8C%D9%81%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">شیعہ مذہب میں امام حسین نے یزید کے ساتھ اس طرح صلح کر لی تھی جس طرح امام حسن نے سیدنا معاویہ سے آستانہ عالیہ سندر شریف لاہور</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01:25:47 | 14.73 MB
+<a href="https://archive.org/download/IGNB18/853%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%DA%A9%DB%92%20%D8%AF%D8%B4%D9%85%D9%86%20%D8%AA%D9%85%20%DB%81%D9%88%20%DB%8C%D8%A7%20%DB%81%D9%85%20%D8%8C%20%DA%BE%D9%88%D8%AA%DB%81%20%D8%B1%D9%88%DA%88%20%D9%BE%D8%A7%DA%A9%D9%BE%D8%AA%D9%86%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">امام حسین کے دشمن تم ہو یا ہم ، ھوتہ روڈ پاکپتن شریف</a>
+<br>
+ساؤنڈ ریکارڈنگ | پنجابی<br>01:07:35 | 15.47 MB
+<a href="https://archive.org/download/IGNB18/855%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%D9%BE%D8%A7%DA%A9%20%DA%A9%DB%92%20%D8%AF%D8%B4%D9%85%D9%86%20%DA%A9%D9%88%D9%86%20%DB%81%DB%8C%DA%BA%20%D8%8C%20%D8%A2%D8%B2%D8%A7%D8%AF%20%DA%A9%D8%B4%D9%85%DB%8C%D8%B1%20.mp3">امام حسین پاک کے دشمن کون ہیں ، آزاد کشمیر</a>
+<br>
+موبائل ریکارڈنگ | سرائیکی<br>01:58:29 | 27.12 MB
+<a href="https://archive.org/download/IGNB18/856%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%D8%B3%D8%B1%DA%A9%D8%A7%D8%B1%20%DA%A9%DB%92%20%D8%AF%D8%B4%D9%85%D9%86%20%D8%AA%D9%85%20%DB%81%D9%88%20%DB%8C%D8%A7%20%DB%81%D9%85%20%D8%8C%20%D8%AC%D9%84%D8%A7%D9%84%D9%BE%D9%88%D8%B1%20%D9%BE%DB%8C%D8%B1%20%D9%88%D8%A7%D9%84%D8%A7%20%D9%85%D9%84%D8%AA%D8%A7%D9%86%20.mp3">امام حسین سرکار کے دشمن تم ہو یا ہم ، جلالپور پیر والا ملتان</a>
+<br>
+ساؤنڈ ریکارڈنگ | اردو<br>00:45:56 | 15.78 MB
+<a href="https://archive.org/download/IGNB19/932%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%AD%D8%B3%DB%8C%D9%86%20%DA%A9%D8%A7%20%DB%8C%D8%B2%DB%8C%D8%AF%20%DA%A9%D9%88%20%D8%A7%D9%85%DB%8C%D8%B1%20%D8%A7%D9%84%D9%85%D8%A4%D9%85%D9%86%DB%8C%D9%86%20%DA%A9%DB%81%D9%86%D8%A7%20%D8%A7%D9%88%D8%B1%20%D8%A8%DB%8C%D8%B9%D8%AA%20%DA%A9%D8%B1%D9%86%DB%92%20%DA%A9%D8%A7%20%D9%81%D8%B1%D9%85%D8%A7%D9%86%D8%A7%20%D8%B4%DB%8C%D8%B9%DB%81%20%D9%85%D8%AC%D8%AA%DB%81%D8%AF%DB%8C%D9%86%20%D8%B9%D9%84%D9%85%D8%A7%D8%A1%20%DA%A9%DB%8C%20%DA%A9%D8%AA%D8%A7%D8%A8%D9%88%DA%BA%20%D8%B3%DB%92%20%D8%AF%D9%88%D8%B3%D8%B1%DB%8C%20%D8%B5%D8%AF%DB%8C%20%D8%B3%DB%92%20%DA%86%D9%88%D8%AF%DA%BE%D9%88%DB%8C%DA%BA%20%D8%AA%DA%A9%20.mp3">امام حسین کا یزید کو امیر المؤمنین کہنا اور بیعت کرنے کا فرمانا شیعہ مجتہدین علماء کی کتابوں سے دوسری صدی سے چودھویں تک</a>
+  
+  <h2>
+    اہلبیت کرام رضوان اللہ علیہم اجمعین
+  </h2>
+
+  ساؤنڈ ریکارڈنگ | اردو<br>10-11-1441 | 01-07-2020 | 01:59:08 | 27.27 MB
+<a href="https://archive.org/download/IGNB11/529%20%D8%B3%DB%8C%D8%AF%DB%81%20%D9%BE%D8%A7%DA%A9%20%D8%AD%D8%B6%D8%B1%D8%AA%20%D9%81%D8%A7%D8%B7%D9%85%DB%83%20%D8%A7%D9%84%D8%B2%DA%BE%D8%B1%D8%A7%D8%A1%20%D8%B1%D8%B6%DB%8C%20%EF%B7%B2%20%D8%B9%D9%86%DB%81%D8%A7%20%DA%A9%DB%92%20%D8%A8%D8%A7%D8%B1%DB%92%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%DB%81%20%D9%85%D8%B3%D8%A6%D9%84%DB%81%20%D8%AE%D8%B7%D8%A7%D8%A1%20%D9%BE%D8%B1%20%D9%85%D9%82%D8%A7%D9%84%DB%81%20%D8%8C%20%D9%84%D8%A7%DB%81%D9%88%D8%B1%20.mp3">سیدہ پاک حضرت فاطمۃ الزھراء رضی ﷲ عنہا کے بارے موجودہ مسئلہ خطاء پر مقالہ ، لاہور</a>
+  ساؤنڈ ریکارڈنگ | اردو<br>00:27:07 | 9.31 MB
+<a href="https://archive.org/download/IGNB18/890%20%D8%B3%DB%8C%D8%AF%DB%81%20%D8%AE%D8%A7%D8%AA%D9%88%D9%86%20%D8%AC%D9%86%D8%AA%20%DA%A9%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%DB%8C%DB%81%20%DA%A9%DB%81%D9%86%D8%A7%20%DA%A9%DB%81%20%D8%AC%D8%A8%20%D9%85%D8%B7%D8%A7%D9%84%D8%A8%DB%81%20%DA%A9%D8%B1%20%D8%B1%DB%81%DB%8C%20%D8%AE%D8%B7%D8%A7%D8%A1%20%D9%BE%D8%B1%20%D8%AA%DA%BE%DB%8C%20%D8%B5%DB%8C%D8%AD%20%DB%81%DB%92%20%DB%8C%D8%A7%20%D9%86%DB%81%DB%8C%DA%BA%20%D8%8C%20%D9%81%D8%B1%DB%8C%D8%AF%20%D8%A2%D8%A8%D8%A7%D8%AF%20%D8%B4%D8%B1%DB%8C%D9%81%20.mp3">سیدہ خاتون جنت کے متعلق یہ کہنا کہ جب مطالبہ کر رہی خطاء پر تھی صیح ہے یا نہیں ، فرید آباد شریف</a>
+  
+</section>
+
+        <!-- 5. علماءِ کرام کے صفحات تک براہِ راست رسائی -->
+    <section id="scholars-links">
+      <div class="container">
+        <div class="about-section">
+          <div class="section-title">
+            <h2>علماءِ کرام کے بیانات ملاحظہ کریں</h2>
+            <p>موضوعات کے ساتھ ساتھ ہر عالمِ دین کے تمام بیانات الگ صفحے پر بھی دستیاب ہیں</p>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px;">
+            <a href="../hk/index.html" class="btn-3d small">مجددِ دوراں <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../hs/index.html" class="btn-3d small">حکیم الاسلام <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../ig/index.html" class="btn-3d small">امام الغیرت <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../ma/index.html" class="btn-3d small">محقق العصر <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../bs/index.html" class="btn-3d small">محب الرضا <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../ok/index.html" class="btn-3d small">علمائے اہلسنت <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a href="../kalam/index.html" class="btn-3d small">کلامِ حق <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- FOOTER -->
+<footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
+    <div class="fh-footer-inner" id="fhpage-footer-inner-box">
+        <div class="fh-footer-brand" id="fhpage-footer-brand-box">
+            <h3 class="fh-footer-title" id="fhpage-footer-brand-title">فکر حق</h3>
+            <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
+        </div>
+
+        <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
+            <!-- 1. سیشن کے مطابق کُل وزٹس -->
+            <div class="fh-stat-pill" id="fhpage-total-visits-pill">
+                <span class="fh-stat-label" id="fhpage-total-visits-label">کُل زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-total-visits-count">...</strong>
+            </div>
+
+            <!-- 2. سیشن کے مطابق اس صفحے کے وزٹس -->
+            <div class="fh-stat-pill" id="fhpage-page-visits-pill">
+                <span class="fh-stat-label" id="fhpage-page-visits-label">اس صفحے کے زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-page-visits-count">...</strong>
+            </div>
+
+            <!-- 3. نیا خانہ: ہر اوپن/ریفریش پر بڑھنے والے کُل ملاحظات -->
+            <div class="fh-stat-pill" id="fhpage-total-views-pill">
+                <span class="fh-stat-label" id="fhpage-total-views-label">کُل ملاحظات</span>
+                <strong class="fh-stat-value" id="fhpage-total-views-count">...</strong>
+            </div>
+
+            <!-- 4. نیا خانہ: ہر اوپن/ریفریش پر بڑھنے والے اس صفحے کے ملاحظات -->
+            <div class="fh-stat-pill" id="fhpage-page-views-pill">
+                <span class="fh-stat-label" id="fhpage-page-views-label">اس صفحے کے ملاحظات</span>
+                <strong class="fh-stat-value" id="fhpage-page-views-count">...</strong>
+            </div>
+
+            <!-- 5. نیا خانہ: پوری ویب سائٹ پر براہِ راست موجود افراد -->
+            <div class="fh-stat-pill fh-stat-live" id="fhpage-live-total-pill">
+                <span class="fh-stat-label" id="fhpage-live-total-label">ویب سائٹ پر آن لائن</span>
+                <strong class="fh-stat-value" id="fhpage-live-total-count">...</strong>
+            </div>
+
+            <!-- 6. نیا خانہ: اس صفحے پر براہِ راست موجود افراد -->
+            <div class="fh-stat-pill fh-stat-live" id="fhpage-live-page-pill">
+                <span class="fh-stat-label" id="fhpage-live-page-label">اس صفحے پر آن لائن زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-live-page-count">...</strong>
+            </div>
+        </div>
+
+        <div class="fh-footer-bottom" id="fhpage-footer-bottom-bar">
+            <p class="fh-copyright" id="fhpage-copyright-text">
+                &copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکر حق</strong> — جملہ حقوق محفوظ ہیں۔
+            </p>
+        </div>
+    </div>
+</footer>
+
+  <script src="../header-nav.js"></script>
+  <script type="module" src="../counter.js"></script>
+  <script src="../custom.js"></script>
+  
+</body>
+</html>
