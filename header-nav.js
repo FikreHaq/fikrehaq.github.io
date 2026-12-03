@@ -1,4 +1,4 @@
-// ===== 1. DOM CONTENT LOADED (Ultra-Fast & 200px Padding-Aware UI Logic) =====
+// ===== 1. DOM CONTENT LOADED (Ultra-Fast & Layout-Safe UI Logic) =====
 document.addEventListener('DOMContentLoaded', function () {
 
     // --- A. SMOOTH REVEAL ON SCROLL (بڑے پیجز پر زیرو لیگ) ---
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // --- C. SMART RESPONSIVE "مزید..." MENU (200px Padding-Aware & Instant) ---
+    // --- C. SMART RESPONSIVE "مزید..." MENU (Layout-Safe & Always Accessible) ---
     (function initSmartMoreMenu() {
         const navbar = document.querySelector('.navbar');
         const navContainer = document.querySelector('.nav-container');
@@ -137,8 +137,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const BREAKPOINT = 750;
         const GAP = 8;
-        const MORE_BUTTON_WIDTH = 130;
-        const SAFETY_PADDING = 24;
+        const MORE_BUTTON_WIDTH = 136;
+        const SAFETY_PADDING = 20;
+
+        let desktopNavGroup = document.querySelector('.desktop-nav-group');
+        if (!desktopNavGroup) {
+            desktopNavGroup = document.createElement('div');
+            desktopNavGroup.className = 'desktop-nav-group';
+            desktopNavLinks.parentNode.insertBefore(desktopNavGroup, desktopNavLinks);
+            desktopNavGroup.appendChild(desktopNavLinks);
+        }
 
         let moreMenuWrapper = null;
         let moreMenuDropdown = null;
@@ -198,11 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
             moreNavItem.appendChild(moreMenuDropdown);
             moreMenuWrapper.appendChild(moreNavItem);
 
-            if (navActions && navActions.parentNode) {
-                navActions.parentNode.insertBefore(moreMenuWrapper, navActions);
-            } else {
-                navContainer.appendChild(moreMenuWrapper);
-            }
+            desktopNavGroup.appendChild(moreMenuWrapper);
         }
 
         function destroyMoreMenuStructure() {
@@ -214,20 +218,28 @@ document.addEventListener('DOMContentLoaded', function () {
             moreNavItem = null;
         }
 
-        // دستیاب چوڑائی (desktopNavLinks کی padding-right اور padding-left سمیت)
         function getAvailableWidth() {
             const containerStyles = window.getComputedStyle(navContainer);
             const containerPadX = (parseFloat(containerStyles.paddingLeft) || 0) + (parseFloat(containerStyles.paddingRight) || 0);
             const containerInnerWidth = (navContainer.clientWidth || navContainer.offsetWidth || 0) - containerPadX;
 
-            const linksStyles = window.getComputedStyle(desktopNavLinks);
-            const linksPadX = (parseFloat(linksStyles.paddingLeft) || 0) + (parseFloat(linksStyles.paddingRight) || 0);
+            const groupStyles = window.getComputedStyle(desktopNavGroup);
+            const groupStartMargin = (parseFloat(groupStyles.marginInlineStart) || 0) +
+                (parseFloat(groupStyles.marginLeft) || 0) +
+                (parseFloat(groupStyles.marginRight) || 0);
+            // چون margin-inline-start ایک طرف لگتا ہے، اس لیے اصل شروع کا مارجن الگ سے لیں:
+            const isRtl = window.getComputedStyle(desktopNavGroup).direction === 'rtl';
+            const actualOffset = parseFloat(isRtl ? groupStyles.marginRight : groupStyles.marginLeft) || 0;
+            void groupStartMargin;
 
             const logoWidth = logo ? (logo.offsetWidth || 0) : 0;
             const actionsWidth = navActions ? (navActions.offsetWidth || 0) : 0;
             const btn3dWidth = btn3d ? (btn3d.offsetWidth || 0) : 0;
 
-            return containerInnerWidth - logoWidth - linksPadX - actionsWidth - btn3dWidth - SAFETY_PADDING - (GAP * 3);
+            return Math.max(
+                MORE_BUTTON_WIDTH + 20,
+                containerInnerWidth - logoWidth - actualOffset - actionsWidth - btn3dWidth - SAFETY_PADDING - (GAP * 2)
+            );
         }
 
         function restoreAllItems() {
@@ -249,7 +261,8 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             const currentWidth = navContainer.clientWidth || navContainer.offsetWidth || 0;
-            const currentStateKey = `${currentWidth}-${originalItemsOrder.length}`;
+            const logoWidth = logo ? (logo.offsetWidth || 0) : 0;
+            const currentStateKey = `${currentWidth}-${logoWidth}-${originalItemsOrder.length}`;
 
             if (!forceRecalculate && lastLayoutState === currentStateKey) {
                 return;
@@ -284,12 +297,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         const item = items[i];
                         const itemWidth = (itemWidthsCache.get(item) || item.offsetWidth || 0) + GAP;
 
-                        if (i === 0) {
-                            visibleItems.push(item);
-                            currentWidthUsed += itemWidth;
-                            continue;
-                        }
-
                         const remainingAfterThis = items.length - i - 1;
                         const needMoreButtonAfter = remainingAfterThis > 0;
                         const spaceNeededForMoreButton = needMoreButtonAfter ? (MORE_BUTTON_WIDTH + GAP) : 0;
@@ -297,6 +304,14 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (currentWidthUsed + itemWidth + spaceNeededForMoreButton <= availableWidth) {
                             visibleItems.push(item);
                             currentWidthUsed += itemWidth;
+                        } else if (visibleItems.length === 0) {
+                            // اگر پہلا لنک بھی بہت لمبا ہو تو "(مزید...)" کے لیے جگہ چھوڑ کر اسے اوور فلو میں ڈالیں
+                            if (itemWidth + MORE_BUTTON_WIDTH + GAP <= availableWidth) {
+                                visibleItems.push(item);
+                                currentWidthUsed += itemWidth;
+                            } else {
+                                overflowItems.push(item);
+                            }
                         } else if (currentWidthUsed + MORE_BUTTON_WIDTH + GAP <= availableWidth) {
                             overflowItems.push(item);
                         } else if (visibleItems.length > 1) {
@@ -460,7 +475,6 @@ document.addEventListener('DOMContentLoaded', function () {
     let backdropTimer = null;
 
     const setBodyInteractive = (interactive) => {
-        // صرف موبائل ویو (<= 750px) پر باڈی کے نیچے والے حصے کو لاک/ان لاک کریں
         const lockBody = !interactive && window.innerWidth <= 750;
 
         pageBodyTargets.forEach(el => {
@@ -525,7 +539,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // اگر اسکرین سائز بڑھا کر ڈیسک ٹاپ کیا جائے تو باڈی کو فوراً نارمل کریں
     window.addEventListener('resize', () => {
         if (window.innerWidth > 750 && isMobileOpen) {
             setMobileOpen(false);
