@@ -112,3 +112,43 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+
+// ===== صرف لانگ پریس پر ٹیکسٹ سلیکشن کی اجازت دینا (عام ٹچ/اسکرول پر بند) =====
+(function () {
+    let pressTimer = null;
+    let startX = 0;
+    let startY = 0;
+
+    document.addEventListener('touchstart', function (e) {
+        if (e.target.closest('input, textarea, a, button')) return;
+
+        const touch = e.touches[0];
+        startX = touch.clientX;
+        startY = touch.clientY;
+
+        pressTimer = setTimeout(function () {
+            document.body.style.webkitUserSelect = 'text';
+            document.body.style.userSelect = 'text';
+        }, 450); // 450 ملی سیکنڈ دبا کر رکھنے پر سلیکشن کھلے گی
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+        if (!pressTimer) return;
+        const touch = e.touches[0];
+        if (Math.abs(touch.clientX - startX) > 8 || Math.abs(touch.clientY - startY) > 8) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+        }
+    }, { passive: true });
+
+    document.addEventListener('touchend', function () {
+        clearTimeout(pressTimer);
+        pressTimer = null;
+        setTimeout(function () {
+            if (!window.getSelection || window.getSelection().toString() === '') {
+                document.body.style.webkitUserSelect = 'none';
+                document.body.style.userSelect = 'none';
+            }
+        }, 150);
+    }, { passive: true });
+})();
