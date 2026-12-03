@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
         pressTimer = setTimeout(function () {
             document.body.style.webkitUserSelect = 'text';
             document.body.style.userSelect = 'text';
-        }, 450); // 450 ملی سیکنڈ دبا کر رکھنے پر سلیکشن کھلے گی
+        }, 950); // 950 ملی سیکنڈ دبا کر رکھنے پر سلیکشن کھلے گی
     }, { passive: true });
 
     document.addEventListener('touchmove', function (e) {
