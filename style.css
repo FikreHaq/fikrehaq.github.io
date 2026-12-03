@@ -409,15 +409,6 @@ section:nth-of-type(even) {
   font-size: 1rem;
 }
 
-/* ===== لنک ریپر اور ٹاپ رائٹ "نیا" سبز ٹیگ ===== */
-a.new-tag,
-.new-tag {
-  position: relative;
-  display: block;
-  text-decoration: none !important;
-  color: inherit;
-}
-
 /* ===== لنک ریپر اور نستعلیق کے مطابق پروفیشنل "نیا" سبز بیج ===== */
 a.new-tag,
 .new-tag {
@@ -470,32 +461,26 @@ a.new-tag,
     0 9px 18px -3px rgba(21, 128, 61, 0.48);
 }
 
-/* ===== .new-tag کے اندر موجود آئیکن ڈبے کا پروفیشنل جھومتا ہوا اینیمیشن ===== */
-@keyframes fhIconSway {
+/* ===== .new-tag کے اندر موجود آئیکن ڈبے کا زوم ان / زوم آؤٹ اینیمیشن ===== */
+@keyframes fhIconZoom {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  25% {
-    transform: translate3d(0, -2px, 0) rotate(-6deg);
+    transform: scale3d(1, 1, 1);
   }
   50% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  75% {
-    transform: translate3d(0, -2px, 0) rotate(6deg);
+    transform: scale3d(1.09, 1.09, 1);
   }
 }
 
 .new-tag .cat-icon {
-  transform-origin: center top;
+  transform-origin: center center;
   will-change: transform;
-  animation: fhIconSway 2.8s ease-in-out infinite;
+  animation: fhIconZoom 2.6s ease-in-out infinite;
 }
 
-/* ہوور یا فوکس پر جھومنے کی رفتار اور نرمی کو اور بہتر بنانا */
+/* ہوور یا فوکس پر زوم ان / زوم آؤٹ کی رفتار کو قدرے تیز اور ہموار بنانا */
 .new-tag:hover .cat-icon,
 .new-tag:focus-visible .cat-icon {
-  animation-duration: 1.5s;
+  animation-duration: 1.4s;
 }
 
 /* کم حرکت پسند صارفین کے لیے اینیمیشن بند رکھنا */
