@@ -85,7 +85,7 @@
   margin-right: 0;
   margin-left: auto; /* RTL میں آئٹمز کو دائیں جانب رکھتا ہے اور خالی جگہ بائیں طرف رہتی ہے */
   padding: 0;
-  padding-right: 200px; /* لوگو اور ٹائٹل کے لیے دائیں جانب 200px کا فاصلہ */
+  padding-right: 50px; /* لوگو اور ٹائٹل کے لیے دائیں جانب 200px کا فاصلہ */
   display: flex;
   align-items: center;
   gap: 0.5rem;
