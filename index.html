@@ -1,74 +1,92 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-  <!-- بنیادی سیٹنگز اور رسپانسیو ویو پورٹ (زوم کی مکمل آزادی کے ساتھ) -->
+  <!-- بنیادی سیٹنگز اور رسپانسیو ویو پورٹ -->
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-  <!-- PWA اور تھیم سیٹنگز -->
+  <!-- ایپ اور PWA سیٹنگز -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#8B5E3C">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="فکر حق">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
 
   <!-- SEO اور سرچ انجن کی تصدیق -->
   <meta name="google-site-verification" content="7onynVcSG8gVAsuqW90p96Qkv8xPO9CeQe1sKZ78bpc">
   <title>فکر حق - علماءِ حق اہلسنت کے بیانات کا مرکز</title>
-  <meta name="description" content="فکرِ حق - اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا مرکزی پلیٹ فارم۔">
+  <meta name="description" content="فکرِ حق - اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا مرکزی مرکز۔">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fikrehaq.github.io/">
 
-  <!-- Open Graph Meta Tags (واٹس ایپ اور فیس بک پری ویو کے لیے) -->
+  <!-- سوشل میڈیا پری ویو (Open Graph) -->
+  <meta property="og:locale" content="ur_PK">
+  <meta property="og:site_name" content="فکر حق">
   <meta property="og:title" content="فکر حق - علماءِ حق اہلسنت کے بیانات کا مرکز">
-  <meta property="og:description" content="اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا مرکزی پلیٹ فارم۔">
+  <meta property="og:description" content="اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا جامع مرکز۔">
   <meta property="og:image" content="https://fikrehaq.github.io/icon-512.png">
   <meta property="og:image:secure_url" content="https://fikrehaq.github.io/icon-512.png">
   <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
   <meta property="og:url" content="https://fikrehaq.github.io/">
   <meta property="og:type" content="website">
 
-  <!-- Twitter / Social Card Meta Tags -->
+  <!-- ٹوئٹر کارڈ -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فکر حق - علماءِ حق اہلسنت کے بیانات کا مرکز">
-  <meta name="twitter:description" content="اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا مرکزی پلیٹ فارم۔">
+  <meta name="twitter:description" content="اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا جامع مرکز۔">
   <meta name="twitter:image" content="https://fikrehaq.github.io/icon-512.png">
 
-  <!-- گوگل فونٹس (اردو کے بہترین فونٹس) -->
+  <!-- اردو فونٹس -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome آئیکنز -->
+  <!-- Font Awesome آئیکنز اور ڈبوں کی روک تھام -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>
-  if (document.fonts) {
-    document.fonts.ready.then(function () {
-      document.documentElement.classList.add('fa-loaded');
-    });
-  } else {
-    document.documentElement.classList.add('fa-loaded');
-  }
-</script>
+  <script>
+    (function () {
+      function markIconsReady() {
+        document.documentElement.classList.add('fa-loaded');
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(markIconsReady).catch(markIconsReady);
+      } else {
+        markIconsReady();
+      }
+      setTimeout(markIconsReady, 1500);
+    })();
+  </script>
 
-  <!-- مرکزی اسٹائل شیٹس -->
-  <link rel="stylesheet" href="style.css">
-<style>
-/* فونٹ لوڈ ہونے تک آئیکنز کو چھپا کر رکھیں تاکہ ڈبے نظر نہ آئیں */
-html:not(.fa-loaded) .fa,
-html:not(.fa-loaded) .fas,
-html:not(.fa-loaded) .far,
-html:not(.fa-loaded) .fab,
-html:not(.fa-loaded) .fa-solid,
-html:not(.fa-loaded) .fa-regular,
-html:not(.fa-loaded) .fa-brands {
-  opacity: 0;
-}
+  <!-- مرکزی اسٹائل شیٹ -->
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    /* فونٹ لوڈ ہونے تک آئیکنز چھپائیں تاکہ خالی ڈبے نظر نہ آئیں */
+    html:not(.fa-loaded) .fa,
+    html:not(.fa-loaded) .fas,
+    html:not(.fa-loaded) .far,
+    html:not(.fa-loaded) .fab,
+    html:not(.fa-loaded) .fa-solid,
+    html:not(.fa-loaded) .fa-regular,
+    html:not(.fa-loaded) .fa-brands {
+      opacity: 0;
+    }
 
-.fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands {
-  transition: opacity 0.2s ease-in;
-}
-
-</style>
+    .fa,
+    .fas,
+    .far,
+    .fab,
+    .fa-solid,
+    .fa-regular,
+    .fa-brands {
+      transition: opacity 0.2s ease-in;
+    }
+  </style>
 </head>
 <body>
 
