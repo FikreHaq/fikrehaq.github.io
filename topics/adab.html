@@ -12,14 +12,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="../icon-192.png">
 
-  <!-- SEO اور صفحے کا ٹائٹل -->
-  <title>زمرہ جاتِ بیانات - فکرِ حق | علمی، عقائدی اور اصلاحی موضوعات</title>
-  <meta name="description" content="فکرِ حق پر عقائد و کلام، توحید و رسالت، ختمِ نبوت، فضائلِ صحابہؓ، اصلاحی مجالس، فقہ و شریعت اور تفسیر و حدیث کے موضوعات پر علماءِ اہلسنت کے بیانات ملاحظہ کریں۔">
+  <!-- SEO، کینونیکل اور صفحے کا ٹائٹل -->
+  <title>ادب و تعظیم - فکرِ حق کا منشور | علمی و تربیتی بیانات</title>
+  <link rel="canonical" href="https://fikrehaq.github.io/topics/adab.html">
+  <meta name="description" content="فکرِ حق کے منشور کے تحت ادب و تعظیم کے بیانات: اللہ عزوجل کے نام احکام و انعام کا ادب رسول اللہ ﷺ کے نام و احکام کا ادب انبیاء کرام کلامِ پاک صحابہؓ اہلِ بیتؓ اور نسبت والوں کی تعظیم۔">
 
   <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="زمرہ جاتِ بیانات - فکرِ حق">
-  <meta property="og:description" content="عقائد و کلام، اصلاحی مجالس، فقہ و شریعت اور سیرت و تاریخ کے موضوعات پر علماءِ حق اہلسنت کے بیانات کا منظم مرکز۔">
+  <meta property="og:title" content="ادب و تعظیم - فکرِ حق کا منشور">
+  <meta property="og:description" content="اللہ عزوجل، رسول اللہ ﷺ، انبیاء کرام، کلامِ پاک، صحابہ و اہلِ بیت اور نسبت والوں کے ادب و تعظیم سے متعلق منتخب بیانات و دروس کا منظم مرکز۔">
   <meta property="og:image" content="https://fikrehaq.github.io/icon-512.png">
+  <meta property="og:url" content="https://fikrehaq.github.io/topics/adab.html">
   <meta property="og:type" content="website">
 
   <!-- گوگل فونٹس -->
@@ -30,218 +32,266 @@
   <!-- Font Awesome آئیکنز -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../style.css">
-  
 </head>
 <body>
 
   <!-- NAVBAR -->
-<header class="navbar" id="top">
-  <nav class="nav-container" aria-label="اہم نیویگیشن">
-    <!-- لوگو اور ٹائٹل -->
-    <div class="logo" aria-label="فکر حق صفحہ اول">
-    <a href="../index.html">
-      <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
-    </a>
-      <a href="index.html">
-      <span class="logo-text">زمرہ جات - ادب و تعظیم</span>
-    </a>
-    </div>
-
-    <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
-    <ul class="nav-links" role="menubar" id="desktopNavLinks">
-      <li class="nav-item" role="none" data-priority="1">
-        <a href="#home" class="nav-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> صفحہ اول</a>
-      </li>
-
-      <li class="nav-item has-dropdown" role="none" data-priority="2">
-        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
-          <i class="fas fa-layer-group" aria-hidden="true"></i>
-          <span>زمرہ جات</span>
-          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
-        </button>
-        <ul class="dropdown-menu" role="menu" aria-label="زمرہ جات مینیو">
-          <li class="dropdown-item has-submenu" role="none">
-            <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
-              <span><i class="fas fa-book-open" aria-hidden="true"></i> عقائد و کلام</span>
-              <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
-            </button>
-            <ul class="submenu-list" role="menu" aria-label="عقائد و کلام سب مینیو">
-              <li role="none"><a href="#aqeedah-tawheed" class="dropdown-link" role="menuitem"><span><i class="fas fa-star-and-crescent" aria-hidden="true"></i> توحید و رسالت</span></a></li>
-              <li role="none"><a href="#aqeedah-khatme-nubuwwat" class="dropdown-link" role="menuitem"><span><i class="fas fa-mosque" aria-hidden="true"></i> ختم نبوت</span></a></li>
-              <li role="none"><a href="#aqeedah-sahaba" class="dropdown-link" role="menuitem"><span><i class="fas fa-award" aria-hidden="true"></i> فضائل صحابہؓ</span></a></li>
-            </ul>
-          </li>
-          <li class="dropdown-item has-submenu" role="none">
-            <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
-              <span><i class="fas fa-microphone-alt" aria-hidden="true"></i> اصلاحی مجالس</span>
-              <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
-            </button>
-            <ul class="submenu-list" role="menu" aria-label="اصلاحی مجالس سب مینیو">
-              <li role="none"><a href="#islah-tazkiyah" class="dropdown-link" role="menuitem"><span><i class="fas fa-heart" aria-hidden="true"></i> تزکیہ نفس</span></a></li>
-              <li role="none"><a href="#islah-tarbiyat" class="dropdown-link" role="menuitem"><span><i class="fas fa-people-roof" aria-hidden="true"></i> تربیت اولاد و خاندان</span></a></li>
-              <li role="none"><a href="#islah-muashrah" class="dropdown-link" role="menuitem"><span><i class="fas fa-hands-helping" aria-hidden="true"></i> اصلاح معاشرہ</span></a></li>
-            </ul>
-          </li>
-          <li class="dropdown-divider" role="separator"></li>
-          <li class="dropdown-item" role="none">
-            <a href="#categories" class="dropdown-link" role="menuitem">
-              <span><i class="fas fa-th-large" aria-hidden="true"></i> تمام زمرہ جات دیکھیں</span>
-            </a>
-          </li>
-        </ul>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="3">
-        <a href="#scholars" class="nav-link" role="menuitem"><i class="fas fa-users" aria-hidden="true"></i> علماء کرام</a>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="4">
-        <a href="#latest" class="nav-link" role="menuitem"><i class="fas fa-headphones" aria-hidden="true"></i> تازہ ترین</a>
-      </li>
-
-      <li class="nav-item has-dropdown" role="none" data-priority="5">
-        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
-          <i class="fas fa-headphones-alt" aria-hidden="true"></i>
-          <span>آڈیو و کتب مخزن</span>
-          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
-        </button>
-        <ul class="dropdown-menu" role="menu" aria-label="آڈیو و کتب مخزن مینیو">
-          <li class="dropdown-item" role="none">
-            <a href="#audio-archive" class="dropdown-link" role="menuitem">
-              <span><i class="fas fa-file-audio" aria-hidden="true"></i> صوتی بیانات</span>
-            </a>
-          </li>
-          <li class="dropdown-item" role="none">
-            <a href="#pdf-library" class="dropdown-link" role="menuitem">
-              <span><i class="fas fa-file-pdf" aria-hidden="true"></i> کتب و رسائل</span>
-            </a>
-          </li>
-          <li class="dropdown-item" role="none">
-            <a href="#series" class="dropdown-link" role="menuitem">
-              <span><i class="fas fa-list-ol" aria-hidden="true"></i> سلسلہ وار دروس</span>
-            </a>
-          </li>
-        </ul>
-      </li>
-
-      <li class="nav-item has-dropdown" role="none" data-priority="6">
-        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
-          <i class="fas fa-share-alt" aria-hidden="true"></i>
-          <span>سرکاری چینلز و اعلانات</span>
-          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
-        </button>
-        <ul class="dropdown-menu" role="menu" aria-label="سرکاری چینلز و اعلانات مینیو">
-          <li class="dropdown-item" role="none">
-            <a href="#whatsapp-channel" class="dropdown-link" role="menuitem">
-              <span><i class="fab fa-whatsapp" aria-hidden="true"></i> اعلامیۂ فکرِ حق (واٹس ایپ)</span>
-            </a>
-          </li>
-          <li class="dropdown-item" role="none">
-            <a href="#facebook-page" class="dropdown-link" role="menuitem">
-              <span><i class="fab fa-facebook" aria-hidden="true"></i> فکرِ حق (فیس بک)</span>
-            </a>
-          </li>
-          <li class="dropdown-item" role="none">
-            <a href="#pwa-install" class="dropdown-link" role="menuitem">
-              <span><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> ایپ انسٹال کریں</span>
-            </a>
-          </li>
-          <li class="dropdown-divider" role="separator"></li>
-          <li class="dropdown-item" role="none">
-            <a href="#announcements" class="dropdown-link" role="menuitem">
-              <span><i class="fas fa-bullhorn" aria-hidden="true"></i> اعلانات و رہنمائی</span>
-            </a>
-          </li>
-        </ul>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="7">
-        <a href="#about" class="nav-link" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i> تعارف</a>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="8">
-        <a href="#contact" class="nav-link" role="menuitem"><i class="fas fa-envelope" aria-hidden="true"></i> رابطہ</a>
-      </li>
-    </ul>
-
-    <!-- موبائل ٹوگل بٹن -->
-    <div class="nav-actions">
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
-        <span class="hamburger-lines" aria-hidden="true">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- موبائل بیک ڈراپ اور ڈراپ ڈاؤن مینیو -->
-  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
-  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
-    <ul class="mobile-nav-links">
-      <li>
-        <a href="#home" class="mobile-link">
-          <i class="fas fa-home" aria-hidden="true"></i>
-          <span>صفحہ اول</span>
+  <header class="navbar" id="top">
+    <nav class="nav-container" aria-label="اہم نیویگیشن">
+      <!-- لوگو اور ٹائٹل -->
+      <div class="logo" aria-label="فکر حق صفحہ اول">
+        <a href="../index.html">
+          <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
         </a>
-      </li>
+        <a href="./adab.html">
+          <span class="logo-text">ادب و تعظیم • فکرِ حق</span>
+        </a>
+      </div>
 
-      <li class="mobile-group">
-        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
-          <span><i class="fas fa-layer-group" aria-hidden="true"></i> زمرہ جات</span>
-          <i class="fas fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <div class="mobile-submenu-wrapper">
-          <ul class="mobile-submenu">
-            <li><a href="#aqeedah-tawheed" class="mobile-link"><i class="fas fa-star-and-crescent" aria-hidden="true"></i><span>توحید و رسالت</span></a></li>
-            <li><a href="#aqeedah-khatme-nubuwwat" class="mobile-link"><i class="fas fa-mosque" aria-hidden="true"></i><span>ختم نبوت</span></a></li>
-            <li><a href="#aqeedah-sahaba" class="mobile-link"><i class="fas fa-award" aria-hidden="true"></i><span>فضائل صحابہؓ</span></a></li>
-            <li><a href="#islah-tazkiyah" class="mobile-link"><i class="fas fa-heart" aria-hidden="true"></i><span>تزکیہ نفس</span></a></li>
-            <li><a href="#islah-tarbiyat" class="mobile-link"><i class="fas fa-people-roof" aria-hidden="true"></i><span>تربیت اولاد و خاندان</span></a></li>
-            <li><a href="#islah-muashrah" class="mobile-link"><i class="fas fa-hands-helping" aria-hidden="true"></i><span>اصلاح معاشرہ</span></a></li>
-            <li><a href="#categories" class="mobile-link"><i class="fas fa-th-large" aria-hidden="true"></i><span>تمام زمرہ جات دیکھیں</span></a></li>
+      <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
+      <ul class="nav-links" role="menubar" id="desktopNavLinks">
+        <li class="nav-item" role="none" data-priority="1">
+          <a href="../index.html" class="nav-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> صفحہ اول</a>
+        </li>
+
+        <li class="nav-item has-dropdown" role="none" data-priority="2">
+          <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+            <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+            <span>ابوابِ ادب</span>
+            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu" role="menu" aria-label="ابوابِ ادب مینیو">
+            <li class="dropdown-item has-submenu" role="none">
+              <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+                <span><i class="fas fa-star-and-crescent" aria-hidden="true"></i> ادبِ الٰہی و نبوی ﷺ</span>
+                <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="submenu-list" role="menu" aria-label="ادبِ الٰہی و نبوی ﷺ سب مینیو">
+                <li role="none"><a href="#adab-allah-naaam-ahkam" class="dropdown-link" role="menuitem"><span><i class="fas fa-sparkles" aria-hidden="true"></i> ادبِ نام و احکامِ الٰہی</span></a></li>
+                <li role="none"><a href="#adab-allah-inaam" class="dropdown-link" role="menuitem"><span><i class="fas fa-gift" aria-hidden="true"></i> ادبِ انعاماتِ الٰہی</span></a></li>
+                <li role="none"><a href="#adab-rasool-naaam-ahkam" class="dropdown-link" role="menuitem"><span><i class="fas fa-mosque" aria-hidden="true"></i> ادبِ نام و احکامِ رسول ﷺ</span></a></li>
+              </ul>
+            </li>
+            <li class="dropdown-item has-submenu" role="none">
+              <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+                <span><i class="fas fa-book-quran" aria-hidden="true"></i> انبیاء و کلامِ پاک</span>
+                <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="submenu-list" role="menu" aria-label="انبیاء و کلامِ پاک سب مینیو">
+                <li role="none"><a href="#adab-anbiya-kiram" class="dropdown-link" role="menuitem"><span><i class="fas fa-crown" aria-hidden="true"></i> ادبِ انبیاء کرام علیہم السلام</span></a></li>
+                <li role="none"><a href="#adab-kalam-e-paak" class="dropdown-link" role="menuitem"><span><i class="fas fa-book-open-reader" aria-hidden="true"></i> ادبِ کلامِ پاک</span></a></li>
+              </ul>
+            </li>
+            <li class="dropdown-item has-submenu" role="none">
+              <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+                <span><i class="fas fa-award" aria-hidden="true"></i> صحابہؓ، اہلِ بیتؓ و نسبت</span>
+                <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="submenu-list" role="menu" aria-label="صحابہؓ، اہلِ بیتؓ و نسبت سب مینیو">
+                <li role="none"><a href="#adab-sahaba-ahl-e-bait" class="dropdown-link" role="menuitem"><span><i class="fas fa-award" aria-hidden="true"></i> ادبِ صحابہؓ و اہلِ بیتِ عظام</span></a></li>
+                <li role="none"><a href="#adab-nisbat-walay" class="dropdown-link" role="menuitem"><span><i class="fas fa-link" aria-hidden="true"></i> ادبِ نسبت والے</span></a></li>
+              </ul>
+            </li>
+            <li class="dropdown-divider" role="separator"></li>
+            <li class="dropdown-item" role="none">
+              <a href="./index.html" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-th-large" aria-hidden="true"></i> تمام زمرہ جات دیکھیں</span>
+              </a>
+            </li>
           </ul>
-        </div>
-      </li>
+        </li>
 
-      <li><a href="#scholars" class="mobile-link"><i class="fas fa-users" aria-hidden="true"></i><span>علماء کرام</span></a></li>
-      <li><a href="#latest" class="mobile-link"><i class="fas fa-headphones" aria-hidden="true"></i><span>تازہ ترین</span></a></li>
-
-      <li class="mobile-group">
-        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
-          <span><i class="fas fa-headphones-alt" aria-hidden="true"></i> آڈیو و کتب مخزن</span>
-          <i class="fas fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <div class="mobile-submenu-wrapper">
-          <ul class="mobile-submenu">
-            <li><a href="#audio-archive" class="mobile-link"><i class="fas fa-file-audio" aria-hidden="true"></i><span>صوتی بیانات</span></a></li>
-            <li><a href="#pdf-library" class="mobile-link"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>کتب و رسائل</span></a></li>
-            <li><a href="#series" class="mobile-link"><i class="fas fa-list-ol" aria-hidden="true"></i><span>سلسلہ وار دروس</span></a></li>
+        <li class="nav-item has-dropdown" role="none" data-priority="3">
+          <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+            <i class="fas fa-compass" aria-hidden="true"></i>
+            <span>منشورِ فکرِ حق</span>
+            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu" role="menu" aria-label="منشورِ فکرِ حق مینیو">
+            <li class="dropdown-item" role="none">
+              <a href="./adab.html" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> ادب و تعظیم</span>
+              </a>
+            </li>
+            <li class="dropdown-item" role="none">
+              <a href="./ghairat.html" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-fire-flame-curved" aria-hidden="true"></i> دینی و ایمانی غیرت</span>
+              </a>
+            </li>
+            <li class="dropdown-item" role="none">
+              <a href="./kufr-mukhalfat.html" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-gavel" aria-hidden="true"></i> کفر و باطل کی مخالفت</span>
+              </a>
+            </li>
           </ul>
-        </div>
-      </li>
+        </li>
 
-      <li class="mobile-group">
-        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
-          <span><i class="fas fa-share-alt" aria-hidden="true"></i> سرکاری چینلز و اعلانات</span>
-          <i class="fas fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <div class="mobile-submenu-wrapper">
-          <ul class="mobile-submenu">
-            <li><a href="#whatsapp-channel" class="mobile-link"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>اعلامیۂ فکرِ حق (واٹس ایپ)</span></a></li>
-            <li><a href="#facebook-page" class="mobile-link"><i class="fab fa-facebook" aria-hidden="true"></i><span>فکرِ حق (فیس بک)</span></a></li>
-            <li><a href="#pwa-install" class="mobile-link"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span>ایپ انسٹال کریں</span></a></li>
-            <li><a href="#announcements" class="mobile-link"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>اعلانات و رہنمائی</span></a></li>
+        <li class="nav-item" role="none" data-priority="4">
+          <a href="../index.html#scholars" class="nav-link" role="menuitem"><i class="fas fa-users" aria-hidden="true"></i> علماء کرام</a>
+        </li>
+
+        <li class="nav-item" role="none" data-priority="5">
+          <a href="../index.html#latest" class="nav-link" role="menuitem"><i class="fas fa-headphones" aria-hidden="true"></i> تازہ ترین</a>
+        </li>
+
+        <li class="nav-item has-dropdown" role="none" data-priority="6">
+          <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+            <i class="fas fa-headphones-alt" aria-hidden="true"></i>
+            <span>آڈیو و کتب مخزن</span>
+            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu" role="menu" aria-label="آڈیو و کتب مخزن مینیو">
+            <li class="dropdown-item" role="none">
+              <a href="../index.html#audio-archive" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-file-audio" aria-hidden="true"></i> صوتی بیانات</span>
+              </a>
+            </li>
+            <li class="dropdown-item" role="none">
+              <a href="../index.html#pdf-library" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-file-pdf" aria-hidden="true"></i> کتب و رسائل</span>
+              </a>
+            </li>
+            <li class="dropdown-item" role="none">
+              <a href="../index.html#series" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-list-ol" aria-hidden="true"></i> سلسلہ وار دروس</span>
+              </a>
+            </li>
           </ul>
-        </div>
-      </li>
+        </li>
 
-      <li><a href="#about" class="mobile-link"><i class="fas fa-info-circle" aria-hidden="true"></i><span>تعارف</span></a></li>
-      <li><a href="#contact" class="mobile-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>رابطہ</span></a></li>
-    </ul>
-  </nav>
-</header>
+        <li class="nav-item has-dropdown" role="none" data-priority="7">
+          <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+            <i class="fas fa-share-alt" aria-hidden="true"></i>
+            <span>سرکاری چینلز و اعلانات</span>
+            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu" role="menu" aria-label="سرکاری چینلز و اعلانات مینیو">
+            <li class="dropdown-item" role="none">
+              <a href="../index.html#whatsapp-channel" class="dropdown-link" role="menuitem">
+                <span><i class="fab fa-whatsapp" aria-hidden="true"></i> اعلامیۂ فکرِ حق (واٹس ایپ)</span>
+              </a>
+            </li>
+            <li class="dropdown-item" role="none">
+              <a href="../index.html#facebook-page" class="dropdown-link" role="menuitem">
+                <span><i class="fab fa-facebook" aria-hidden="true"></i> فکرِ حق (فیس بک)</span>
+              </a>
+            </li>
+            <li class="dropdown-item" role="none">
+              <a href="../index.html#pwa-install" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> ایپ انسٹال کریں</span>
+              </a>
+            </li>
+            <li class="dropdown-divider" role="separator"></li>
+            <li class="dropdown-item" role="none">
+              <a href="../index.html#announcements" class="dropdown-link" role="menuitem">
+                <span><i class="fas fa-bullhorn" aria-hidden="true"></i> اعلانات و رہنمائی</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item" role="none" data-priority="8">
+          <a href="../index.html#about" class="nav-link" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i> تعارف</a>
+        </li>
+
+        <li class="nav-item" role="none" data-priority="9">
+          <a href="../index.html#contact" class="nav-link" role="menuitem"><i class="fas fa-envelope" aria-hidden="true"></i> رابطہ</a>
+        </li>
+      </ul>
+
+      <!-- موبائل ٹوگل بٹن -->
+      <div class="nav-actions">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- موبائل بیک ڈراپ اور ڈراپ ڈاؤن مینیو -->
+    <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+    <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li>
+          <a href="../index.html" class="mobile-link">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span>صفحہ اول</span>
+          </a>
+        </li>
+
+        <li class="mobile-group">
+          <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+            <span><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> ابوابِ ادب</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-submenu-wrapper">
+            <ul class="mobile-submenu">
+              <li><a href="#adab-allah-naaam-ahkam" class="mobile-link"><i class="fas fa-sparkles" aria-hidden="true"></i><span>ادبِ نام و احکامِ الٰہی</span></a></li>
+              <li><a href="#adab-allah-inaam" class="mobile-link"><i class="fas fa-gift" aria-hidden="true"></i><span>ادبِ انعاماتِ الٰہی</span></a></li>
+              <li><a href="#adab-rasool-naaam-ahkam" class="mobile-link"><i class="fas fa-mosque" aria-hidden="true"></i><span>ادبِ نام و احکامِ رسول ﷺ</span></a></li>
+              <li><a href="#adab-anbiya-kiram" class="mobile-link"><i class="fas fa-crown" aria-hidden="true"></i><span>ادبِ انبیاء کرام علیہم السلام</span></a></li>
+              <li><a href="#adab-kalam-e-paak" class="mobile-link"><i class="fas fa-book-open-reader" aria-hidden="true"></i><span>ادبِ کلامِ پاک</span></a></li>
+              <li><a href="#adab-sahaba-ahl-e-bait" class="mobile-link"><i class="fas fa-award" aria-hidden="true"></i><span>ادبِ صحابہؓ و اہلِ بیتِ عظام</span></a></li>
+              <li><a href="#adab-nisbat-walay" class="mobile-link"><i class="fas fa-link" aria-hidden="true"></i><span>ادبِ نسبت والے</span></a></li>
+              <li><a href="./index.html" class="mobile-link"><i class="fas fa-th-large" aria-hidden="true"></i><span>تمام زمرہ جات دیکھیں</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="mobile-group">
+          <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+            <span><i class="fas fa-compass" aria-hidden="true"></i> منشورِ فکرِ حق</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-submenu-wrapper">
+            <ul class="mobile-submenu">
+              <li><a href="./adab.html" class="mobile-link"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i><span>ادب و تعظیم</span></a></li>
+              <li><a href="./ghairat.html" class="mobile-link"><i class="fas fa-fire-flame-curved" aria-hidden="true"></i><span>دینی و ایمانی غیرت</span></a></li>
+              <li><a href="./kufr-mukhalfat.html" class="mobile-link"><i class="fas fa-gavel" aria-hidden="true"></i><span>کفر و باطل کی مخالفت</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li><a href="../index.html#scholars" class="mobile-link"><i class="fas fa-users" aria-hidden="true"></i><span>علماء کرام</span></a></li>
+        <li><a href="../index.html#latest" class="mobile-link"><i class="fas fa-headphones" aria-hidden="true"></i><span>تازہ ترین</span></a></li>
+
+        <li class="mobile-group">
+          <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+            <span><i class="fas fa-headphones-alt" aria-hidden="true"></i> آڈیو و کتب مخزن</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-submenu-wrapper">
+            <ul class="mobile-submenu">
+              <li><a href="../index.html#audio-archive" class="mobile-link"><i class="fas fa-file-audio" aria-hidden="true"></i><span>صوتی بیانات</span></a></li>
+              <li><a href="../index.html#pdf-library" class="mobile-link"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>کتب و رسائل</span></a></li>
+              <li><a href="../index.html#series" class="mobile-link"><i class="fas fa-list-ol" aria-hidden="true"></i><span>سلسلہ وار دروس</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="mobile-group">
+          <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+            <span><i class="fas fa-share-alt" aria-hidden="true"></i> سرکاری چینلز و اعلانات</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-submenu-wrapper">
+            <ul class="mobile-submenu">
+              <li><a href="../index.html#whatsapp-channel" class="mobile-link"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>اعلامیۂ فکرِ حق (واٹس ایپ)</span></a></li>
+              <li><a href="../index.html#facebook-page" class="mobile-link"><i class="fab fa-facebook" aria-hidden="true"></i><span>فکرِ حق (فیس بک)</span></a></li>
+              <li><a href="../index.html#pwa-install" class="mobile-link"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span>ایپ انسٹال کریں</span></a></li>
+              <li><a href="../index.html#announcements" class="mobile-link"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>اعلانات و رہنمائی</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li><a href="../index.html#about" class="mobile-link"><i class="fas fa-info-circle" aria-hidden="true"></i><span>تعارف</span></a></li>
+        <li><a href="../index.html#contact" class="mobile-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>رابطہ</span></a></li>
+      </ul>
+    </nav>
+  </header>
 
 <main>
     <!-- 1. ادب کے صفحے کا تعارفی حصہ (HERO) -->
