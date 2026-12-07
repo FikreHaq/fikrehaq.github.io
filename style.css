@@ -461,6 +461,22 @@ a.new-tag,
     0 9px 18px -3px rgba(21, 128, 61, 0.48);
 }
 
+/* لنک کو گرڈ سیل کے مطابق مکمل جگہ دینے کے لیے */
+.categories-grid > a.new-tag {
+  display: flex;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+/* کارڈ کی اونچائی کو لنک کے برابر کرنے کے لیے */
+.categories-grid > a.new-tag .cat-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 /* ===== .new-tag کے اندر موجود آئیکن ڈبے کا زوم ان / زوم آؤٹ اینیمیشن ===== */
 @keyframes fhIconZoom {
   0%, 100% {
