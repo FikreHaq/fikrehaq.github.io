@@ -430,22 +430,23 @@ a.new-tag,
 /* لنک والے اور بغیر لنک والے دونوں کارڈز کی چوڑائی اور اونچائی یکساں رکھنے کے لیے */
 .categories-grid > a.new-tag,
 .categories-grid > .cat-card {
-  flex: 1 1 260px;
-  max-width: 310px;
-  width: 100%;
-  box-sizing: border-box;
+  flex: 1 1 260px !important;
+  max-width: 310px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 .categories-grid > a.new-tag {
-  display: flex;
+  display: flex !important;
   text-decoration: none !important;
-  color: inherit;
+  color: inherit !important;
   position: relative;
 }
 
 .categories-grid > a.new-tag > .cat-card {
-  flex: 1 1 auto;
-  width: 100%;
+  flex: 1 1 auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
   height: auto;
   display: flex;
   flex-direction: column;
