@@ -131,6 +131,21 @@
   }
 }
 
+/* براؤزر کا ڈیفالٹ سائیڈ اسکرول بار چھپانے کے لیے */
+html,
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE / Edge */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+  background: transparent;
+}
+
 /* ===== حصہ دوم: خودکار نیویگیشن زون (بقیہ پوری چوڑائی) ===== */
 .desktop-nav-zone {
   display: flex;
