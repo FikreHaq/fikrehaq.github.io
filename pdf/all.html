@@ -271,6 +271,60 @@
   </section>
 
   <section>
+<div class="search-wrapper-main">
+    <div class="search-box">
+        <!-- Search Icon -->
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        
+        <input type="text" id="smartSearch" placeholder="مکتبہ افکار اہلسنت میں تلاش کریں (نام، نمبر جیسے 5 یا 1-10)..." autocomplete="off">
+        
+        <div class="action-buttons">
+            <!-- Clear Button -->
+            <svg id="clearSearch" class="action-svg" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" title="صاف کریں">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <!-- Info/Help Button -->
+            <svg id="infoBtn" class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" title="تلاش کا طریقہ">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div id="tabsContainer" class="tabs-container"></div>
+
+    <!-- Results Counter -->
+    <div id="searchCounter" class="search-counter"></div>
+</div>
+
+<!-- Help Modal -->
+<div id="helpModal" class="modal-overlay">
+    <div class="modal-content">
+        <span id="closeModal" class="close-btn">&times;</span>
+        <h3 class="modal-title">مکتبہ افکار اہلسنت — سمارٹ سرچ رہنما</h3>
+        <div class="help-item">
+            <strong>1. عنوان، مصنف یا مضمون سے تلاش:</strong>
+            <p>مکتبہ افکار اہلسنت کی کتاب، رسالہ، آڈیو یا مصنف کا نام لکھیں، اعراب (زبر، زیر، پیش) کی فکر کیے بغیر تلاش کریں۔</p>
+        </div>
+        <div class="help-item">
+            <strong>2. مخصوص نمبر سے تلاش:</strong>
+            <p>کسی خاص کارڈ یا شمارہ پر جانے کے لیے اس کا نمبر لکھیں مثلاً: <span class="code-highlight">5</span> یا <span class="code-highlight">12</span></p>
+        </div>
+        <div class="help-item">
+            <strong>3. رینج اور متعدد تلاش:</strong>
+            <p>ایک ساتھ کئی کارڈز دیکھنے کے لیے کوما یا ڈیش استعمال کریں مثلاً: <span class="code-highlight">1-5</span> یا <span class="code-highlight">2, 7, 10-15</span></p>
+        </div>
+        <button id="okBtn" class="ok-btn">سمجھ گیا</button>
+    </div>
+</div>
+
+    <div>
 00.72MB<br>
 <a href="https://archive.org/download/MAAH2/%D8%A7%D8%A8%D9%84%DB%8C%D8%B3%20%DA%A9%D8%A7%20%D9%81%D8%B1%D9%85%D8%A7%D9%86%20%2B%20%D8%AC%D9%85%DB%81%D9%88%D8%B1%DB%8C%D8%AA%20-%20%D8%AC%D9%88%D8%A7%DB%81%D8%B1%20%D8%A7%D9%82%D8%A8%D8%A7%D9%84%20.pdf" target="_blank">ابلیس کا فرمان جمہوریت جواہر اقبال</a><br>
 00.50MB<br>
@@ -681,6 +735,7 @@
 <a href="https://archive.org/download/MAAH2/%DB%8C%DA%BE%D9%88%D8%AF%DB%8C%20%D8%A8%D9%84%20%DA%AF%DB%8C%D9%B9%D8%B3%20%D8%A7%DB%8C%D9%86%DA%88%20%DA%A9%D9%85%D9%BE%D9%86%DB%8C%20%DA%A9%D8%A7%20%DA%BE%D8%AF%D9%81%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%DA%A9%DB%8C%20%DA%A9%D9%85%DB%8C%20%DA%A9%DB%92%20%D9%84%D8%A6%DB%92%20%D9%88%DB%8C%DA%A9%D8%B3%DB%8C%D9%86%20.pdf" target="_blank">یھودی بل گیٹس اینڈ کمپنی کا ھدف آبادی کی کمی کے لئے ویکسین</a><br>
 110.40MB<br>
 <a href="https://archive.org/download/MAAH2/%D9%87%D8%AF%D8%A7%DB%8C%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%B0%D8%A8%D8%B0%D8%A8%20%D8%A7%D9%84%D8%AD%DB%8C%D8%B1%D8%A7%D9%86%20%D8%A7%D8%B2%20%D8%A7%D8%B4%D8%B1%D9%81%20%D8%B3%DB%8C%D8%A7%D9%84%D9%88%DB%8C%20.pdf" target="_blank">هدایة المتذبذب الحیران از اشرف سیالوی</a>
+    </div>
   </section>
   
   <!-- 3. مکتبہ کا تعارف و خصوصیات -->
