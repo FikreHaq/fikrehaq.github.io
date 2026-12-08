@@ -643,3 +643,144 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+
+// ===== ULTRA-SMOOTH ZERO-JITTER 2PX RTL HEADER SCROLL PROGRESS BAR =====
+(function initHeaderScrollProgressBar() {
+    if (window.__fhHeaderProgressInit) return;
+    window.__fhHeaderProgressInit = true;
+
+    const BAR_ID = 'fh-header-scroll-progress';
+    let progressTrack = null;
+    let progressFill = null;
+    let rafId = null;
+    let metricsDirty = true;
+    let maxScrollable = 0;
+    let lastRatio = -1;
+
+    function createProgressBar() {
+        const header = document.querySelector('header.navbar, header, .navbar');
+        if (!header) return null;
+
+        let track = document.getElementById(BAR_ID);
+        if (!track) {
+            track = document.createElement('div');
+            track.id = BAR_ID;
+            track.setAttribute('role', 'progressbar');
+            track.setAttribute('aria-label', 'صفحہ پڑھنے کی پیش رفت');
+            track.setAttribute('aria-valuemin', '0');
+            track.setAttribute('aria-valuemax', '100');
+            track.setAttribute('aria-valuenow', '0');
+
+            track.style.cssText = [
+                'position:absolute',
+                'left:0',
+                'right:0',
+                'bottom:0',
+                'height:2px',
+                'width:100%',
+                'background:rgba(184,134,107,0.18)',
+                'overflow:hidden',
+                'pointer-events:none',
+                'z-index:1050',
+                'direction:rtl',
+                'contain:strict'
+            ].join(';');
+
+            const fill = document.createElement('div');
+            fill.className = 'fh-header-progress-fill';
+            fill.style.cssText = [
+                'width:100%',
+                'height:100%',
+                'background:var(--gradient-main, linear-gradient(270deg, #6B4423 0%, #8B5E3C 50%, #B8866B 100%))',
+                'box-shadow:0 0 6px rgba(107,68,35,0.28)',
+                'transform-origin:right center',
+                'transform:scale3d(0,1,1)',
+                'will-change:transform',
+                'backface-visibility:hidden'
+            ].join(';');
+
+            track.appendChild(fill);
+            header.appendChild(track);
+        }
+
+        const headerPos = window.getComputedStyle(header).position;
+        if (headerPos === 'static') {
+            header.style.position = 'relative';
+        }
+
+        progressTrack = track;
+        progressFill = track.querySelector('.fh-header-progress-fill') || track.firstElementChild;
+        return track;
+    }
+
+    function computeMaxScrollable() {
+        const docEl = document.documentElement;
+        const body = document.body;
+        const scrollHeight = Math.max(
+            docEl ? docEl.scrollHeight : 0,
+            body ? body.scrollHeight : 0
+        );
+        const clientHeight = window.innerHeight || (docEl ? docEl.clientHeight : 0) || 0;
+        maxScrollable = Math.max(0, scrollHeight - clientHeight);
+        metricsDirty = false;
+    }
+
+    function updateBar() {
+        rafId = null;
+
+        if (!progressFill && !createProgressBar()) return;
+        if (metricsDirty) computeMaxScrollable();
+
+        const scrollY = Math.max(
+            0,
+            window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0
+        );
+
+        const ratio = maxScrollable > 0
+            ? Math.min(1, Math.max(0, scrollY / maxScrollable))
+            : 0;
+
+        if (ratio === lastRatio) return;
+        lastRatio = ratio;
+
+        progressFill.style.transform = `scale3d(${ratio.toFixed(5)}, 1, 1)`;
+
+        if (progressTrack) {
+            progressTrack.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+        }
+    }
+
+    function requestFrame(markMetricsDirty) {
+        if (markMetricsDirty) metricsDirty = true;
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateBar);
+        }
+    }
+
+    function init() {
+        createProgressBar();
+        requestFrame(true);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+        init();
+    }
+
+    window.addEventListener('scroll', () => requestFrame(false), { passive: true });
+    window.addEventListener('resize', () => requestFrame(true), { passive: true });
+    window.addEventListener('load', () => {
+        createProgressBar();
+        requestFrame(true);
+    }, { once: true });
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => requestFrame(true));
+    }
+
+    if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => requestFrame(true));
+        if (document.body) ro.observe(document.body);
+    }
+})();
