@@ -153,8 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
 })();
 
-
-// ===== HEADER BOTTOM 2PX GREEN SCROLL PROGRESS BAR =====
+// ===== HEADER BOTTOM 2PX RTL THEME SCROLL PROGRESS BAR =====
 (function initHeaderScrollProgressBar() {
     if (window.__fhHeaderProgressInit) return;
     window.__fhHeaderProgressInit = true;
@@ -187,11 +186,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 'bottom:0',
                 'height:2px',
                 'width:100%',
-                'background:rgba(21,128,61,0.14)',
+                'background:rgba(184,134,107,0.18)',
                 'overflow:hidden',
                 'pointer-events:none',
                 'z-index:1050',
-                'direction:ltr'
+                'direction:rtl'
             ].join(';');
 
             const fill = document.createElement('div');
@@ -199,9 +198,9 @@ document.addEventListener('DOMContentLoaded', function () {
             fill.style.cssText = [
                 'width:100%',
                 'height:100%',
-                'background:linear-gradient(90deg,#16a34a 0%,#15803d 55%,#22c55e 100%)',
-                'box-shadow:0 0 8px rgba(22,163,74,0.45)',
-                'transform-origin:left center',
+                'background:var(--gradient-main, linear-gradient(270deg, #6B4423 0%, #8B5E3C 50%, #B8866B 100%))',
+                'box-shadow:0 0 6px rgba(107,68,35,0.28)',
+                'transform-origin:right center',
                 'transform:scale3d(0,1,1)',
                 'will-change:transform',
                 'transition:transform 70ms linear'
