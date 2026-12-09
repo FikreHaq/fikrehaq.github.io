@@ -231,165 +231,288 @@
   </nav>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-content fade-up">
-    <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-    <div class="salam">
-      اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللهِ<br>
-      وَعَلٰی اٰلِکَ وَاَصْحٰبِکَ یَا حَبِیْبَ اللهِ
-    </div>
-    <div class="badge"><i class="fas fa-star"></i> اہلسنت و جماعت</div>
-    <h1>فکرحق</h1>
-    <div class="tagline">علماء حق اہلسنت کے بیانات کا مرکز</div>
-    <p>ہماری کاوش ہے کہ اہلسنت و جماعت کے علماء کرام کے علمی و دینی بیانات کو ایک پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔</p>
-    <div class="hero-buttons">
-      <a href="#scholars" class="btn-3d"><i class="fas fa-play-circle"></i> بیانات ملاحظہ کریں</a>
-      <a href="#about" class="btn-3d outline"><i class="fas fa-info-circle"></i> مزید جانیں</a>
-    </div>
-  </div>
-</section>
+<main id="main-content">
+  <!-- ===== 1. ہیرو سیکشن (Hero Section) ===== -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-content fade-up">
+      <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="salam">اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ</div>
 
-<!-- CATEGORIES -->
-<section id="categories">
-  <div class="container">
-    <div class="section-title">
-      <h2>زمرہ جات</h2>
-      <p>مختلف موضوعات پر علماء کرام کے بیانات</p>
-    </div>
-    <div class="categories-grid">
-      <div class="cat-card">
-        <div class="cat-icon"><i class="fas fa-book-quran"></i></div>
-        <h3>عقائد</h3>
-        <p>اسلامی عقائد پر تفصیلی بیانات</p>
+      <span class="badge">
+        <i class="fas fa-film" aria-hidden="true"></i>
+        <span>مستند علمی و تحقیقی ویڈیو مخزن</span>
+      </span>
+
+      <div class="fh-hero-logo-wrap">
+        <img src="../icon-512.png" alt="فکرِ حق ویڈیو حوالہ جات لوگو" class="fh-hero-logo-img" width="250" height="250" loading="eager">
       </div>
-      <div class="cat-card">
-        <div class="cat-icon"><i class="fas fa-scale-balanced"></i></div>
-        <h3>فقہ و شریعت</h3>
-        <p>مسائل فقہی اور شریعت کے احکامات</p>
-      </div>
-      <div class="cat-card">
-        <div class="cat-icon"><i class="fas fa-mosque"></i></div>
-        <h3>سیرت و تاریخ</h3>
-        <p>سیرت النبی اور اسلامی تاریخ</p>
-      </div>
-      <div class="cat-card">
-        <div class="cat-icon"><i class="fas fa-book-open"></i></div>
-        <h3>تفسیر و حدیث</h3>
-        <p>قرآن و حدیث کی تشریحات</p>
-      </div>
-      <div class="cat-card">
-        <div class="cat-icon"><i class="fas fa-heart"></i></div>
-        <h3>تذکیر و اصلاح</h3>
-        <p>نفس کی تربیت اور اصلاحِ اعمال</p>
+
+      <h1 id="hero-heading">ویڈیو حوالہ جات</h1>
+      <p class="tagline">اکابر علماء و مشائخ کے مستند تحقیقی کلپس، دلائل اور علمی جوابات کا جامع ذخیرہ</p>
+      <p>
+        اس شعبہ میں دورِ حاضر کے اہم فکری، سیاسی، معاشرتی اور مذہبی موضوعات پر مستند علماء کرام کے مدلل ویڈیو بیانات اور مختصر حوالہ جاتی کلپس موضوع وار مرتب کیے گئے ہیں۔
+      </p>
+
+      <div class="hero-buttons">
+        <a href="./all.html" class="btn-3d">
+          <i class="fas fa-play-circle" aria-hidden="true"></i>
+          <span>تمام ویڈیو حوالہ جات دیکھیں</span>
+        </a>
+        <a href="#categories" class="btn-3d outline">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>موضوعات و زمرہ جات</span>
+        </a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SCHOLARS (UPDATED WITH TAGS & AVATAR TITLES) -->
-<section id="scholars">
-  <div class="container">
-    <div class="section-title">
-      <h2>علماء کرام</h2>
-      <p>اہلسنت کے جید علماء کرام کے بیانات</p>
-    </div>
-    <div class="scholars-grid">
-        
-      <!-- Scholar 1 -->
-      <div class="scholar-card">
-        <div class="scholar-avatar">
-          <span class="avatar-title">مجددِ دوراں</span>
-        </div>
-        <span class="scholar-role">تذکیہ و اصلاح</span>
-        <p class="scholar-name">پیر طریقت رہبر شریعت حضور خواجہ محمد شفیع چشتی صاحب علیہ الرحمہ</p>
-        <p class="scholar-desc">روحانی تربیت اور اصلاحِ اعمال</p>
-        <a href="hk/index.html" class="btn-3d small">بیانات سنیں <i class="fas fa-arrow-left"></i></a>
-      </div>
-
-      <!-- Scholar 2 -->
-      <div class="scholar-card">
-        <div class="scholar-avatar">
-          <span class="avatar-title">حکیم الاسلام</span>
-        </div>
-        <span class="scholar-role">تذکیر و اصلاح</span>
-        <p class="scholar-name">پیر طریقت رہبر شریعت حضور خواجہ محبوب فرید چشتی صاحب مدظلہ العالی</p>
-        <p class="scholar-desc">روحانی تربیت اور اصلاحِ اعمال</p>
-        <a href="hs/index.html" class="btn-3d small">بیانات سنیں <i class="fas fa-arrow-left"></i></a>
-      </div>
-
-      <!-- Scholar 3 -->
-      <div class="scholar-card">
-        <div class="scholar-avatar">
-          <span class="avatar-title">امام الغیرت</span>
-        </div>
-        <span class="scholar-role">محدث لاہوری</span>
-        <p class="scholar-name">مفکر اسلام حضرت علامہ مولانا مفتی فضل احمد چشتی صاحب مدظلہ العالی</p>
-        <p class="scholar-desc">علمی و دینی بیانات کا مجموعہ</p>
-        <a href="ig/index.html" class="btn-3d small">بیانات سنیں <i class="fas fa-arrow-left"></i></a>
-      </div>
-
-      <!-- Scholar 4 -->
-      <div class="scholar-card">
-        <div class="scholar-avatar">
-          <span class="avatar-title">محقق العصر</span>
-        </div>
-        <span class="scholar-role">عظیم نکتہ دان</span>
-        <p class="scholar-name">دانائے فرنگ حضرت علامہ مولانا مفتی سعد الدین چشتی صاحب مدظلہ العالی</p>
-        <p class="scholar-desc">علمی و تحقیقی بیانات کا مجموعہ</p>
-        <a href="ma/index.html" class="btn-3d small">بیانات سنیں <i class="fas fa-arrow-left"></i></a>
-      </div>
-
-      <!-- Scholar 5 -->
-      <div class="scholar-card">
-        <div class="scholar-avatar">
-          <span class="avatar-title">محب الرضا</span>
-        </div>
-        <span class="scholar-role">فرض علوم</span>
-        <p class="scholar-name">حضرت علامہ مولانا مفتی محمد زبیر چشتی صاحب مدظلہ - راولپنڈی</p>
-        <p class="scholar-desc">فقہی و دینی بیانات کا مجموعہ</p>
-        <a href="bs/index.html" class="btn-3d small">بیانات سنیں <i class="fas fa-arrow-left"></i></a>
-      </div>
-
-      <!-- Scholar 6 -->
-      <div class="scholar-card">
-        <div class="scholar-avatar">
-          <span class="avatar-title">علمائے اہلسنت</span>
-        </div>
-        <span class="scholar-role">اہل سنت و جماعت</span>
-        <p class="scholar-name">مفتی نور محمد صاحب، مفتی صفدر محمود صاحب و دیگر علماءِ کرام</p>
-        <p class="scholar-desc">علمی و فکری بیانات کا مجموعہ</p>
-        <a href="ok/index.html" class="btn-3d small">بیانات سنیں <i class="fas fa-arrow-left"></i></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="about-section">
+  <!-- ===== 2. بنیادی موضوعات و زمرہ جات (Categories Section) ===== -->
+  <section id="categories" aria-labelledby="categories-heading">
+    <div class="container">
       <div class="section-title">
-        <h2>ہمارے بارے میں</h2>
+        <h2 id="categories-heading">موضوعات و زمرہ جات</h2>
+        <p>مطلوبہ موضوع کا انتخاب کر کے متعلقہ مستند ویڈیو حوالہ جات ملاحظہ فرمائیں</p>
       </div>
-      <p>فکر حق - علماء حق اہلسنت کے بیانات کا مرکز۔ ہماری کاوش ہے کہ اہلسنت و جماعت کے علماء کرام کے علمی و دینی بیانات کو ایک پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔</p>
-      <div class="stats">
-        <div class="stat-box">
-          <div class="stat-num">5000+</div>
-          <div class="stat-label">بیانات</div>
+
+      <div class="categories-grid">
+        <!-- زمرہ 1: تمام ویڈیو حوالہ جات -->
+        <a href="./all.html" class="new-tag" aria-label="تمام ویڈیو حوالہ جات">
+          <article class="cat-card">
+            <div class="cat-icon">
+              <i class="fas fa-film" aria-hidden="true"></i>
+            </div>
+            <h3>تمام ویڈیو حوالہ جات</h3>
+            <p>مکمل ویڈیو ذخیرہ یکجا فہرست اور فوری تلاش کی سہولت کے ساتھ</p>
+          </article>
+        </a>
+
+        <!-- زمرہ 2: تحریک لبیک پاکستان -->
+        <a href="tlp.html" style="text-decoration: none; color: inherit;">
+          <article class="cat-card">
+            <div class="cat-icon">
+              <i class="fas fa-bullhorn" aria-hidden="true"></i>
+            </div>
+            <h3>تحریک لبیک پاکستان</h3>
+            <p>تحریک لبیک پاکستان کے افکار، بیانات اور اقدامات کا علمی و شرعی جائزہ</p>
+          </article>
+        </a>
+
+        <!-- زمرہ 3: پولیو ویکسینیشن -->
+        <a href="pol.html" style="text-decoration: none; color: inherit;">
+          <article class="cat-card">
+            <div class="cat-icon">
+              <i class="fas fa-syringe" aria-hidden="true"></i>
+            </div>
+            <h3>پولیو ویکسینیشن</h3>
+            <p>پولیو کے قطروں اور ویکسینیشن سے متعلق شرعی و تحقیقی رہنمائی</p>
+          </article>
+        </a>
+
+        <!-- زمرہ 4: انگریزی تعلیم -->
+        <a href="eng.html" style="text-decoration: none; color: inherit;">
+          <article class="cat-card">
+            <div class="cat-icon">
+              <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            </div>
+            <h3>انگریزی تعلیم</h3>
+            <p>جدید عصری و انگریزی نظامِ تعلیم کے اثرات اور اکابر کا مؤقف</p>
+          </article>
+        </a>
+
+        <!-- زمرہ 5: جمہوریت -->
+        <a href="dem.html" style="text-decoration: none; color: inherit;">
+          <article class="cat-card">
+            <div class="cat-icon">
+              <i class="fas fa-landmark" aria-hidden="true"></i>
+            </div>
+            <h3>جمہوریت</h3>
+            <p>مغربی جمہوری نظام اور اسلامی نظامِ سیاست پر مدلل ویڈیو حوالہ جات</p>
+          </article>
+        </a>
+
+        <!-- زمرہ 6: ذرائع ابلاغ -->
+        <a href="tv.html" style="text-decoration: none; color: inherit;">
+          <article class="cat-card">
+            <div class="cat-icon">
+              <i class="fas fa-tv" aria-hidden="true"></i>
+            </div>
+            <h3>ذرائع ابلاغ</h3>
+            <p>ٹی وی، سوشل میڈیا اور جدید ذرائع ابلاغ کے شرعی حدود و ضوابط</p>
+          </article>
+        </a>
+
+        <!-- زمرہ 7: دعوت اسلامی -->
+        <a href="dei.html" style="text-decoration: none; color: inherit;">
+          <article class="cat-card">
+            <div class="cat-icon">
+              <i class="fas fa-mosque" aria-hidden="true"></i>
+            </div>
+            <h3>دعوت اسلامی</h3>
+            <p>دعوت اسلامی کے نظریات و معمولات کا علمی و تحقیقی تجزیہ</p>
+          </article>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. موجودہ دور کے فتنے (Scholars / Fitne Section) ===== -->
+  <section id="fitne" aria-labelledby="fitne-heading">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="fitne-heading">موجودہ دور کے فتنے</h2>
+        <p>جدید فکری و مذہبی فتنوں کا مستند علمی تعاقب اور مدلل ویڈیو جوابات</p>
+      </div>
+
+      <div class="scholars-grid">
+        <!-- کارڈ 1: مرزا جہلمی -->
+        <article class="scholar-card" id="mirza-jhelmi">
+          <div class="scholar-avatar">
+            <span class="avatar-title">مرزا جہلمی</span>
+          </div>
+          <span class="scholar-role">علمی تعاقب و رد</span>
+          <div class="scholar-name">انجینئر محمد علی مرزا کے اعتراضات کے جوابات</div>
+          <p class="scholar-desc">
+            صحابہ کرام رضوان اللہ علیہم اجمعین، ائمہ مجتہدین اور اجماعی مسائل پر کیے جانے والے اعتراضات کے مدلل علمی جوابات۔
+          </p>
+          <a href="./all.html#mirza-jhelmi" class="btn-3d small">
+            <i class="fas fa-video" aria-hidden="true"></i>
+            <span>ویڈیو حوالہ جات دیکھیں</span>
+          </a>
+        </article>
+
+        <!-- کارڈ 2: ذاکر نائیک -->
+        <article class="scholar-card" id="zakir-naik">
+          <div class="scholar-avatar">
+            <span class="avatar-title">ذاکر نائیک</span>
+          </div>
+          <span class="scholar-role">فکری و فقہی جائزہ</span>
+          <div class="scholar-name">ڈاکٹر ذاکر نائیک کے متنازعہ افکار کا تجزیہ</div>
+          <p class="scholar-desc">
+            تقلید، فقہی مسائل اور جمہور اہلِ سنت کے مسلمات سے انحراف پر مبنی بیانات کی مستند علمی وضاحت۔
+          </p>
+          <a href="./all.html#zakir-naik" class="btn-3d small">
+            <i class="fas fa-video" aria-hidden="true"></i>
+            <span>ویڈیو حوالہ جات دیکھیں</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. منتخب و تازہ ترین ویڈیو حوالہ جات (Featured Bayans List) ===== -->
+  <section id="featured-videos" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="featured-heading">منتخب ویڈیو حوالہ جات</h2>
+        <p>اہم ترین موضوعات پر چنیدہ اور کثرت سے دیکھے جانے والے تحقیقی کلپس</p>
+      </div>
+
+      <div class="bayan-list">
+        <!-- آئٹم 1 -->
+        <article class="bayan-item">
+          <div class="bayan-icon">
+            <i class="fas fa-video" aria-hidden="true"></i>
+          </div>
+          <div class="bayan-info">
+            <h3>موجودہ دور کے فتنوں سے بچاؤ کا شرعی طریقہ</h3>
+            <p>فکری انتشار اور سوشل میڈیا پر پھیلائے جانے والے شکوک و شبہات کے ازالے کے لیے اکابر کی نصیحتیں۔</p>
+            <div class="bayan-meta">
+              <span><i class="fas fa-folder-open" aria-hidden="true"></i> موجودہ دور کے فتنے</span>
+              <span><i class="fas fa-check-circle" aria-hidden="true"></i> مستند حوالہ</span>
+            </div>
+          </div>
+          <a href="./all.html" class="btn-3d small">
+            <i class="fas fa-play" aria-hidden="true"></i>
+            <span>ملاحظہ کریں</span>
+          </a>
+        </article>
+
+        <!-- آئٹم 2 -->
+        <article class="bayan-item">
+          <div class="bayan-icon">
+            <i class="fas fa-landmark" aria-hidden="true"></i>
+          </div>
+          <div class="bayan-info">
+            <h3>جمہوریت اور اسلامی نظامِ حکومت کا بنیادی فرق</h3>
+            <p>مغربی جمہوری اصولوں اور اسلامی شورائی نظام کے درمیان پائے جانے والے جوہری فرق کی علمی تشریح۔</p>
+            <div class="bayan-meta">
+              <span><i class="fas fa-folder-open" aria-hidden="true"></i> جمہوریت</span>
+              <span><i class="fas fa-check-circle" aria-hidden="true"></i> تحقیقی کلپ</span>
+            </div>
+          </div>
+          <a href="dem.html" class="btn-3d small">
+            <i class="fas fa-play" aria-hidden="true"></i>
+            <span>ملاحظہ کریں</span>
+          </a>
+        </article>
+
+        <!-- آئٹم 3 -->
+        <article class="bayan-item">
+          <div class="bayan-icon">
+            <i class="fas fa-tv" aria-hidden="true"></i>
+          </div>
+          <div class="bayan-info">
+            <h3>ذرائع ابلاغ اور دینی اقدار کا تحفظ</h3>
+            <p>ٹیلی ویژن اور ڈیجیٹل میڈیا کے منفی اثرات اور دینی دعوت کے صحیح منہج پر اہم گفتگو۔</p>
+            <div class="bayan-meta">
+              <span><i class="fas fa-folder-open" aria-hidden="true"></i> ذرائع ابلاغ</span>
+              <span><i class="fas fa-check-circle" aria-hidden="true"></i> علمی بیان</span>
+            </div>
+          </div>
+          <a href="tv.html" class="btn-3d small">
+            <i class="fas fa-play" aria-hidden="true"></i>
+            <span>ملاحظہ کریں</span>
+          </a>
+        </article>
+      </div>
+
+      <div style="text-align: center; margin-top: 45px;">
+        <a href="./all.html" class="btn-3d">
+          <i class="fas fa-list-ul" aria-hidden="true"></i>
+          <span>مکمل ویڈیو فہرست کھولیں</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. فوری رسائی و تعارف (Quick Access & About Section) ===== -->
+  <section id="about-videos" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-section">
+        <div class="section-title" style="margin-bottom: 30px;">
+          <h2 id="about-heading">مقصدِ ترتیب و فوری رسائی</h2>
         </div>
-        <div class="stat-box">
-          <div class="stat-num">50+</div>
-          <div class="stat-label">علماء کرام</div>
+        <p>
+          <strong>فکرِ حق ویڈیو حوالہ جات</strong> کا بنیادی مقصد قارئین و ناظرین کو طویل بیانات میں سے مطلوبہ موضوع کے عین مطابق مختصر، جامع اور مستند ویڈیو حوالہ جات فراہم کرنا ہے، تاکہ حقائق کی تحقیق اور علمی رہنمائی بآسانی میسر آ سکے۔
+        </p>
+
+        <div class="category-buttons-grid">
+          <a href="tlp.html" class="btn-3d outline small"><i class="fas fa-bullhorn" aria-hidden="true"></i> تحریک لبیک پاکستان</a>
+          <a href="pol.html" class="btn-3d outline small"><i class="fas fa-syringe" aria-hidden="true"></i> پولیو ویکسینیشن</a>
+          <a href="eng.html" class="btn-3d outline small"><i class="fas fa-graduation-cap" aria-hidden="true"></i> انگریزی تعلیم</a>
+          <a href="dem.html" class="btn-3d outline small"><i class="fas fa-landmark" aria-hidden="true"></i> جمہوریت</a>
+          <a href="tv.html" class="btn-3d outline small"><i class="fas fa-tv" aria-hidden="true"></i> ذرائع ابلاغ</a>
+          <a href="dei.html" class="btn-3d outline small"><i class="fas fa-mosque" aria-hidden="true"></i> دعوت اسلامی</a>
         </div>
-        <div class="stat-box">
-          <div class="stat-num">5</div>
-          <div class="stat-label">زمرہ جات</div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-num">9+</div>
+            <div class="stat-label">اہم علمی موضوعات</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">مستند ویڈیو حوالہ جات</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">فوری</div>
+            <div class="stat-label">موضوع وار درجہ بندی</div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
     <div class="fh-footer-inner" id="fhpage-footer-inner-box">
@@ -444,9 +567,9 @@
     </div>
 </footer>
 
-<script type="module" src="counter.js"></script>
-
-<!-- آپ کی اپنی JS فائل -->
-<script src="custom.js"></script>
+  <script src="../header-nav.js"></script>
+  <script type="module" src="../counter.js"></script>
+  <script src="../custom.js"></script>
+  
 </body>
 </html>
