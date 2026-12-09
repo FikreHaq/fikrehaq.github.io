@@ -48,58 +48,188 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="nav-container">
-    <div class="logo">
-      <div class="logo-icon"><i class="fas fa-mosque"></i></div>
-      <span>فکر حق</span>
+<!-- NAVBAR: ویڈیو حوالہ جات -->
+<header class="navbar" id="top">
+  <nav class="nav-container" aria-label="ویڈیو حوالہ جات نیویگیشن">
+    <!-- لوگو اور ٹائٹل -->
+    <div class="logo" aria-label="ویڈیو حوالہ جات صفحہ اول">
+      <a href="../index.html">
+        <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="46" height="46" loading="eager">
+      </a>
+      <a href="./index.html">
+        <span class="logo-text">ویڈیو حوالہ جات</span>
+      </a>
     </div>
-    
-    <!-- Desktop Links -->
-    <ul class="nav-links">
-      <li><a href="#home">صفحہ اول</a></li>
-      <li><a href="#categories">زمرہ جات</a></li>
-      <li><a href="#scholars">علماء کرام</a></li>
-      <li><a href="#latest">تازہ ترین</a></li>
-      <li><a href="#about">تعارف</a></li>
-      <li><a href="#contact">رابطہ</a></li>
-    </ul>
-    <a href="#scholars" class="btn-3d small">بیانات سنیں <i class="fas fa-headphones"></i></a>
-    
-    <!-- Mobile Menu Button -->
-    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">
-      <i class="fas fa-bars"></i>
-    </button>
-  </div>
-</nav>
 
-<!-- MOBILE SIDEBAR -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="mobile-sidebar" id="mobileSidebar">
-  <div class="sidebar-header">
-    <div class="logo" style="font-size: 1.3rem;">
-      <div class="logo-icon" style="width: 40px; height: 40px; font-size: 1.1rem;"><i class="fas fa-mosque"></i></div>
-      <span>فکر حق</span>
+    <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
+    <ul class="nav-links" role="menubar" id="desktopNavLinks">
+      <li class="nav-item" role="none" data-priority="1">
+        <a href="./index.html" class="nav-link active" role="menuitem"><i class="fas fa-video" aria-hidden="true"></i> ویڈیو صفحہ اول</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="2">
+        <a href="./all.html" class="nav-link" role="menuitem"><i class="fas fa-film" aria-hidden="true"></i> تمام ویڈیو حوالہ جات</a>
+      </li>
+
+      <li class="nav-item has-dropdown" role="none" data-priority="3">
+        <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>موضوعات و زمرہ جات</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-label="ویڈیو حوالہ جات کے زمرہ جات">
+          <li class="dropdown-item" role="none">
+            <a href="./all.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-film" aria-hidden="true"></i> تمام ویڈیو حوالہ جات</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="tlp.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-bullhorn" aria-hidden="true"></i> تحریک لبیک پاکستان</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="pol.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-syringe" aria-hidden="true"></i> پولیو ویکسینیشن</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="eng.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> انگریزی تعلیم</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="dem.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-landmark" aria-hidden="true"></i> جمہوریت</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="tv.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-tv" aria-hidden="true"></i> ذرائع ابلاغ</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="dei.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-mosque" aria-hidden="true"></i> دعوت اسلامی</span>
+            </a>
+          </li>
+          <li class="dropdown-divider" role="separator"></li>
+          <li class="dropdown-item has-submenu" role="none">
+            <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
+              <span><i class="fas fa-shield-halved" aria-hidden="true"></i> موجودہ دور کے فتنے</span>
+              <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="submenu-list" role="menu" aria-label="موجودہ دور کے فتنے سب مینیو">
+              <li role="none"><a href="#mirza-jhelmi" class="dropdown-link" role="menuitem"><span><i class="fas fa-user-slash" aria-hidden="true"></i> مرزا جہلمی</span></a></li>
+              <li role="none"><a href="#zakir-naik" class="dropdown-link" role="menuitem"><span><i class="fas fa-microphone-slash" aria-hidden="true"></i> ذاکر نائیک</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="4">
+        <a href="tlp.html" class="nav-link" role="menuitem"><i class="fas fa-bullhorn" aria-hidden="true"></i> تحریک لبیک پاکستان</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="5">
+        <a href="pol.html" class="nav-link" role="menuitem"><i class="fas fa-syringe" aria-hidden="true"></i> پولیو ویکسینیشن</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="6">
+        <a href="eng.html" class="nav-link" role="menuitem"><i class="fas fa-graduation-cap" aria-hidden="true"></i> انگریزی تعلیم</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="7">
+        <a href="dem.html" class="nav-link" role="menuitem"><i class="fas fa-landmark" aria-hidden="true"></i> جمہوریت</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="8">
+        <a href="tv.html" class="nav-link" role="menuitem"><i class="fas fa-tv" aria-hidden="true"></i> ذرائع ابلاغ</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="9">
+        <a href="dei.html" class="nav-link" role="menuitem"><i class="fas fa-mosque" aria-hidden="true"></i> دعوت اسلامی</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="10">
+        <a href="#fitne" class="nav-link" role="menuitem"><i class="fas fa-shield-halved" aria-hidden="true"></i> موجودہ دور کے فتنے</a>
+      </li>
+
+      <li class="nav-item" role="none" data-priority="11">
+        <a href="../index.html" class="nav-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> فکرِ حق ہوم</a>
+      </li>
+    </ul>
+
+    <!-- موبائل ٹوگل بٹن -->
+    <div class="nav-actions">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+        <span class="hamburger-lines" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
     </div>
-    <button class="close-sidebar" id="closeSidebar" aria-label="Close Menu">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-  <ul class="mobile-nav-links">
-    <li><a href="#home" class="mobile-link"><i class="fas fa-home"></i> صفحہ اول</a></li>
-    <li><a href="#categories" class="mobile-link"><i class="fas fa-layer-group"></i> زمرہ جات</a></li>
-    <li><a href="#scholars" class="mobile-link"><i class="fas fa-users"></i> علماء کرام</a></li>
-    <li><a href="#latest" class="mobile-link"><i class="fas fa-headphones"></i> تازہ بیانات</a></li>
-    <li><a href="#about" class="mobile-link"><i class="fas fa-info-circle"></i> ہمارے بارے میں</a></li>
-    <li><a href="#contact" class="mobile-link"><i class="fas fa-envelope"></i> رابطہ</a></li>
-  </ul>
-  <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--pink-3); text-align: center;">
-    <a href="#scholars" class="btn-3d small" style="width: 100%; justify-content: center;">
-      بیانات سنیں <i class="fas fa-headphones"></i>
-    </a>
-  </div>
-</div>
+  </nav>
+
+  <!-- موبائل بیک ڈراپ اور ڈراپ ڈاؤن مینیو -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li>
+        <a href="./index.html" class="mobile-link active">
+          <i class="fas fa-video" aria-hidden="true"></i>
+          <span>ویڈیو صفحہ اول</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="./all.html" class="mobile-link">
+          <i class="fas fa-film" aria-hidden="true"></i>
+          <span>تمام ویڈیو حوالہ جات</span>
+        </a>
+      </li>
+
+      <li class="mobile-group is-open">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true">
+          <span><i class="fas fa-layer-group" aria-hidden="true"></i> موضوعات و زمرہ جات</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="tlp.html" class="mobile-link"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>تحریک لبیک پاکستان</span></a></li>
+            <li><a href="pol.html" class="mobile-link"><i class="fas fa-syringe" aria-hidden="true"></i><span>پولیو ویکسینیشن</span></a></li>
+            <li><a href="eng.html" class="mobile-link"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>انگریزی تعلیم</span></a></li>
+            <li><a href="dem.html" class="mobile-link"><i class="fas fa-landmark" aria-hidden="true"></i><span>جمہوریت</span></a></li>
+            <li><a href="tv.html" class="mobile-link"><i class="fas fa-tv" aria-hidden="true"></i><span>ذرائع ابلاغ</span></a></li>
+            <li><a href="dei.html" class="mobile-link"><i class="fas fa-mosque" aria-hidden="true"></i><span>دعوت اسلامی</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="mobile-group">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+          <span><i class="fas fa-shield-halved" aria-hidden="true"></i> موجودہ دور کے فتنے</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="#fitne" class="mobile-link"><i class="fas fa-list" aria-hidden="true"></i><span>تمام فتنے</span></a></li>
+            <li><a href="#mirza-jhelmi" class="mobile-link"><i class="fas fa-user-slash" aria-hidden="true"></i><span>مرزا جہلمی</span></a></li>
+            <li><a href="#zakir-naik" class="mobile-link"><i class="fas fa-microphone-slash" aria-hidden="true"></i><span>ذاکر نائیک</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li>
+        <a href="../index.html" class="mobile-link">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span>فکرِ حق ہوم</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
 
 <!-- HERO -->
 <section class="hero" id="home">
