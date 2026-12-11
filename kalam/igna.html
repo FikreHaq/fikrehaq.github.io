@@ -113,51 +113,218 @@
   </nav>
 </header>
 
-  <!-- MAIN CONTENT -->
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-content fade-up">
-        <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-        <div class="salam">
-          اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللهِ<br>
-          وَعَلٰی اٰلِکَ وَاَصْحٰبِکَ یَا حَبِیْبَ اللهِ
-        </div>
-        <div class="badge"><i class="fas fa-star" aria-hidden="true"></i> اہلسنت و جماعت</div>
-        <h1>فکر حق</h1>
-        <div class="tagline">علماء حق اہلسنت کے بیانات کا مرکز</div>
-        <p>ہماری کاوش ہے کہ اہلسنت و جماعت کے علماء کرام کے علمی و دینی بیانات کو ایک پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔</p>
-        <div class="hero-buttons">
-          <a href="#scholars" class="btn-3d"><i class="fas fa-play-circle" aria-hidden="true"></i> بیانات ملاحظہ کریں</a>
-          <a href="#about" class="btn-3d outline"><i class="fas fa-info-circle" aria-hidden="true"></i> مزید جانیں</a>
-        </div>
-      </div>
-    </section>
+    <style>
+  .fh-kalam-hero {
+    padding: 58px 20px 64px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(212, 165, 116, 0.24) 0%, transparent 62%),
+      linear-gradient(180deg, rgba(253, 249, 244, 0.82) 0%, rgba(245, 230, 211, 0.52) 100%);
+    border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+    border-radius: 26px;
+    margin-bottom: 36px;
+    box-shadow: var(--top-highlight), var(--elevated-shadow);
+  }
 
-    <!-- SCHOLARS -->
-    <section id="scholars">
-      <div class="container">
-        <div class="section-title">
-          <h2>علماء کرام</h2>
-          <p>اہلسنت کے جید علماء کرام کے بیانات</p>
-        </div>
+  .fh-kalam-hero h1 {
+    font-family: 'Amiri', serif !important;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
 
-        <div class="scholars-grid">
-          <!-- Scholar -->
-          <article class="scholar-card">
-            <div class="scholar-avatar">
-              <span class="avatar-title">امام الغیرت</span>
+  .fh-kalam-hero .fh-kalam-author {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--brown-2);
+    margin: 0;
+  }
+
+  .fh-kalam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 28px;
+    margin-bottom: 38px;
+  }
+
+  .fh-kalam-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+  }
+
+  .fh-kalam-card p {
+    margin-bottom: 20px;
+  }
+
+  .fh-kalam-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: 50px;
+    background: var(--gradient-main);
+    color: #ffffff;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 12px 24px -4px rgba(107, 68, 35, 0.32);
+    transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+  }
+
+  .fh-kalam-btn:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 18px 32px -4px rgba(107, 68, 35, 0.4);
+    color: #ffffff;
+  }
+
+  .fh-kalam-btn.zip-btn {
+    background: var(--gradient-premium);
+    color: var(--dark);
+  }
+
+  .fh-kalam-btn.zip-btn:hover {
+    color: var(--dark);
+  }
+
+  .fh-kalam-note {
+    margin-top: 16px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(245, 230, 211, 0.72) 100%);
+    border: 1px solid rgba(212, 165, 116, 0.48);
+    color: var(--brown-3);
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .fh-drive-box {
+    background: linear-gradient(165deg, #FFFFFF 0%, #FDF9F4 62%, #F8EDE0 100%);
+    border: 1px solid rgba(212, 165, 116, 0.55);
+    border-radius: 26px;
+    padding: 34px 24px;
+    box-shadow: var(--top-highlight), var(--elevated-shadow);
+  }
+
+  .fh-drive-list {
+    width: 100%;
+    height: 450px;
+    border: 1px solid rgba(212, 165, 116, 0.55);
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: inset 0 2px 8px rgba(61, 40, 23, 0.06);
+  }
+
+  @media (max-width: 600px) {
+    .fh-kalam-hero {
+      padding: 40px 16px 46px;
+      border-radius: 20px;
+    }
+
+    .fh-drive-box {
+      padding: 22px 14px;
+      border-radius: 20px;
+    }
+
+    .fh-drive-list {
+      height: 370px;
+    }
+  }
+</style>
+
+<main>
+  <section>
+    <div class="container">
+
+      <!-- صفحہ عنوان -->
+      <header class="fh-kalam-hero fade-up">
+        <div class="badge">
+          <i class="fa-solid fa-feather-pointed"></i>
+          <span>فکرِ حق</span>
+        </div>
+        <h1>سابقہ کلام و اشعار</h1>
+        <p class="fh-kalam-author">امام الغیرت مفتی محمد فضل احمد چشتی صاحب مدظلہ العالی</p>
+      </header>
+
+      <!-- ڈاؤن لوڈ اور فولڈر کارڈز -->
+      <div class="fh-kalam-grid">
+
+        <!-- کلام و اشعار کا مجموعہ -->
+        <article class="cat-card fh-kalam-card">
+          <div>
+            <div class="cat-icon">
+              <i class="fa-solid fa-folder-open"></i>
             </div>
-            <span class="scholar-role">محدث لاہوری</span>
-            <h3 class="scholar-name">مفکر اسلام حضرت علامہ مولانا مفتی فضل احمد چشتی صاحب مدظلہ العالی</h3>
-            <p class="scholar-desc">علمی و دینی بیانات کا مجموعہ</p>
-            <a href="igsk.html" class="btn-3d">ملاحظہ کیجیے <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
-          </article>
-        </div>
+            <h3>کلام و اشعار کا مجموعہ</h3>
+            <p>یہاں سابقہ کلام و اشعار کی فہرست ملاحظہ فرمائیں۔ اپنی مطلوبہ فائل کھول کر ڈاؤن لوڈ کر سکتے ہیں۔</p>
+          </div>
+
+          <a class="fh-kalam-btn folder-btn" href="https://drive.google.com/drive/folders/1wY8td1XwC9EXPzb9KhgO8sS0GrW5j1lJ" target="_blank" rel="noopener">
+            <i class="fa-brands fa-google-drive"></i>
+            <span>کلام و اشعار کا فولڈر کھولیں</span>
+          </a>
+        </article>
+
+        <!-- مکمل اشعار کی ZIP فائل -->
+        <article class="cat-card fh-kalam-card">
+          <div>
+            <div class="cat-icon">
+              <i class="fa-solid fa-file-zipper"></i>
+            </div>
+            <h3>مکمل اشعار کی ZIP فائل</h3>
+            <p>اگر آپ تمام اشعار ایک ہی فائل میں ڈاؤن لوڈ کرنا چاہتے ہیں تو نیچے دیے گئے بٹن کو دبائیں۔</p>
+          </div>
+
+          <div>
+            <a class="fh-kalam-btn zip-btn" href="https://drive.google.com/uc?export=download&id=1fc5M50_-JqRpIpLsPWAY4V5tYOetko5H" target="_blank" rel="noopener">
+              <i class="fa-solid fa-download"></i>
+              <span>مکمل اشعار کی ZIP فائل ڈاؤن لوڈ کریں</span>
+            </a>
+            <p class="fh-kalam-note">
+              ZIP فائل ڈاؤن لوڈ ہونے کے بعد اسے موبائل میں Extract کرکے اس کے اندر موجود فائلیں استعمال کی جا سکتی ہیں۔
+            </p>
+          </div>
+        </article>
+
       </div>
-    </section>
+
+      <!-- اشعار کی فہرست -->
+      <section class="fh-drive-box">
+        <div class="section-title" style="margin-bottom: 32px;">
+          <h2>اشعار کی فہرست</h2>
+        </div>
+
+        <iframe
+          class="fh-drive-list drive-list"
+          src="https://drive.google.com/embeddedfolderview?id=1wY8td1XwC9EXPzb9KhgO8sS0GrW5j1lJ#list"
+          title="کلام و اشعار کی فہرست"
+          loading="lazy">
+        </iframe>
+
+        <p class="fh-kalam-note note" style="text-align: center;">
+          اگر یہاں فہرست نظر نہ آئے تو اوپر موجود "کلام و اشعار کا فولڈر کھولیں" بٹن استعمال کریں۔
+        </p>
+      </section>
+
+    </div>
+  </section>
+
   </main>
-<h2>زیر ترتیب ہے۔۔۔</h2>
+
   <!-- FOOTER -->
   <footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
     <div class="fh-footer-inner" id="fhpage-footer-inner-box">
