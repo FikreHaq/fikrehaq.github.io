@@ -7,7 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-  <style>
+  <link rel="stylesheet" href="../search.css">
+  <link rel="stylesheet" href="../mediaplayer.css">
+<style>
     /* ===== بنیادی رنگ اور متغیرات (CSS Variables) ===== */
     :root {
       --pink-1: #F5E6D3;
@@ -121,12 +123,13 @@
     <div class="main-heading-card">
       <h1 class="main-heading">تحریک لبیک پاکستان کے متعلق حوالہ جات</h1>
       <div class="heading-divider" aria-hidden="true"></div>
-      <div class="sub-heading-box">
-        <h2 class="sub-heading">ویڈیو حوالہ جات</h2>
-      </div>
     </div>
   </header>
 
+  <main>
+      <div class="sub-heading-box">
+        <h2 class="sub-heading">ویڈیو حوالہ جات</h2>
+      </div>
 <div>
 00:00:14 | 5.48MB<br />
 <a href="https://archive.org/download/ark-islamic_202607/VID-20221115-WA0108.mp4">تحریک لبیک کے متعلق ویڈیو حوالہ نمبر 1</a><br />
@@ -281,8 +284,62 @@
 00:00:30 | 2.65MB<br />
 <a href="https://archive.org/download/ark-islamic_202607/%D9%BE%D9%88%D9%84%DB%8C%D8%B3%20%DA%A9%DB%92%20%D9%81%D8%B6%D8%A7%D9%8A%D9%94%D9%84%20.%20%D8%AE%D8%A7%D8%AF%D9%85%20%D8%B1%D8%B6%D9%88%DB%8C%20.mp4">پولیس کے فضائل . خادم رضوی</a><br />
 </div>
+  </main>
   
-  <script src="../header-nav.js"></script>
+    <!-- FOOTER -->
+  <footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
+    <div class="fh-footer-inner" id="fhpage-footer-inner-box">
+      <div class="fh-footer-brand" id="fhpage-footer-brand-box">
+        <h3 class="fh-footer-title" id="fhpage-footer-brand-title">فکر حق</h3>
+        <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
+      </div>
+
+      <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
+        <!-- 1. سیشن کے مطابق کُل زائرین -->
+        <div class="fh-stat-pill" id="fhpage-total-visits-pill">
+          <span class="fh-stat-label" id="fhpage-total-visits-label">کُل زائرین</span>
+          <strong class="fh-stat-value" id="fhpage-total-visits-count">0</strong>
+        </div>
+
+        <!-- 2. سیشن کے مطابق اس صفحے کے زائرین -->
+        <div class="fh-stat-pill" id="fhpage-page-visits-pill">
+          <span class="fh-stat-label" id="fhpage-page-visits-label">اس صفحے کے زائرین</span>
+          <strong class="fh-stat-value" id="fhpage-page-visits-count">0</strong>
+        </div>
+
+        <!-- 3. ہر اوپن/ریفریش پر بڑھنے والے کُل ملاحظات -->
+        <div class="fh-stat-pill" id="fhpage-total-views-pill">
+          <span class="fh-stat-label" id="fhpage-total-views-label">کُل ملاحظات</span>
+          <strong class="fh-stat-value" id="fhpage-total-views-count">0</strong>
+        </div>
+
+        <!-- 4. ہر اوپن/ریفریش پر بڑھنے والے اس صفحے کے ملاحظات -->
+        <div class="fh-stat-pill" id="fhpage-page-views-pill">
+          <span class="fh-stat-label" id="fhpage-page-views-label">اس صفحے کے ملاحظات</span>
+          <strong class="fh-stat-value" id="fhpage-page-views-count">0</strong>
+        </div>
+
+        <!-- 5. نیا خانہ: پوری ویب سائٹ پر براہِ راست موجود افراد -->
+        <div class="fh-stat-pill fh-stat-live" id="fhpage-live-total-pill">
+          <span class="fh-stat-label" id="fhpage-live-total-label">ویب سائٹ پر آن لائن</span>
+          <strong class="fh-stat-value" id="fhpage-live-total-count">...</strong>
+        </div>
+
+        <!-- 6. نیا خانہ: اس صفحے پر براہِ راست موجود افراد -->
+        <div class="fh-stat-pill fh-stat-live" id="fhpage-live-page-pill">
+          <span class="fh-stat-label" id="fhpage-live-page-label">اس صفحے پر آن لائن زائرین</span>
+          <strong class="fh-stat-value" id="fhpage-live-page-count">...</strong>
+        </div>
+      </div>
+
+      <div class="fh-footer-bottom" id="fhpage-footer-bottom-bar">
+        <p class="fh-copyright" id="fhpage-copyright-text">
+          &copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکر حق</strong> — جملہ حقوق محفوظ ہیں۔
+        </p>
+      </div>
+    </div>
+  </footer>
+  
   <script type="module" src="../counter.js"></script>
   <script src="../search.js"></script>
   <script src="../mediaplayer.js"></script>
