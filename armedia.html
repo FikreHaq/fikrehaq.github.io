@@ -88,7 +88,7 @@
     color: var(--dark);
     resize: vertical;
     outline: none;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     box-shadow: var(--top-highlight), 0 4px 12px var(--shadow-pink);
     transition: border-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
   }
@@ -96,6 +96,50 @@
   .links-input:focus {
     border-color: var(--brown-2);
     box-shadow: var(--top-highlight), 0 0 0 3px var(--shadow-pink);
+  }
+
+  /* ایک ہی لائن میں میڈیا زمروں کی پٹی */
+  .category-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    background: var(--pink-1);
+    border: 1px solid var(--pink-2);
+    border-radius: 12px;
+    box-shadow: var(--top-highlight);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--pink-3);
+    color: var(--dark);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--top-highlight);
+    transition: background-color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+  }
+
+  .cat-chip:hover {
+    border-color: var(--brown-2);
+    background: var(--cream);
+  }
+
+  .cat-chip input[type="checkbox"] {
+    accent-color: var(--brown-3);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
   }
 
   button {
@@ -184,6 +228,14 @@
     placeholder="ہر لائن میں ایک Archive.org لنک یا آئی ڈی درج کریں...&#10;مثال:&#10;https://archive.org/details/item-one&#10;https://archive.org/download/item-one/file.mp3&#10;item-two"
   ></textarea>
 
+  <div class="category-bar" role="group" aria-label="میڈیا زمرے">
+    <label class="cat-chip"><input type="checkbox" class="media-cat" value="audio" checked> آڈیو</label>
+    <label class="cat-chip"><input type="checkbox" class="media-cat" value="pdf" checked> پی ڈی ایف</label>
+    <label class="cat-chip"><input type="checkbox" class="media-cat" value="video" checked> ویڈیو</label>
+    <label class="cat-chip"><input type="checkbox" class="media-cat" value="image" checked> تصاویر</label>
+    <label class="cat-chip"><input type="checkbox" class="media-cat" value="other" checked> دیگر</label>
+  </div>
+
   <button type="button" id="generateBtn" onclick="extractFromMultipleLinks()">
     تمام لنکس سے فہرست بنائیں
   </button>
@@ -207,7 +259,7 @@
   (function enableLongPressSelect() {
     let pressTimer = null;
     document.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('textarea, input, button')) return;
+      if (e.target.closest('textarea, input, button, label')) return;
       clearTimeout(pressTimer);
       pressTimer = setTimeout(() => {
         document.body.style.userSelect = 'text';
@@ -244,46 +296,46 @@
   const AUDIO_EXTS = new Set(['mp3', 'wav', 'flac', 'ogg', 'oga', 'm4a', 'aac', 'wma', 'opus', 'aiff']);
   const VIDEO_EXTS = new Set(['mp4', 'mkv', 'avi', 'mov', 'wmv', 'flv', 'webm', 'm4v', 'mpg', 'mpeg', '3gp']);
   const PDF_EXTS = new Set(['pdf']);
-  const DOC_EXTS = new Set(['epub', 'mobi', 'djvu', 'doc', 'docx', 'txt', 'rtf', 'ppt', 'pptx', 'xls', 'xlsx', 'csv']);
   const IMAGE_EXTS = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'tiff', 'tif', 'svg']);
-  const ARCHIVE_EXTS = new Set(['zip', 'rar', '7z', 'tar', 'gz', 'cbz', 'cbr']);
+  const OTHER_MEDIA_EXTS = new Set([
+    'epub', 'mobi', 'djvu', 'doc', 'docx', 'txt', 'rtf', 'ppt', 'pptx', 'xls', 'xlsx', 'csv',
+    'zip', 'rar', '7z', 'tar', 'gz', 'cbz', 'cbr'
+  ]);
 
   const MEDIA_EXTENSIONS = new Set([
     ...PDF_EXTS,
-    ...DOC_EXTS,
     ...AUDIO_EXTS,
     ...VIDEO_EXTS,
     ...IMAGE_EXTS,
-    ...ARCHIVE_EXTS
+    ...OTHER_MEDIA_EXTS
   ]);
 
-  // میڈیا ٹائپ کی ترتیب (پہلے میڈیا ٹائپ، پھر ہر ٹائپ کے اندر حروفِ تہجی)
+  // پہلے میڈیا ٹائپ، پھر ہر ٹائپ کے اندر حروفِ تہجی
   const MEDIA_TYPE_PRIORITY = {
-    'pdf': 1,
-    'audio': 2,
+    'audio': 1,
+    'pdf': 2,
     'video': 3,
     'image': 4,
-    'document': 5,
-    'archive': 6,
-    'other': 7
+    'other': 5
   };
 
+  function getSelectedCategories() {
+    const checked = [...document.querySelectorAll('.media-cat:checked')].map(el => el.value);
+    return new Set(checked);
+  }
+
   function getMediaTypeKey(ext) {
-    if (PDF_EXTS.has(ext)) return 'pdf';
     if (AUDIO_EXTS.has(ext)) return 'audio';
+    if (PDF_EXTS.has(ext)) return 'pdf';
     if (VIDEO_EXTS.has(ext)) return 'video';
     if (IMAGE_EXTS.has(ext)) return 'image';
-    if (DOC_EXTS.has(ext)) return 'document';
-    if (ARCHIVE_EXTS.has(ext)) return 'archive';
     return 'other';
   }
 
-  // ہر قسم کے Archive.org لنک یا آئی ڈی سے آئی ڈی نکالنا
   function extractIdentifierFromLine(line) {
     let cleaned = (line || '').trim();
     if (!cleaned) return '';
 
-    // اگر مکمل یا جزوی URL ہے
     try {
       const normalizedUrl = /^https?:\/\//i.test(cleaned)
         ? cleaned
@@ -294,13 +346,11 @@
         const host = parsed.hostname.toLowerCase();
         const segments = parsed.pathname.split('/').filter(Boolean);
 
-        // مثلاً item-id.archive.org/...
         const subMatch = host.match(/^([a-z0-9-]+)\.archive\.org$/i);
         if (subMatch && subMatch[1] && !['www', 'web', 'search', 'help', 'blog', 'donate', 'iiif'].includes(subMatch[1].toLowerCase())) {
           return decodeURIComponent(subMatch[1]).trim();
         }
 
-        // عام پاتھ پیٹرنز: /details/ID, /download/ID/..., /metadata/ID, /compress/ID, /stream/ID, /embed/ID, /serve/ID
         const knownRoutes = new Set(['details', 'download', 'metadata', 'compress', 'stream', 'embed', 'serve', 'wiki']);
         for (let i = 0; i < segments.length; i++) {
           const segLower = segments[i].toLowerCase();
@@ -309,26 +359,22 @@
           }
         }
 
-        // اگر روٹ پر ہی /ID موجود ہو
         if (segments.length >= 1 && !knownRoutes.has(segments[0].toLowerCase())) {
           return decodeURIComponent(segments[0]).trim();
         }
       }
     } catch (_) {}
 
-    // ریگولر ایکسپریشن فال بیک کسی بھی archive.org لنک کے لیے
     const regexMatch = cleaned.match(/archive\.org\/(?:details|download|metadata|compress|stream|embed|serve)\/([^/?#]+)/i);
     if (regexMatch && regexMatch[1]) {
       return decodeURIComponent(regexMatch[1]).trim();
     }
 
-    // اگر صرف آئی ڈی یا id/path لکھا گیا ہو
     cleaned = cleaned.split(/[?#]/)[0].replace(/^\/+|\/+$/g, '');
     if (!cleaned) return '';
     return decodeURIComponent(cleaned.split('/')[0]).trim();
   }
 
-  // متعدد لنکس سے صرف منفرد آئی ڈیز نکالنا؛ ایک ہی آئی ڈی کے بقیہ لنکس اسکپ کرنا
   function parseUniqueIdentifiers(rawText) {
     const lines = (rawText || '')
       .split(/\r?\n/)
@@ -512,12 +558,14 @@
     return `https://archive.org/download/${encodeURIComponent(identifier)}/${encodedPath}`;
   }
 
-  function isOriginalMedia(file) {
+  function isOriginalMedia(file, selectedCats) {
     if (!file || file.source !== "original" || !file.name) return false;
     const name = file.name.trim();
     if (SKIP_SYSTEM_FILES.some(pattern => pattern.test(name))) return false;
     const ext = getExtension(name);
-    return MEDIA_EXTENSIONS.has(ext);
+    if (!MEDIA_EXTENSIONS.has(ext)) return false;
+    const catKey = getMediaTypeKey(ext);
+    return selectedCats.has(catKey);
   }
 
   function prepareRawTitle(rawName) {
@@ -593,6 +641,12 @@
     const copyBtn = document.getElementById('copyBtn');
     const generateBtn = document.getElementById('generateBtn');
 
+    const selectedCats = getSelectedCategories();
+    if (selectedCats.size === 0) {
+      statusEl.textContent = "براہ کرم کم از کم ایک میڈیا زمرہ سلیکٹ کریں۔";
+      return;
+    }
+
     const { uniqueIds, skippedDuplicates } = parseUniqueIdentifiers(rawLinks);
     if (uniqueIds.length === 0) {
       statusEl.textContent = "براہ کرم کم از کم ایک درست آرکائیو لنک یا آئی ڈی درج کریں۔";
@@ -624,7 +678,7 @@
             continue;
           }
 
-          const matched = data.files.filter(isOriginalMedia);
+          const matched = data.files.filter(file => isOriginalMedia(file, selectedCats));
           for (const file of matched) {
             collectedFiles.push({
               identifier,
@@ -638,7 +692,7 @@
       }
 
       if (collectedFiles.length === 0) {
-        statusEl.textContent = "درج شدہ لنکس سے کوئی اوریجنل میڈیا فائل نہیں ملی۔";
+        statusEl.textContent = "منتخب زمروں کے مطابق کوئی اوریجنل میڈیا فائل نہیں ملی۔";
         return;
       }
 
@@ -673,7 +727,7 @@
         });
       }
 
-      // پہلے میڈیا ٹائپ کے مطابق ترتیب، پھر ہر میڈیا ٹائپ کے اندر اردو عنوان سے حروفِ تہجی کی ترتیب
+      // پہلے میڈیا ٹائپ کے مطابق ترتیب، پھر ہر ٹائپ کے اندر اردو عنوان سے حروفِ تہجی کی ترتیب
       items.sort((a, b) => {
         if (a.typeRank !== b.typeRank) {
           return a.typeRank - b.typeRank;
