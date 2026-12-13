@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دعوتِ اسلامی کا علمی و تحقیقی جائزہ | فکرِ حق</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* ===== بنیادی رنگ اور متغیرات (CSS Variables) ===== */
+    :root {
+      --pink-1: #F5E6D3;
+      --pink-2: #E8C9B0;
+      --pink-3: #D4A574;
+      --brown-1: #B8866B;
+      --brown-2: #8B5E3C;
+      --brown-3: #6B4423;
+      --gold: #C9A88A;
+      --cream: #FBF4EC;
+      --dark: #3D2817;
+      --shadow-pink: rgba(184, 134, 107, 0.24);
+      --shadow-brown: rgba(107, 68, 35, 0.32);
+      --gradient-main: linear-gradient(135deg, #D4A574 0%, #B8866B 50%, #8B5E3C 100%);
+      --gradient-soft: linear-gradient(135deg, #F5E6D3 0%, #E8C9B0 100%);
+      --gradient-premium: linear-gradient(135deg, #C9A88A 0%, #D4A574 50%, #B8866B 100%);
+
+      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --elevated-shadow:
+        0 14px 32px -4px rgba(61, 40, 23, 0.11),
+        0 6px 14px -2px rgba(139, 94, 60, 0.08);
+      --elevated-hover:
+        0 24px 48px -6px rgba(61, 40, 23, 0.18),
+        0 10px 22px -4px rgba(139, 94, 60, 0.14);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--cream);
+      color: var(--dark);
+      font-family: 'Noto Nastaliq Urdu', serif;
+      line-height: 2;
+    }
+
+    /* ===== ہیڈر سیکشن ===== */
+    header {
+      background: var(--gradient-main);
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 15px;
+      border-bottom: 4px solid var(--pink-2);
+      box-shadow: var(--elevated-shadow);
+    }
+
+    header h1 {
+      font-size: 25px;
+      line-height: 1.9;
+      margin: 0 0 8px;
+      text-shadow: 0 2px 6px rgba(61, 40, 23, 0.25);
+    }
+
+    header p {
+      font-size: 15px;
+      line-height: 2;
+      margin: 0;
+      color: var(--pink-1);
+    }
+
+    /* ===== مرکزی ڈھانچہ ===== */
+    .container {
+      width: 94%;
+      max-width: 920px;
+      margin: 24px auto;
+    }
+
+    .intro,
+    .audio-section {
+      background: #ffffff;
+      border: 1px solid var(--pink-2);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--top-highlight), var(--elevated-shadow);
+      transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+    }
+
+    h2 {
+      color: var(--brown-3);
+      font-size: 20px;
+      text-align: center;
+      margin: 0 0 12px;
+    }
+
+    .intro p {
+      text-align: center;
+      font-size: 15px;
+      line-height: 2.1;
+      margin: 6px 0;
+      color: var(--dark);
+    }
+
+    /* ===== سرچ باکس ===== */
+    .search-box {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      margin: 16px 0;
+      border: 1.5px solid var(--pink-3);
+      border-radius: 12px;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      text-align: right;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .search-box::placeholder {
+      color: var(--brown-1);
+    }
+
+    .search-box:focus {
+      border-color: var(--brown-2);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px var(--shadow-pink);
+    }
+
+    /* ===== آڈیو کارڈز اور فہرست ===== */
+    .audio-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .audio-item {
+      background: var(--gradient-soft);
+      border: 1px solid var(--pink-3);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      box-shadow: var(--top-highlight), 0 6px 16px var(--shadow-pink);
+      transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+    }
+
+    .audio-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--top-highlight), var(--elevated-hover);
+    }
+
+    .audio-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 2;
+      color: var(--brown-3);
+      overflow-wrap: anywhere;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 8px;
+      accent-color: var(--brown-2);
+    }
+
+    /* ===== بٹنز ===== */
+    .download-button {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--gradient-main);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      line-height: 2;
+      box-shadow: 0 4px 12px var(--shadow-brown);
+      transition: transform 0.25s var(--ease-smooth), filter 0.25s var(--ease-smooth);
+    }
+
+    .download-button:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .status {
+      text-align: center;
+      color: var(--brown-2);
+      font-size: 14.5px;
+      line-height: 2;
+      padding: 14px 6px;
+    }
+
+    .archive-button,
+    .back-button {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin: 16px auto;
+      max-width: 440px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 2;
+      transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+    }
+
+    .archive-button {
+      background: var(--gradient-main);
+      color: #ffffff;
+      box-shadow: 0 6px 18px var(--shadow-brown);
+    }
+
+    .archive-button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--elevated-hover);
+    }
+
+    .back-button {
+      color: var(--brown-3);
+      background: var(--gradient-soft);
+      border: 1px solid var(--pink-3);
+      box-shadow: var(--top-highlight), 0 4px 12px var(--shadow-pink);
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      background: var(--pink-1);
+    }
+
+    /* ===== فوٹر ===== */
+    footer {
+      text-align: center;
+      color: var(--brown-2);
+      font-size: 13.5px;
+      padding: 20px 10px;
+      border-top: 1px solid var(--pink-2);
+      background: var(--pink-1);
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 21px;
+      }
+      .audio-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>دعوتِ اسلامی کا علمی و تحقیقی جائزہ</h1>
+    <p>اعلیٰ حضرت و تاج الشریعہ کے افکار کی روشنی میں</p>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>علمی و تحقیقی بیانات</h2>
+      <p>اس حصے میں دعوتِ اسلامی اور مدنی چینل سے متعلق علمی و تحقیقی بیانات کی آڈیو فائلیں فراہم کی گئی ہیں۔</p>
+      <a class="archive-button" href="https://archive.org/details/fikre-islam." target="_blank" rel="noopener">
+        مکمل مجموعہ آرکائیو پر ملاحظہ کریں
+      </a>
+    </section>
+
+    <section class="audio-section">
+      <h2>آڈیو بیانات کی فہرست</h2>
+05.27MB | 00:11:31<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%DB%8C%DA%BA%20%D8%B1%DA%A9%D8%A7%D9%88%D9%B9%20%D8%AA%DB%8C%D9%86%20%D8%B7%D8%A8%D9%82%D9%88%DA%BA%20%DA%A9%DB%8C%20%D9%88%D8%B6%D8%A7%D8%AD%D8%AA%20%D8%B3%DB%8C%D8%A7%D8%B3%DB%8C%20%D8%BA%DB%8C%D8%B1%20%D9%85%D8%B2%DB%81%D8%A8%DB%8C%20%D8%8C%20%D9%85%D8%B2%DB%81%D8%A8%DB%8C%20%D8%BA%DB%8C%D8%B1%20%D8%B3%DB%8C%D8%A7%D8%B3%DB%8C%20%D8%8C%20%D9%85%D8%B2%DB%81%D8%A8%DB%8C%20%D8%B3%DB%8C%D8%A7%D8%B3%DB%8C%20%D8%AC%D9%85%DB%81%D9%88%D8%B1%DB%8C%20.mp3" target="_blank">اسلامی نظام میں رکاوٹ تین طبقوں کی وضاحت سیاسی غیر مزہبی ، مزہبی غیر سیاسی ، مزہبی سیاسی جمہوری</a><br>
+01.33MB | 00:05:45<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%D9%84%DB%8C%D8%A7%D8%B3%20%D9%82%D8%A7%D8%AF%D8%B1%DB%8C%20%D9%BE%D8%B1%20%DA%AF%D9%81%D8%AA%DA%AF%D9%88.mp3" target="_blank">الیاس قادری پر گفتگو</a><br>
+00.09MB | 00:00:23<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%D9%84%DB%8C%D8%A7%D8%B3%20%D9%82%D8%A7%D8%AF%D8%B1%DB%8C%20%DA%A9%D9%88%20%D8%B7%D9%88%D8%A7%D9%81.mp3" target="_blank">الیاس قادری کو طواف</a><br>
+01.92MB | 00:05:36<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%D9%84%DB%8C%D8%A7%D8%B3%20%D9%82%D8%A7%D8%AF%D8%B1%DB%8C%20%DA%A9%DB%8C%20%DA%AF%D8%B3%D8%AA%D8%A7%D8%AE%DB%8C.mp3" target="_blank">الیاس قادری کی گستاخی</a><br>
+01.00MB | 00:02:11<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%D9%84%DB%8C%D8%A7%D8%B3%20%D9%82%D8%A7%D8%AF%D8%B1%DB%8C%20%DA%A9%DB%92%20%D8%A8%D8%A7%D8%B1%DB%92.mp3" target="_blank">الیاس قادری کے بارے</a><br>
+03.52MB | 00:15:11<br>
+<a href="https://archive.org/download/fikre-islam./(001)%20%D8%A7%D9%84%DB%8C%D8%A7%D8%B3%20%D9%82%D8%A7%D8%AF%D8%B1%DB%8C%20%DA%A9%DB%92%20%D8%A8%D8%A7%D8%B1%DB%92%20%D9%85%DB%8C%DA%BA.mp3" target="_blank">الیاس قادری کے بارے میں</a><br>
+07.13MB <br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%D9%84%DB%8C%D8%A7%D8%B3%20%D9%82%D8%A7%D8%AF%D8%B1%DB%8C%20%D9%85%D8%B3%D9%84%D9%85%D8%A7%D9%86%20%DB%8C%D8%A7%20%DA%A9%D8%A7%D9%81%D8%B1.aac" target="_blank">الیاس قادری مسلمان یا کافر</a><br>
+07.80MB | 00:34:04<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%D9%84%D9%8A%D8%A7%D8%B3.%D8%B9%D8%B7%D8%A7%D8%B1%DB%8C%20%DA%A9%D8%A7%D8%A7%D8%B9%D9%84%DB%8C%20%D8%AD%D8%B6%D8%B1%D8%AA%20%D9%BE%D8%B1%D8%A8%DB%81%D8%AA%D8%A7%D9%86.mp3" target="_blank">الياس عطاری کااعلی حضرت پربہتان</a><br>
+01.28MB | 00:05:35<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%D9%84%D9%8A%D8%A7%D8%B3%20%D9%82%D8%A7%D8%AF%D8%B1%D9%8A%20%D9%83%D9%8A%20%D9%83%D8%B3%D8%AA%D8%A7%D8%AE%D9%8A.mp3" target="_blank">الياس قادري كي كستاخي</a><br>
+12.58MB | 00:54:47<br>
+<a href="https://archive.org/download/fikre-islam./(003)%20%D8%A7%D9%86%DA%88%DB%8C%D8%A7%20%DA%A9%D8%A7%20%D8%AE%D8%B7%DB%8C%D8%A8%20%D8%AF%DB%8C%D9%88%D8%A8%D9%86%D8%AF%DB%8C.mp3" target="_blank">انڈیا کا خطیب دیوبندی</a><br>
+01.28MB | 00:05:35<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A7%DB%8C%DA%A9%20%D8%B4%D8%B9%D8%B1%20%D9%85%DB%8C%D8%B1%DB%92%20%D9%84%DB%8C%DB%92%20%D9%BE%DA%91%DA%BE%D9%88.mp3" target="_blank">ایک شعر میرے لیے پڑھو</a><br>
+04.89MB | 00:21:09<br>
+<a href="https://archive.org/download/fikre-islam./%D8%A2%D8%AC%20%DA%A9%D9%84%20%DA%A9%DB%8C%20%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%DB%8C%20%D8%AC%D9%85%D8%A7%D8%B9%D8%AA%DB%8C%DA%BA%20%DB%8C%DB%81%D9%88%D8%AF%20%D8%AF%D9%88%D8%B3%D8%AA%DB%8C%20%D9%85%DB%8C%DA%BA%20%D8%AC%D9%85%DB%81%D9%88%D8%B1%DB%8C%D9%88%DA%BA%20%D8%B3%DB%92%20%D8%A8%DA%BE%DB%8C%20%D8%A2%DA%AF%DB%92%20%DB%81%DB%8C%DA%BA.mp3" target="_blank">آج کل کی تبلیغی جماعتیں یہود دوستی میں جمہوریوں سے بھی آگے ہیں</a><br>
+00.77MB | 00:06:34<br>
+<a href="https://archive.org/download/fikre-islam./(004)%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%A7%D9%88%D8%B1%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%20%DA%A9%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%A7%D8%AE%D8%AA%D8%B1%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%DA%BA%20%D8%B5%D8%A7%D8%AD%D8%A8.mp3" target="_blank">تصویر اور دعوت اسلامی کے متعلق اختر رضا خان صاحب</a><br>
+03.25MB | 00:28:04<br>
+<a href="https://archive.org/download/fikre-islam./(005)%20%D9%B9%DB%8C%20%D9%88%DB%8C%20%D9%88%DB%8C%DA%88%DB%8C%D9%88%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7%20%D8%A7%D8%AE%D8%AA%D8%B1%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%DA%BA%20%D8%A7%D9%86%DA%88%DB%8C%D8%A7.mp3" target="_blank">ٹی وی ویڈیو تصویر مولانا اختر رضا خان انڈیا</a><br>
+03.99MB | 00:34:50<br>
+<a href="https://archive.org/download/fikre-islam./%D9%B9%DB%8C%D9%88%DB%8C%20%D8%A2%DB%81%DB%8C%D9%86%DB%92%20%DA%A9%D8%A7%20%D8%B9%DA%A9%D8%B3%20%D9%86%DB%81%DB%8C%DA%BA%20%D9%85%D9%81%D8%AA%DB%8C%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%20%D9%82%D8%A7%D8%AF%D8%B1%DB%8C%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D8%A8%D9%85%D8%A8%DB%8C.mp3" target="_blank">ٹیوی آہینے کا عکس نہیں مفتی محمود قادری صاحب بمبی</a><br>
+03.99MB | 00:34:50<br>
+<a href="https://archive.org/download/fikre-islam./%D9%B9%DB%8C%D9%88%DB%8C%20%D8%A2%DB%81%DB%8C%D9%86%DB%92%20%DA%A9%DB%92%20%D8%AC%DB%8C%D8%B3%D8%A7%20%D9%86%DB%81%DB%8C%DA%BA.mp3" target="_blank">ٹیوی آہینے کے جیسا نہیں</a><br>
+08.80MB | 00:19:14<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AC%D8%A7%D9%85%DB%8C%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D8%A8%D8%B3%D8%AA%DB%8C%20%DA%A9%D9%BE%D8%A7%DB%81%DB%8C%20%D8%AD%D8%B5%DB%81%20%D8%AF%D9%88%D8%A6%D9%85.mp3" target="_blank">جامی صاحب بستی کپاہی حصہ دوئم</a><br>
+00.79MB | 00:01:09<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C.mp3" target="_blank">دعوت اسلامی</a><br>
+03.42MB | 00:14:56<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%A7%D8%B9%D9%84%DB%8C%20%D8%AD%D8%B6%D8%B1%D8%AA%20%DA%A9%DB%92%20%D9%85%D8%B3%D9%84%DA%A9%20%D9%BE%D8%B1%20%D9%86%DB%81%DB%8C%DA%BA%20%DB%81%DB%92%20%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%DB%8C%DB%81.mp3" target="_blank">دعوت اسلامی اعلی حضرت کے مسلک پر نہیں ہے تاج العشریہ</a><br>
+01.00MB | 00:02:11<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%A7%D9%88%D8%B1%20%D8%B3%D9%86%DB%8C%20%D8%AA%D8%AD%D8%B1%DB%8C%DA%A9%20%D8%A7%D8%B9%D9%84%DB%8C%20%D8%AD%D8%B6%D8%B1%D8%AA%20%DA%A9%DB%8C%20%D9%85%D8%A8%D9%84%D8%BA%20%D9%86%DB%81%DB%8C%DA%BA.mp3" target="_blank">دعوت اسلامی اور سنی تحریک اعلی حضرت کی مبلغ نہیں</a><br>
+04.60MB | 00:39:49<br>
+<a href="https://archive.org/download/fikre-islam./(006)%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%BE%D8%B1%20%D8%A7%D8%AE%D8%AA%D8%B1%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%DA%BA%20%DA%A9%D8%A7%20%D8%AA%D8%A8%D8%B5%D8%B1%D9%87.mp3" target="_blank">دعوت اسلامی پر اختر رضا خان کا تبصرہ</a><br>
+04.60MB | 00:39:49<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%BE%D8%B1%20%D8%A7%D8%AE%D8%AA%D8%B1%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%DA%BA%20%DA%A9%D8%A7%20%D8%AA%D8%A8%D8%B5%D8%B1%D9%87.mp3" target="_blank">دعوت اسلامی پر اختر رضا خاں کا تبصره</a><br>
+10.57MB | 01:32:00<br>
+<a href="https://archive.org/download/fikre-islam./(001)%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%BE%D8%B1%20%D8%AA%D8%A8%D8%B5%D8%B1%DB%81%20%D8%A7%D8%AE%D8%AA%D8%B1%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%DA%BA%20%D8%B5%D8%A7%D8%AD%D8%A8.mp3" target="_blank">دعوت اسلامی پر تبصرہ اختر رضا خان صاحب</a><br>
+07.71MB | 00:33:42<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%BE%D8%B1%2063%20%D8%B3%D9%88%D8%A7%D9%84.mp3" target="_blank">دعوت اسلامی پر سوال</a><br>
+00.47MB | 00:02:04<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%20%20%D8%B4%DB%81%DB%8C%D8%AF%20%DB%81%D9%88%D9%86%DB%92%20%DA%A9%D9%88%20%D8%AC%DB%8C%20%D8%AA%D9%88%20%D8%A8%DA%91%D8%A7%20%DA%A9%D8%B1%D8%AA%D8%A7%20%DB%81%DB%92%20%D9%BE%D8%B1%20%D8%B3%D8%A7%D9%84%DB%92%20%D8%AC%D8%A7%D9%86%20%D8%B3%DB%92%20%D9%85%D8%A7%D8%B1%20%D8%AF%DB%8C%D8%AA%DB%92%20%DB%81%DB%8C%D9%86.mp3" target="_blank">دعوت اسلامی شہید ہونے کو جی تو بڑا کرتا ہے پر سالے جان سے مار دیتے ہین</a><br>
+66.05MB | 04:42:18<br>
+<a href="https://archive.org/download/fikre-islam./dawat%20islami%20ka%20taruf%20_%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D8%A7%20%D8%AA%D8%B9%D8%A7%D8%B1%D9%81.m4a" target="_blank">دعوت اسلامی کا تعارف</a><br>
+06.03MB | 00:26:21<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%2B%DA%A9%D8%A7%D8%B8%D9%85%DB%8C.mp3" target="_blank">دعوت اسلامی کاظمی</a><br>
+10.57MB | 01:32:00<br>
+<a href="https://archive.org/download/fikre-islam./(007)%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D9%88%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%D9%88.mp3" target="_blank">دعوت اسلامی کو پہچانو</a><br>
+04.19MB | 00:36:15<br>
+<a href="https://archive.org/download/fikre-islam./(008)%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D9%88%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%D9%88%20%D8%A7%D9%86%D9%80%DA%88%DB%8C%D8%A7.mp3" target="_blank">دعوت اسلامی کو پہچانو انڈیا</a><br>
+04.19MB | 00:36:15<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D9%88%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%D9%88%20%D8%A7%D9%86%D9%80%DA%88%DB%8C%D8%A7.mp3" target="_blank">دعوت اسلامی کو پہچانو انـڈیا</a><br>
+04.89MB | 00:42:23<br>
+<a href="https://archive.org/download/fikre-islam./(010)%20%D8%AF%D8%B9%D9%80%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D9%88%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%D9%88%20%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7%D8%AC%D9%85%D8%A7%D9%84%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%DA%BA%20%D8%A7%D9%86%DA%88%DB%8C%D8%A7.mp3" target="_blank">دعوت اسلامی کو پہچانو مولانا جمال رضا خان انڈیا</a><br>
+02.90MB | 00:25:01<br>
+<a href="https://archive.org/download/fikre-islam./(009)%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D9%88%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%D9%88%20%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7%20%D8%B3%D8%B1%D8%A7%D8%AC%20%D8%A7%D8%B8%D9%87%D8%B1%20%D8%A7%D9%86%DA%88%DB%8C%D8%A7.mp3" target="_blank">دعوت اسلامی کو پہچانو مولانا سراج اظہر انڈیا</a><br>
+02.90MB | 00:25:01<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D9%88%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%D9%88%20%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7%20%D8%B3%D8%B1%D8%A7%D8%AC%20%D8%A7%D8%B8%D9%87%D8%B1%20%D8%A7%D9%86%DA%88%DB%8C%D8%A7.mp3" target="_blank">دعوت اسلامی کو پہچانو مولانا سراج اظهر انڈیا</a><br>
+04.89MB | 00:42:23<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%80%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D9%88%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%D9%88%20%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7%D8%AC%D9%85%D8%A7%D9%84%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%DA%BA%20%D8%A7%D9%86%DA%88%DB%8C%D8%A7.mp3" target="_blank">دعـوت اسلامی کو پہچانو مولاناجمال رضا خاں انڈیا</a><br>
+03.20MB | 00:12:50<br>
+<a href="https://archive.org/download/fikre-islam./(003)%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82.m4a" target="_blank">دعوت اسلامی کے متعلق</a><br>
+13.19MB | 01:55:14<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%B3%DB%92%20%D8%A8%DA%86%D9%88%20%D8%AF%D8%A7%D9%85%D8%A7%D8%AF%20%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%DB%8C%DB%81%20%D9%85%D9%81%D8%AA%DB%8C%20%D8%B4%D8%B9%DB%8C%D8%A8%20%D9%86%DB%8C%D8%B9%D9%85%DB%8C.mp3" target="_blank">دعوت غیر اسلامی سے بچو داماد تاج العشریہ مفتی شعیب نیعمی</a><br>
+03.92MB | 00:34:17<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%B3%DB%92%20%D9%86%D8%A7%D8%B1%D8%A7%D8%B6%20%D8%AE%D8%A7%D9%86%D8%AF%D8%A7%D9%86%20%D8%A7%D8%B9%D9%84%DB%8C%20%D8%AD%D8%B6%D8%B1%D8%AA.mp3" target="_blank">دعوت غیر اسلامی سے ناراض خاندان اعلی حضرت</a><br>
+03.64MB | 00:31:46<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%B3%DB%92%20%DB%81%D9%88%D8%B4%DB%8C%D8%A7%D8%B1.mp3" target="_blank">دعوت غیر اسلامی سے ہوشیار</a><br>
+10.71MB | 01:33:34<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D8%A7%20%D8%B8%D9%84%D9%85.mp3" target="_blank">دعوت غیر اسلامی کا ظلم</a><br>
+12.20MB | 01:46:35<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D8%A7%20%D9%81%D8%B1%DB%8C%D8%A8(%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7%20%D8%B5%D9%86%D8%A7%D8%A8%D9%84%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%D9%86%20%D8%B5%D8%A7%D8%AD%D8%A8).mp3" target="_blank">دعوت غیر اسلامی کا فریب مولانا صنابل رضا خان صاحب</a><br>
+06.68MB | 00:57:56<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D9%88%20%D9%BE%DB%81%DA%86%D8%A7%D9%86%D9%88.mp3" target="_blank">دعوت غیر اسلامی کو پہچانو</a><br>
+07.87MB | 01:08:48<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%DB%8C%20%DA%A9%DB%81%D8%A7%D9%86%DB%8C.mp3" target="_blank">دعوت غیر اسلامی کی کہانی</a><br>
+05.22MB | 00:45:38<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%DB%8C%20%D9%85%DA%A9%D8%A7%D8%B1%DB%8C%D8%A7%DA%BA.mp3" target="_blank">دعوت غیر اسلامی کی مکاریاں</a><br>
+05.33MB | 00:46:34<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%88%D8%A7%D9%84%DB%92%20%D9%85%D8%B3%D9%84%DA%A9%20%D8%A7%D8%B9%D9%84%DB%8C%20%D8%AD%D8%B6%D8%B1%D8%AA%20%DA%A9%DB%92%20%D9%85%D8%A8%D9%84%D8%BA%20%D9%86%DB%81%DB%8C%DA%BA.mp3" target="_blank">دعوت غیر اسلامی والے مسلک اعلی حضرت کے مبلغ نہیں</a><br>
+05.62MB | 00:49:09<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%88%D8%A7%D9%84%DB%92%20%D9%85%D8%B3%D9%84%D9%85%D8%A7%D9%86%D9%88%DA%BA%20%DA%A9%DB%8C%20%D9%82%D8%B1%D8%A8%D8%A7%D9%86%DB%8C%20%D8%A8%D8%B1%D8%A8%D8%A7%D8%AF%20%DA%A9%D8%B1%20%D8%B1%DB%81%DB%92%20%DB%81%DB%8C%DA%BA.mp3" target="_blank">دعوت غیر اسلامی والے مسلمانوں کی قربانی برباد کر رہے ہیں</a><br>
+04.92MB | 00:43:01<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%88%D8%A7%D9%84%DB%92%20%D9%86%D8%AC%D8%AF%DB%8C%20%DA%A9%DB%92%20%D9%BE%DB%8C%DA%86%DA%BE%DB%92%20%D9%86%D9%85%D8%A7%D8%B2%20%D9%BE%DA%91%DA%BE%D9%86%DB%92%20%DA%A9%D9%88%20%D8%AC%D8%A7%DB%81%D8%B2%20%DA%A9%DB%81%D8%AA%DB%92%20%DB%81%DB%8C%DA%BA.mp3" target="_blank">دعوت غیر اسلامی والے نجدی کے پیچھے نماز پڑھنے کو جاہز کہتے ہیں</a><br>
+06.25MB | 00:54:38<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%88%D8%A7%D9%84%DB%92%20%D9%86%DB%8C%DA%A9%DB%8C%20%DA%A9%DB%92%20%D9%86%D8%A7%D9%85%20%D9%BE%DB%81%20%D8%B4%DB%8C%D8%B7%D8%A7%D9%86%DB%8C%20%DA%A9%D8%A7%D9%85%20%DA%A9%D8%B1%20%D8%B1%DB%81%DB%92%20%DB%81%DB%8C%DA%BA.mp3" target="_blank">دعوت غیر اسلامی والے نیکی کے نام پہ شیطانی کام کر رہے ہیں</a><br>
+00.52MB | 00:04:09<br>
+<a href="https://archive.org/download/fikre-islam./(011)%20%D8%B1%D8%B6%D8%A7%20%D8%A2%DA%88%DB%8C%D9%88%20%DA%86%DB%8C%D9%86%D9%84%20%D8%A7%D9%86%DA%88%DB%8C%D8%A7.mp3" target="_blank">رضا آڈیو چینل انڈیا</a><br>
+11.16MB | 00:48:35<br>
+<a href="https://archive.org/download/fikre-islam./(002)%20%D8%B3%D8%A7%D8%B2%20%D9%88%D8%A7%D9%84%DB%8C%20%D9%86%D8%B9%D8%AA%20%DA%A9%DB%8C%20%D8%AD%D9%82%DB%8C%D9%82%D8%AA%20%D8%A7%D8%AE%D8%AA%D8%B1%20%D8%B1%D8%B6%D8%A7%20%D8%AE%D8%A7%D9%86%20%D8%B5%D8%A7%D8%AD%D8%A8.mp3" target="_blank">ساز والی نعت کی حقیقت اختر رضا خان صاحب</a><br>
+03.00MB | 00:10:29<br>
+<a href="https://archive.org/download/fikre-islam./%D8%B3%D9%86%D9%89%20%D8%AA%D8%AD%D8%B1%DB%8C%DA%A9%20%D8%B3%D8%AE%D8%AA%20%D8%A7%D9%88%D8%B1%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%86%D8%B1%D9%85%20%DA%A9%DB%8C%D9%88%DA%BA%20%5B1%5D.mp3" target="_blank">سنی تحریک سخت اور دعوت اسلامی نرم کیوں؟</a><br>
+03.00MB | 00:10:29<br>
+<a href="https://archive.org/download/fikre-islam./%D8%B3%D9%86%DB%8C%20%D8%AA%D8%AD%D8%B1%DB%8C%DA%A9%20%D8%B3%D8%AE%D8%AA%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%86%D8%B1%D9%85.mp3" target="_blank">سنی تحریک سخت دعوت اسلامی نرم</a><br>
+16.30MB | 01:11:00<br>
+<a href="https://archive.org/download/fikre-islam./(998)%20%D8%B3%DB%8C%D8%A7%D8%B3%D8%AA%20%DA%A9%DB%8C%20%D8%A7%D9%82%D8%B3%D8%A7%D9%85.mp3" target="_blank">سیاست کی اقسام</a><br>
+14.83MB | 01:01:59<br>
+<a href="https://archive.org/download/fikre-islam./%D8%B4%D9%85%D8%A7%D8%A6%D9%84%20%D8%B1%D8%B6%D8%A7%20%D8%AD%D8%B4%D9%85%D8%AA%DB%8C%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D8%B9%D8%AF%D8%A7%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%D8%A7%20%D8%A2%D9%BE%D8%B1%DB%8C%D8%B4%D9%86.m4a" target="_blank">شمائل رضا حشمتی صاحب عداوت اسلامی کا آپریشن</a><br>
+03.92MB | 00:34:17<br>
+<a href="https://archive.org/download/fikre-islam./%D8%B9%D8%AF%D8%A7%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%B3%DB%92%20%D9%86%D8%A7%D8%B1%D8%A7%D8%B6%20%D8%AE%D8%A7%D9%86%D8%AF%D8%A7%D9%86%20%D8%A7%D8%B9%D9%84%DB%8C%20%D8%AD%D8%B6%D8%B1%D8%AA.mp3" target="_blank">عداوت اسلامی سے ناراض خاندان اعلی حضرت</a><br>
+05.33MB | 00:46:34<br>
+<a href="https://archive.org/download/fikre-islam./%D8%B9%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%A7%D8%B9%D9%84%DB%8C%20%D8%AD%D8%B6%D8%B1%D8%AA%20%DA%A9%DB%8C%20%D9%85%D8%A8%D9%84%D8%BA%20%D9%86%DB%81%DB%8C%DA%BA.mp3" target="_blank">عدوات اسلامی اعلی حضرت کی مبلغ نہیں</a><br>
+04.92MB | 00:43:01<br>
+<a href="https://archive.org/download/fikre-islam./%D8%B9%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%A8%DB%92%20%D9%86%D9%82%D8%A7%D8%A8.mp3" target="_blank">عدوات اسلامی بے نقاب</a><br>
+07.53MB | 00:26:18<br>
+<a href="https://archive.org/download/fikre-islam./%D8%B9%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%DA%A9%DB%8C%20%D8%AD%D9%82%DB%8C%D9%82%D8%AA%20%D8%B9%D8%B2%D9%8A%D8%B2%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B5%D8%A7%D8%AD%D8%A8%5B1%5D.mp3" target="_blank">عدوات اسلامی کی حقیقت عزیز الرحمن صاحب</a><br>
+03.64MB | 00:31:46<br>
+<a href="https://archive.org/download/fikre-islam./%D8%B9%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%88%D8%A7%D9%84%DB%92%20%D8%A8%DB%92%20%D9%86%D9%82%D8%A7%D8%A8.mp3" target="_blank">عدوات اسلامی والے بے نقاب</a><br>
+02.94MB | 00:12:50<br>
+<a href="https://archive.org/download/fikre-islam./%D9%81%DB%8C%D8%B6%D8%A7%D9%86%20%D9%B9%DB%8C%D9%88%DB%8C%20%D8%B3%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%B3%D9%88%D8%A7%D9%84%20%D8%A8%D8%A7%D8%B2%D8%A8%D8%A7%D9%86%20%D9%B9%DA%BE%D9%B9%DB%8C.mp3" target="_blank">فیضان ٹیوی سے متعلق سوال بازبان ٹھٹی</a><br>
+09.45MB | 00:41:17<br>
+<a href="https://archive.org/download/fikre-islam./%DA%A9%D8%A7%D9%81%D8%B1%D9%88%DA%BA%20%DA%A9%DB%92%20%D9%85%D9%86%20%D9%BE%D8%B3%D9%86%D8%AF%20%D8%AF%DB%8C%D9%86%20%DA%A9%DB%92%20%D8%AA%D8%B1%D8%AC%D9%85%D8%A7%D9%86.mp3" target="_blank">کافروں کے من پسند دین کے ترجمان</a><br>
+12.39MB | 00:54:09<br>
+<a href="https://archive.org/download/fikre-islam./%DA%A9%DB%8C%D8%A7%20%D9%B9%DB%8C%D9%88%DB%8C%20%D9%BE%D8%B1%20%D8%AF%DB%8C%D8%AF%D8%A7%D8%B1%20%D8%AC%D8%A7%DB%81%D8%B2%20%DB%81%DB%92%20%D8%AC%D9%88%D8%A7%D8%A8%20%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%DB%8C%DB%81.mp3" target="_blank">کیا ٹیوی پر دیدار جاہز ہے جواب تاج العشریہ</a><br>
+11.30MB | 01:38:45<br>
+<a href="https://archive.org/download/fikre-islam./%DA%A9%DB%8C%D8%A7%20%D9%B9%DB%8C%D9%88%DB%8C%20%DA%86%DB%8C%D9%86%D9%84%20%D8%AC%D8%A7%DB%81%D8%B2%20%DB%81%DB%92%2C%20%D9%B9%DB%8C%D9%88%DB%8C%20%DA%A9%DB%8C%20%D8%B4%D8%B1%D8%B9%DB%8C%20%D8%AD%D8%A7%D8%AC%D8%AA.mp3" target="_blank">کیا ٹیوی چینل جاہز ہے ٹیوی کی شرعی حاجت</a><br>
+11.12MB | 00:49:34<br>
+<a href="https://archive.org/download/fikre-islam./%D9%84%D9%86%D8%AF%D9%86%DB%8C%20%DA%86%DB%8C%D9%86%D9%84%20%DA%A9%DB%8C%20%D8%AD%D9%82%DB%8C%D9%82%D8%AA.mp3" target="_blank">لندنی چینل کی حقیقت</a><br>
+03.00MB | 00:06:33<br>
+<a href="https://archive.org/download/fikre-islam./%D9%84%D9%86%D8%AF%D9%86%DB%8C%20%DA%86%DB%8C%D9%86%D9%84%20%DA%A9%DB%92%20%D8%A8%D8%A7%D8%B1%DB%92%20%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%DB%8C%DB%81%20%DA%A9%D8%A7%20%D9%85%D9%88%D9%82%D9%81.mp3" target="_blank">لندنی چینل کے بارے تاج العشریہ کا موقف</a><br>
+10.51MB | 00:45:41<br>
+<a href="https://archive.org/download/fikre-islam./%D9%85%D8%A8%D9%84%D8%BA%DB%8C%D9%86%20%DB%8C%D9%88%D8%B1%D9%BE%20%D8%A8%DB%92%20%D9%86%D9%82%D8%A7%D8%A8.mp3" target="_blank">مبلغین یورپ بے نقاب</a><br>
+11.07MB | 00:49:34<br>
+<a href="https://archive.org/download/fikre-islam./%D9%85%D8%AF%D9%86%DB%8C%20%DA%86%DB%8C%D9%86%D9%84%20%DA%A9%DB%92%20%D9%85%D8%AA%D8%B9%D9%84%D9%82.mp3" target="_blank">مدنی چینل کے متعلق</a><br>
+00.63MB | 00:02:43<br>
+<a href="https://archive.org/download/fikre-islam./2018%20%20%D9%85%D8%B1%DB%8C%D8%AF%20%DA%A9%D8%B1%D9%86%DB%92%20%DA%A9%D8%A7%20%D8%A7%D9%86%D9%88%DA%A9%DA%BE%D8%A7%20%D8%B7%D8%B1%DB%8C%D9%82%DB%81.mp3" target="_blank">مرید کرنے کا انوکھا طریقہ</a><br>
+00.71MB | 00:03:07<br>
+<a href="https://archive.org/download/fikre-islam./%D9%85%DB%8C%D9%B9%DA%BE%DB%92%D9%85%DB%8C%D9%B9%DA%BE%DB%92%20%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%88%D8%A7%DB%92.mp3" target="_blank">میٹھےمیٹھے دعوت غیر اسلامی واے</a><br>
+00.51MB | 00:02:13<br>
+<a href="https://archive.org/download/fikre-islam./%D9%86%D8%A6%DB%8C%20%DA%AF%D9%81%D8%AA%DA%AF%D9%88.%DA%A9%DB%8C%D8%A7%20%D9%84%D9%86%D8%AF%D9%86%DB%8C%20%DA%86%DB%8C%D9%86%D9%84%20%D8%B3%DB%92%D8%AF%DB%8C%D9%86%20%DA%A9%D8%A7%DA%A9%D8%A7%D9%85%20%DB%81%D9%88%DA%AF%D8%A7..mp3" target="_blank">نئی گفتگو کیا لندنی چینل سےدین کاکام ہوگا</a><br>
+14.48MB | 00:21:57<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D8%A7%D8%B9%D9%84%DB%8C%20%D8%AD%D8%B6%D8%B1%D8%AA%20%DA%A9%DB%8C%20%D9%85%D8%A8%D9%84%D8%BA%20%D9%86%DB%81%DB%8C%DA%BA%20%DB%81%DB%92.mp4" target="_blank">دعوت اسلامی اعلی حضرت کی مبلغ نہیں ہے</a><br>
+07.86MB | 00:25:31<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D9%88%DA%BA%20%D9%86%20%D8%A7%D9%84%DB%8C%D8%A7%D8%B3%20%DA%A9%DB%92%20%D9%86%D8%A7%D9%85%20%DA%A9%DB%92%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%AF%D8%B1%D9%88%D8%AF%20%D9%84%DA%A9%DA%BE%20%D8%AF%DB%8C%D8%A7.mp4" target="_blank">دعوت غیر اسلام والوں ن الیاس کے نام کے ساتھ درود لکھ دیا</a><br>
+20.51MB | 00:04:03<br>
+<a href="https://archive.org/download/fikre-islam./%D8%AF%D8%B9%D9%88%D8%AA%20%D8%BA%DB%8C%D8%B1%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%20%D9%88%D8%A7%D9%84%D9%88%DA%BA%20%D9%86%DB%92%20%D9%85%D9%82%D8%AF%D8%B3%20%D8%A7%D9%88%D8%B1%D8%A7%D9%82%20%D8%A8%DB%8C%D8%AA%20%D8%A7%D9%84%D8%AE%D9%84%D8%A7.mp4" target="_blank">دعوت غیر اسلامی والوں نے مقدس اوراق بیت الخلا</a>
+    </section>
+
+    <a href="index.html" class="back-button">مرکزی صفحہ فکرِ حق پر واپس جائیں</a>
+  </main>
+
+<footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
+    <div class="fh-footer-inner" id="fhpage-footer-inner-box">
+        <div class="fh-footer-brand" id="fhpage-footer-brand-box">
+            <h3 class="fh-footer-title" id="fhpage-footer-brand-title">فکر حق</h3>
+            <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
+        </div>
+
+        <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
+            <!-- 1. سیشن کے مطابق کُل وزٹس -->
+            <div class="fh-stat-pill" id="fhpage-total-visits-pill">
+                <span class="fh-stat-label" id="fhpage-total-visits-label">کُل زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-total-visits-count">0</strong>
+            </div>
+
+            <!-- 2. سیشن کے مطابق اس صفحے کے وزٹس -->
+            <div class="fh-stat-pill" id="fhpage-page-visits-pill">
+                <span class="fh-stat-label" id="fhpage-page-visits-label">اس صفحے کے زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-page-visits-count">0</strong>
+            </div>
+
+            <!-- 3. نیا خانہ: ہر اوپن/ریفریش پر بڑھنے والے کُل ملاحظات -->
+            <div class="fh-stat-pill" id="fhpage-total-views-pill">
+                <span class="fh-stat-label" id="fhpage-total-views-label">کُل ملاحظات</span>
+                <strong class="fh-stat-value" id="fhpage-total-views-count">0</strong>
+            </div>
+
+            <!-- 4. نیا خانہ: ہر اوپن/ریفریش پر بڑھنے والے اس صفحے کے ملاحظات -->
+            <div class="fh-stat-pill" id="fhpage-page-views-pill">
+                <span class="fh-stat-label" id="fhpage-page-views-label">اس صفحے کے ملاحظات</span>
+                <strong class="fh-stat-value" id="fhpage-page-views-count">0</strong>
+            </div>
+
+            <!-- 5. نیا خانہ: پوری ویب سائٹ پر براہِ راست موجود افراد -->
+            <div class="fh-stat-pill fh-stat-live" id="fhpage-live-total-pill">
+                <span class="fh-stat-label" id="fhpage-live-total-label">ویب سائٹ پر آن لائن</span>
+                <strong class="fh-stat-value" id="fhpage-live-total-count">...</strong>
+            </div>
+
+            <!-- 6. نیا خانہ: اس صفحے پر براہِ راست موجود افراد -->
+            <div class="fh-stat-pill fh-stat-live" id="fhpage-live-page-pill">
+                <span class="fh-stat-label" id="fhpage-live-page-label">اس صفحے پر آن لائن زائرین</span>
+                <strong class="fh-stat-value" id="fhpage-live-page-count">...</strong>
+            </div>
+        </div>
+
+        <div class="fh-footer-bottom" id="fhpage-footer-bottom-bar">
+            <p class="fh-copyright" id="fhpage-copyright-text">
+                &copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکر حق</strong> — جملہ حقوق محفوظ ہیں۔
+            </p>
+        </div>
+    </div>
+</footer>
+
+  <script type="module" src="../counter.js"></script>
+  <script src="../search.js"></script>
+  <script src="../mediaplayer.js"></script>
+  <script src="../custom.js"></script>
+  
+</body>
+</html>
