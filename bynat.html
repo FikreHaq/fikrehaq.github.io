@@ -46,11 +46,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../style.css">
 </head>
-<!-- NAVBAR: علماءِ کرام و بیانات -->
+
+  <!-- NAVBAR: فہرست بیانات علماءِ کرام -->
 <header class="navbar" id="top">
-  <nav class="nav-container" aria-label="علماءِ کرام و بیانات نیویگیشن">
+  <nav class="nav-container" aria-label="فہرست بیانات علماءِ کرام نیویگیشن">
     <!-- لوگو اور ٹائٹل -->
-    <div class="logo" aria-label="علماءِ کرام و بیانات صفحہ اول">
+    <div class="logo" aria-label="فہرست بیانات علماءِ کرام">
       <a href="../index.html">
         <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="46" height="46" loading="eager">
       </a>
@@ -59,7 +60,7 @@
       </a>
     </div>
 
-    <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
+    <!-- ڈیسک ٹاپ نیویگیشن لنکس (بغیر تکرار، صاف اور منظم) -->
     <ul class="nav-links" role="menubar" id="desktopNavLinks">
       <li class="nav-item" role="none" data-priority="1">
         <a href="#scholars" class="nav-link active" role="menuitem"><i class="fas fa-users" aria-hidden="true"></i> علماءِ کرام</a>
@@ -68,10 +69,10 @@
       <li class="nav-item has-dropdown" role="none" data-priority="2">
         <button type="button" class="nav-link dropdown-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
           <i class="fas fa-microphone-lines" aria-hidden="true"></i>
-          <span>فہرستِ بیانات و کلام</span>
+          <span>فہرستِ بیانات</span>
           <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
         </button>
-        <ul class="dropdown-menu" role="menu" aria-label="علماءِ کرام و بیانات مینیو">
+        <ul class="dropdown-menu" role="menu" aria-label="علماءِ کرام بیانات مینیو">
           <li class="dropdown-item" role="none">
             <a href="../hk/" class="dropdown-link" role="menuitem">
               <span><i class="fas fa-star-and-crescent" aria-hidden="true"></i> خواجہ محمد شفیع چشتی صاحب</span>
@@ -97,53 +98,20 @@
               <span><i class="fas fa-scale-balanced" aria-hidden="true"></i> مفتی محمد زبیر چشتی صاحب</span>
             </a>
           </li>
+          <li class="dropdown-divider" role="separator"></li>
           <li class="dropdown-item" role="none">
             <a href="../ok/" class="dropdown-link" role="menuitem">
               <span><i class="fas fa-users-line" aria-hidden="true"></i> علمائے اہلسنت</span>
             </a>
           </li>
-          <li class="dropdown-divider" role="separator"></li>
-          <li class="dropdown-item has-submenu" role="none">
-            <button type="button" class="dropdown-link submenu-trigger" role="menuitem" aria-expanded="false" aria-haspopup="true">
-              <span><i class="fas fa-music" aria-hidden="true"></i> کلامِ حق</span>
-              <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
-            </button>
-            <ul class="submenu-list" role="menu" aria-label="کلامِ حق سب مینیو">
-              <li role="none"><a href="kalam/index.html" class="dropdown-link" role="menuitem"><span><i class="fas fa-compact-disc" aria-hidden="true"></i> منتخب منظوم کلام</span></a></li>
-            </ul>
-          </li>
         </ul>
       </li>
 
       <li class="nav-item" role="none" data-priority="3">
-        <a href="../hk/" class="nav-link" role="menuitem"><i class="fas fa-star-and-crescent" aria-hidden="true"></i> خواجہ محمد شفیع چشتی</a>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="4">
-        <a href="../hs/" class="nav-link" role="menuitem"><i class="fas fa-feather-pointed" aria-hidden="true"></i> خواجہ محبوب فرید چشتی</a>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="5">
-        <a href="../ig/" class="nav-link" role="menuitem"><i class="fas fa-book-open-reader" aria-hidden="true"></i> مفتی فضل احمد چشتی</a>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="6">
-        <a href="../ma/" class="nav-link" role="menuitem"><i class="fas fa-scroll" aria-hidden="true"></i> مفتی سعد الدین چشتی</a>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="7">
-        <a href="../bs/" class="nav-link" role="menuitem"><i class="fas fa-scale-balanced" aria-hidden="true"></i> مفتی محمد زبیر چشتی</a>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="8">
-        <a href="../ok/" class="nav-link" role="menuitem"><i class="fas fa-users-line" aria-hidden="true"></i> علمائے اہلسنت</a>
-      </li>
-
-      <li class="nav-item" role="none" data-priority="9">
         <a href="../kalam/" class="nav-link" role="menuitem"><i class="fas fa-music" aria-hidden="true"></i> کلامِ حق</a>
       </li>
 
-      <li class="nav-item" role="none" data-priority="10">
+      <li class="nav-item" role="none" data-priority="4">
         <a href="../index.html" class="nav-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> فکرِ حق ہوم</a>
       </li>
     </ul>
@@ -189,14 +157,14 @@
       </li>
 
       <li>
-        <a href="kalam/index.html" class="mobile-link">
+        <a href="../kalam/" class="mobile-link">
           <i class="fas fa-music" aria-hidden="true"></i>
           <span>کلامِ حق</span>
         </a>
       </li>
 
       <li>
-        <a href="./index.html" class="mobile-link">
+        <a href="../index.html" class="mobile-link">
           <i class="fas fa-home" aria-hidden="true"></i>
           <span>فکرِ حق ہوم</span>
         </a>
@@ -204,6 +172,7 @@
     </ul>
   </nav>
 </header>
+
 <main>
 <!-- SCHOLARS -->
     <section>
