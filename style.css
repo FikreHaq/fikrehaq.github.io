@@ -402,7 +402,7 @@ section:nth-of-type(even) {
   font-size: 1rem;
 }
 
-/* کارڈز کے اندر یکساں لے آؤٹ اور ایکشن بٹن */
+/* کارڈز کے اندر یکساں لے آؤٹ، ایکشن بٹنز اور قطاریں */
 .fh-card-body {
   display: flex;
   flex-direction: column;
@@ -415,12 +415,25 @@ section:nth-of-type(even) {
   margin-top: auto;
 }
 
-.fh-cta-row {
+.fh-btn-disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.fh-scholars-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-top: 36px;
+  margin-top: 24px;
+}
+
+.fh-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
 }
 
 /* ===== انڈیکس ہب کارڈز، بٹنز اور ریپرز ===== */
@@ -447,14 +460,6 @@ section:nth-of-type(even) {
 .fh-hub-btn {
   width: 100%;
   justify-content: center;
-}
-
-.fh-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 40px;
 }
 
 .fh-pwa-install-wrap {
