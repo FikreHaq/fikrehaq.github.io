@@ -423,6 +423,45 @@ section:nth-of-type(even) {
   margin-top: 36px;
 }
 
+/* ===== انڈیکس ہب کارڈز، بٹنز اور ریپرز ===== */
+.categories-grid.fh-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.categories-grid.fh-hub-grid > .fh-hub-card {
+  flex: none;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 24px;
+}
+
+.fh-hub-card p {
+  margin-bottom: 24px;
+}
+
+.fh-hub-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.fh-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.fh-pwa-install-wrap {
+  display: flex;
+  justify-content: center;
+}
+
 /* ===== علماء و مشائخ کارڈز ===== */
 .scholars-grid {
   display: flex;
