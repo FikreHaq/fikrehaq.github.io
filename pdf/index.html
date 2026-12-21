@@ -39,90 +39,134 @@
 
 </head>
 <body>
-  <header class="navbar" id="top">
-    <nav class="nav-container" aria-label="مکتبہ افکار اہلسنت نیویگیشن">
-      <div class="logo">
-        <a href="../index.html">
-          <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="46" height="46" loading="eager">
-        </a>
-        <a href="./index.html">
-          <span class="logo-text">مکتبہ افکار اہلسنت</span>
-        </a>
-      </div>
 
-      <ul class="nav-links" id="desktopNavLinks">
-        <li class="nav-item"><a href="./index.html" class="nav-link active"><i class="fas fa-book-open" aria-hidden="true"></i> مکتبہ صفحہ اول</a></li>
-        <li class="nav-item"><a href="./all.html" class="nav-link"><i class="fa-solid fa-book" aria-hidden="true"></i> تمام کتب</a></li>
+<!-- NAVBAR: مکتبہ افکار اہلسنت -->
+<header class="navbar" id="top">
+  <nav class="nav-container" aria-label="مکتبہ افکار اہلسنت نیویگیشن">
+    <!-- لوگو اور ٹائٹل -->
+    <div class="logo" aria-label="مکتبہ افکار اہلسنت صفحہ اول">
+      <a href="../index.html">
+        <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="46" height="46" loading="eager">
+      </a>
+      <a href="./index.html">
+        <span class="logo-text">مکتبہ افکار اہلسنت</span>
+      </a>
+    </div>
 
-        <li class="nav-item has-dropdown">
-          <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
-            <i class="fas fa-layer-group" aria-hidden="true"></i>
-            <span>کتب کے زمرہ جات</span>
-            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
-          </button>
-          <ul class="dropdown-menu" aria-label="کتب کے زمرہ جات مینیو">
-            <li class="dropdown-item"><a href="./all.html" class="dropdown-link"><span><i class="fa-solid fa-book" aria-hidden="true"></i> تمام کتب</span></a></li>
-            <li class="dropdown-item"><a href="drs.html" class="dropdown-link"><span><i class="fas fa-graduation-cap" aria-hidden="true"></i> درسی کتب</span></a></li>
-            <li class="dropdown-item"><a href="ig.html" class="dropdown-link"><span><i class="fas fa-feather-pointed" aria-hidden="true"></i> مفتی فضل احمد چشتی صاحب کی تصانیف</span></a></li>
-            <li class="dropdown-item has-submenu">
-              <button type="button" class="dropdown-link submenu-trigger" aria-expanded="false" aria-haspopup="true">
-                <span><i class="fas fa-seedling" aria-hidden="true"></i> تربیتی کتب</span>
-                <i class="fas fa-chevron-left submenu-caret" aria-hidden="true"></i>
-              </button>
-              <ul class="submenu-list" aria-label="تربیتی کتب سب مینیو">
-                <li><a href="#tarbiyat-books" class="dropdown-link"><span><i class="fas fa-heart" aria-hidden="true"></i> تزکیہ و اصلاحِ نفس</span></a></li>
-                <li><a href="#tarbiyat-books" class="dropdown-link"><span><i class="fas fa-people-roof" aria-hidden="true"></i> تربیتِ اولاد و خاندان</span></a></li>
-                <li><a href="#tarbiyat-books" class="dropdown-link"><span><i class="fas fa-hands-helping" aria-hidden="true"></i> معاشرتی و اخلاقی تربیت</span></a></li>
-              </ul>
-            </li>
-            <li class="dropdown-item"><a href="hj.html" class="dropdown-link"><span><i class="fas fa-bookmark" aria-hidden="true"></i> حوالہ جاتی کتب</span></a></li>
-          </ul>
-        </li>
+    <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
+    <ul class="nav-links" role="menubar" id="desktopNavLinks">
+      <li class="nav-item" role="none" data-priority="1">
+        <a href="./index.html" class="nav-link" role="menuitem"><i class="fas fa-book-open" aria-hidden="true"></i> مکتبہ صفحہ اول</a>
+      </li>
 
-        <li class="nav-item"><a href="drs.html" class="nav-link"><i class="fas fa-graduation-cap" aria-hidden="true"></i> درسی کتب</a></li>
-        <li class="nav-item"><a href="ig.html" class="nav-link"><i class="fas fa-feather-pointed" aria-hidden="true"></i> تصانیفِ مفتی فضل احمد چشتی</a></li>
-        <li class="nav-item"><a href="#tarbiyat-books" class="nav-link"><i class="fas fa-seedling" aria-hidden="true"></i> تربیتی کتب</a></li>
-        <li class="nav-item"><a href="hj.html" class="nav-link"><i class="fas fa-bookmark" aria-hidden="true"></i> حوالہ جاتی کتب</a></li>
-        <li class="nav-item"><a href="../index.html" class="nav-link"><i class="fas fa-home" aria-hidden="true"></i> فکرِ حق ہوم</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
-          <span class="hamburger-lines" aria-hidden="true">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-          </span>
+      <li class="nav-item has-dropdown" role="none" data-priority="2">
+        <button type="button" class="nav-link dropdown-trigger active" role="menuitem" aria-expanded="false" aria-haspopup="true">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>کتب کے زمرہ جات</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
         </button>
-      </div>
-    </nav>
+        <ul class="dropdown-menu" role="menu" aria-label="کتب کے زمرہ جات مینیو">
+          <li class="dropdown-item" role="none">
+            <a href="./all.html" class="dropdown-link" role="menuitem">
+              <span><i class="fa-solid fa-book" aria-hidden="true"></i> تمام کتب</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="drs.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> درسی کتب</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="ig.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-feather-pointed" aria-hidden="true"></i> تصانیفِ مفتی فضل احمد چشتی</span>
+            </a>
+          </li>
+          <li class="dropdown-divider" role="separator"></li>
+          <li class="dropdown-item" role="none">
+            <a href="#tarbiyat-books" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-seedling" aria-hidden="true"></i> تربیتی کتب</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#tarbiyat-nafs" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-heart" aria-hidden="true"></i> تزکیہ و اصلاحِ نفس</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#tarbiyat-khandan" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-people-roof" aria-hidden="true"></i> تربیتِ اولاد و خاندان</span>
+            </a>
+          </li>
+          <li class="dropdown-item" role="none">
+            <a href="#tarbiyat-muashrah" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-hands-helping" aria-hidden="true"></i> معاشرتی و اخلاقی تربیت</span>
+            </a>
+          </li>
+          <li class="dropdown-divider" role="separator"></li>
+          <li class="dropdown-item" role="none">
+            <a href="hj.html" class="dropdown-link" role="menuitem">
+              <span><i class="fas fa-bookmark" aria-hidden="true"></i> حوالہ جاتی کتب</span>
+            </a>
+          </li>
+        </ul>
+      </li>
 
-    <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
-    <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن" aria-hidden="true">
-      <ul class="mobile-nav-links">
-        <li><a href="./index.html" class="mobile-link active"><i class="fas fa-book-open" aria-hidden="true"></i><span>مکتبہ صفحہ اول</span></a></li>
-        <li><a href="./all.html" class="mobile-link"><i class="fa-solid fa-book" aria-hidden="true"></i><span>تمام کتب</span></a></li>
+      <li class="nav-item" role="none" data-priority="3">
+        <a href="../index.html" class="nav-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> فکرِ حق ہوم</a>
+      </li>
+    </ul>
 
-        <li class="mobile-group is-open">
-          <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true">
-            <span><i class="fas fa-layer-group" aria-hidden="true"></i> زمرہ جاتِ کتب</span>
-            <i class="fas fa-chevron-down" aria-hidden="true"></i>
-          </button>
-          <div class="mobile-submenu-wrapper">
-            <ul class="mobile-submenu">
-              <li><a href="./all.html" class="mobile-link"><i class="fa-solid fa-book" aria-hidden="true"></i><span>تمام کتب</span></a></li>
-              <li><a href="drs.html" class="mobile-link"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>درسی کتب</span></a></li>
-              <li><a href="ig.html" class="mobile-link"><i class="fas fa-feather-pointed" aria-hidden="true"></i><span>مفتی فضل احمد چشتی صاحب کی تصانیف</span></a></li>
-              <li><a href="#tarbiyat-books" class="mobile-link"><i class="fas fa-seedling" aria-hidden="true"></i><span>تربیتی کتب</span></a></li>
-              <li><a href="hj.html" class="mobile-link"><i class="fas fa-bookmark" aria-hidden="true"></i><span>حوالہ جاتی کتب</span></a></li>
-            </ul>
-          </div>
-        </li>
+    <!-- موبائل ٹوگل بٹن -->
+    <div class="nav-actions">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+        <span class="hamburger-lines" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
 
-        <li><a href="../index.html" class="mobile-link"><i class="fas fa-home" aria-hidden="true"></i><span>فکرِ حق ہوم</span></a></li>
-      </ul>
-    </nav>
-  </header>
+  <!-- موبائل بیک ڈراپ اور ڈراپ ڈاؤن مینیو -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li>
+        <a href="./index.html" class="mobile-link">
+          <i class="fas fa-book-open" aria-hidden="true"></i>
+          <span>مکتبہ صفحہ اول</span>
+        </a>
+      </li>
+
+      <li class="mobile-group is-open">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true">
+          <span><i class="fas fa-layer-group" aria-hidden="true"></i> کتب کے زمرہ جات</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper">
+          <ul class="mobile-submenu">
+            <li><a href="./all.html" class="mobile-link"><i class="fa-solid fa-book" aria-hidden="true"></i><span>تمام کتب</span></a></li>
+            <li><a href="drs.html" class="mobile-link"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>درسی کتب</span></a></li>
+            <li><a href="ig.html" class="mobile-link"><i class="fas fa-feather-pointed" aria-hidden="true"></i><span>تصانیفِ مفتی فضل احمد چشتی</span></a></li>
+            <li><a href="#tarbiyat-books" class="mobile-link"><i class="fas fa-seedling" aria-hidden="true"></i><span>تربیتی کتب</span></a></li>
+            <li><a href="#tarbiyat-nafs" class="mobile-link"><i class="fas fa-heart" aria-hidden="true"></i><span>تزکیہ و اصلاحِ نفس</span></a></li>
+            <li><a href="#tarbiyat-khandan" class="mobile-link"><i class="fas fa-people-roof" aria-hidden="true"></i><span>تربیتِ اولاد و خاندان</span></a></li>
+            <li><a href="#tarbiyat-muashrah" class="mobile-link"><i class="fas fa-hands-helping" aria-hidden="true"></i><span>معاشرتی و اخلاقی تربیت</span></a></li>
+            <li><a href="hj.html" class="mobile-link"><i class="fas fa-bookmark" aria-hidden="true"></i><span>حوالہ جاتی کتب</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li>
+        <a href="../index.html" class="mobile-link">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span>فکرِ حق ہوم</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
 
   <main>
     <section class="hero" id="top-maktaba">
