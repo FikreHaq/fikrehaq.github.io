@@ -925,17 +925,19 @@ a.new-tag,
 }
 
 /* divider line style */
-  .divider {
-    border: 0;
-    height: 1px;
-    width: min(90%, 720px);
-    margin: 32px auto;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(148, 163, 184, 0.55) 20%,
-      #3b82f6 50%,
-      rgba(148, 163, 184, 0.55) 80%,
-      transparent 100%
-    );
-  }
+.divider {
+  border: 0;
+  height: 2px;
+  width: min(90%, 720px);
+  margin: 32px auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--pink-3) 18%,
+    var(--gold) 50%,
+    var(--pink-3) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 2px 8px var(--shadow-pink);
+  border-radius: 999px;
+}
