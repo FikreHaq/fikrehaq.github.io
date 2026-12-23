@@ -66,6 +66,60 @@
         <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
         <h1>پولیو ویکسینیشن</h1>
         <p class="tagline">ویڈیو حوالہ جات</p>
+
+        <!-- Search Bar -->
+<div class="search-wrapper-main" dir="rtl">
+    <div class="search-box">
+        <!-- Search Icon -->
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        
+        <input type="text" id="smartSearch" placeholder="حوالہ جات تلاش کریں (عنوان، مصنف، حوالہ نمبر جیسے 5 یا 1-10)..." autocomplete="off" aria-label="حوالہ جات تلاش کریں">
+        
+        <div class="action-buttons">
+            <!-- Clear Button -->
+            <svg id="clearSearch" class="action-svg" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" title="صاف کریں" role="button" tabindex="0" aria-label="تلاش صاف کریں">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <!-- Info/Help Button -->
+            <svg id="infoBtn" class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" title="حوالہ جات تلاش کا طریقہ" role="button" tabindex="0" aria-label="حوالہ جات تلاش کا طریقہ">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div id="tabsContainer" class="tabs-container" role="tablist" aria-label="حوالہ جات کی اقسام"></div>
+
+    <!-- Results Counter -->
+    <div id="searchCounter" class="search-counter" aria-live="polite"></div>
+</div>
+
+<!-- Help Modal -->
+<div id="helpModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-content">
+        <span id="closeModal" class="close-btn" role="button" tabindex="0" aria-label="بند کریں">&times;</span>
+        <h3 id="helpModalTitle" class="modal-title">حوالہ جات سرچ استعمال کرنے کا طریقہ</h3>
+        <div class="help-item">
+            <strong>1. عنوان، مصنف یا ماخذ سے تلاش:</strong>
+            <p>حوالے کا عنوان، کتاب، مصنف، جلد یا صفحہ لکھیں، اعراب (زبر، زیر، پیش) کی فکر کیے بغیر تلاش کریں۔</p>
+        </div>
+        <div class="help-item">
+            <strong>2. مخصوص حوالہ نمبر سے تلاش:</strong>
+            <p>کسی خاص حوالے پر جانے کے لیے اس کا نمبر لکھیں مثلاً: <span class="code-highlight">5</span> یا <span class="code-highlight">12</span></p>
+        </div>
+        <div class="help-item">
+            <strong>3. رینج اور متعدد حوالہ جات:</strong>
+            <p>ایک ساتھ کئی حوالہ جات دیکھنے کے لیے کوما یا ڈیش استعمال کریں مثلاً: <span class="code-highlight">1-5</span> یا <span class="code-highlight">2, 7, 10-15</span></p>
+        </div>
+        <button type="button" id="okBtn" class="ok-btn">سمجھ گیا</button>
+    </div>
+</div>
         
 <div>
   
