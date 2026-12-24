@@ -941,3 +941,92 @@ a.new-tag,
   box-shadow: 0 2px 8px var(--shadow-pink);
   border-radius: 999px;
 }
+
+/* ===== پریمیم ہیڈنگ سٹائل ===== */
+.fh-heading {
+  position: relative;
+  display: inline-block;
+  font-family: inherit;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.75rem;
+  
+  /* گولڈ اور براؤن گریڈینٹ ٹیکسٹ */
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--dark); /* پرانے براؤزرز کے لیے فال بیک */
+  
+  /* ہلکا سا پریمیم سایہ */
+  filter: drop-shadow(0 4px 10px var(--shadow-pink));
+  transition: transform 0.4s var(--ease-smooth), filter 0.4s var(--ease-smooth);
+}
+
+/* نیچے خوبصورت گریڈینٹ لائن */
+.fh-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0; /* اردو / RTL کے لیے؛ اگر انگریزی (LTR) ہو تو اسے left: 0 کر دیں */
+  width: 65%;
+  height: 4px;
+  border-radius: 50px;
+  background: var(--gradient-premium);
+  box-shadow: var(--top-highlight), 0 4px 12px var(--shadow-pink);
+  transition: width 0.5s var(--ease-smooth);
+}
+
+/* چھوٹا گولڈ ڈاٹ / اکسیسوری (پریمیم ٹچ کے لیے) */
+.fh-heading::before {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  right: calc(65% + 8px); /* LTR کے لیے left استعمال کریں */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brown-2);
+  box-shadow: 0 2px 8px var(--shadow-brown);
+  transition: transform 0.4s var(--ease-smooth), right 0.5s var(--ease-smooth);
+}
+
+/* ہوور (Hover) پر خوبصورت اینیمیشن */
+.fh-heading:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 6px 14px var(--shadow-brown));
+}
+
+.fh-heading:hover::after {
+  width: 85%;
+}
+
+.fh-heading:hover::before {
+  right: calc(85% + 8px); /* LTR کے لیے left استعمال کریں */
+  transform: scale(1.25);
+}
+
+/* ===== سینٹر (Center) ہیڈنگ ویری ایشن ===== */
+.fh-heading.center {
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.fh-heading.center::after {
+  right: 50%;
+  transform: translateX(50%);
+  width: 50%;
+}
+
+.fh-heading.center::before {
+  display: none;
+}
+
+.fh-heading.center:hover::after {
+  width: 85%;
+}
