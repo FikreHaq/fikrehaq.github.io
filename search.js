@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function() {
+Document.addEventListener("DOMContentLoaded", function() {
     const ROOT_CONTAINER_SELECTOR = 'body'; 
 
     const fileIcons = {
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function() {
                             if (isCompressLink && fileExt === "LINK") fileExt = "ZIP";
                         } else if (["MP3", "WAV", "M4A", "WMA", "AMR", "OGG"].includes(fileExt)) {
                             categoryType = "audio"; iconHtml = fileIcons.AUDIO; matchedCategory = true;
-                        } else if (["MP4", "MKV", "AVI", "MOV", "WMV", "FLV"].includes(fileExt)) {
+                        } else if (["MP4", "MKV", "AVI", "MOV", "WMV", "FLV", "3GP"].includes(fileExt)) {
                             categoryType = "video"; iconHtml = fileIcons.VIDEO; matchedCategory = true;
                         } else if (fileExt === "PDF") {
                             categoryType = "pdf"; iconHtml = fileIcons.PDF; matchedCategory = true;
