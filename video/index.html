@@ -1,52 +1,34 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-  <!-- بنیادی سیٹنگز اور رسپانسیو ویو پورٹ -->
+  <!-- بنیادی سیٹنگز اور آئیکنز -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-  <!-- تھیم اور ایپ آئیکنز -->
   <meta name="theme-color" content="#8B5E3C">
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
   <link rel="apple-touch-icon" href="../icon-192.png">
 
-  <!-- صفحے کا عنوان اور مختصر تعارف -->
+  <!-- ایس ای او اور شیئرنگ میٹا -->
   <title>ویڈیو حوالہ جات - فکر حق</title>
-  <meta name="description" content="علماءِ حق اہلسنت کے علمی، دینی، عقائدی اور اصلاحی ویڈیو حوالہ جات کا جامع مرکز - فکر حق۔">
+  <meta name="description" content="علماءِ حق اہلسنت کے علمی، دینی، عقائدی اور اصلاحی ویڈیو حوالہ جات کا جامع مرکز۔">
   <meta name="robots" content="index, follow">
-
-  <!-- کینونیکل لنک -->
   <link rel="canonical" href="https://fikrehaq.github.io/video">
-
-  <!-- سوشل میڈیا پری ویو (Open Graph) -->
   <meta property="og:locale" content="ur_PK">
   <meta property="og:site_name" content="فکر حق">
   <meta property="og:title" content="ویڈیو حوالہ جات - فکر حق">
   <meta property="og:description" content="علماءِ حق اہلسنت کے علمی، دینی اور اصلاحی ویڈیو حوالہ جات کا جامع مرکز۔">
   <meta property="og:image" content="https://fikrehaq.github.io/icon-512.png">
-  <meta property="og:image:secure_url" content="https://fikrehaq.github.io/icon-512.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
   <meta property="og:url" content="https://fikrehaq.github.io/video">
   <meta property="og:type" content="website">
-
-  <!-- ٹوئٹر کارڈ -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ویڈیو حوالہ جات - فکر حق">
-  <meta name="twitter:description" content="علماءِ حق اہلسنت کے علمی، دینی اور اصلاحی ویڈیو حوالہ جات کا جامع مرکز۔">
-  <meta name="twitter:image" content="https://fikrehaq.github.io/icon-512.png">
 
-  <!-- اردو فونٹس -->
+  <!-- فونٹس اور اسٹائلز -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-
-  <!-- آئیکنز اور مرکزی اسٹائل شیٹ -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../style.css">
 
-  <!-- صفحہ وار ہلکا فلٹر بار اسٹائل (آپ کے رنگوں سے ہم آہنگ) -->
   <style>
     .fh-video-toolbar {
       display: flex;
@@ -86,138 +68,59 @@
       padding: 2px 12px;
       margin-bottom: 12px;
     }
-    .fh-cat-card[hidden] {
-      display: none !important;
-    }
+    .fh-cat-card[hidden] { display: none !important; }
   </style>
 </head>
 <body>
 
-<!-- NAVBAR: ویڈیو حوالہ جات -->
-<header class="navbar" id="top" dir="rtl">
+<!-- نیویگیشن بار -->
+<header class="navbar" id="top">
   <nav class="nav-container" aria-label="ویڈیو حوالہ جات نیویگیشن">
-    <!-- لوگو اور ٹائٹل -->
     <div class="logo">
       <a href="../index.html" class="logo-brand-link" aria-label="فکرِ حق صفحہ اول">
-        <img src="../icon-512.png" alt="فکرِ حق لوگو" class="fh-brand-logo-img" width="46" height="46" loading="eager">
+        <img src="../icon-512.png" alt="فکرِ حق لوگو" class="fh-brand-logo-img" width="46" height="46">
       </a>
       <a href="./index.html" class="logo-title-link">
         <span class="logo-text">ویڈیو حوالہ جات</span>
       </a>
     </div>
 
-    <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
     <ul class="nav-links" id="desktopNavLinks">
-      <li class="nav-item" data-priority="1">
-        <a href="./index.html" class="nav-link active" aria-current="page">
-          <i class="fas fa-video" aria-hidden="true"></i>
-          <span>ویڈیو صفحہ اول</span>
-        </a>
-      </li>
-
-      <li class="nav-item" data-priority="2">
-        <a href="./all.html" class="nav-link">
-          <i class="fas fa-film" aria-hidden="true"></i>
-          <span>تمام ویڈیو حوالہ جات</span>
-        </a>
-      </li>
-
+      <li class="nav-item" data-priority="1"><a href="./index.html" class="nav-link active" aria-current="page"><i class="fas fa-video" aria-hidden="true"></i><span>ویڈیو صفحہ اول</span></a></li>
+      <li class="nav-item" data-priority="2"><a href="./all.html" class="nav-link"><i class="fas fa-film" aria-hidden="true"></i><span>تمام ویڈیو حوالہ جات</span></a></li>
       <li class="nav-item has-dropdown" data-priority="3">
         <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="desktopFitneMenu">
-          <i class="fas fa-shield-halved" aria-hidden="true"></i>
-          <span>ردِّ باطل و فتنے</span>
-          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          <i class="fas fa-shield-halved" aria-hidden="true"></i><span>ردِّ باطل و فتنے</span><i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
         </button>
-
-        <ul class="dropdown-menu" id="desktopFitneMenu" aria-label="ردِّ باطل و فتنے">
-          <li class="dropdown-item">
-            <a href="imr.html" class="dropdown-link">
-              <i class="fas fa-gavel" aria-hidden="true"></i>
-              <span>مرزا انجینئر جہلمی</span>
-            </a>
-          </li>
-          <li class="dropdown-item">
-            <a href="prn.html" class="dropdown-link">
-              <i class="fas fa-book-open" aria-hidden="true"></i>
-              <span>پیر نصیر الدین نصیر</span>
-            </a>
-          </li>
-          <li class="dropdown-item">
-            <a href="rfz.html" class="dropdown-link">
-              <i class="fas fa-shield-halved" aria-hidden="true"></i>
-              <span>ردِ روافض</span>
-            </a>
-          </li>
+        <ul class="dropdown-menu" id="desktopFitneMenu">
+          <li class="dropdown-item"><a href="imr.html" class="dropdown-link"><i class="fas fa-gavel" aria-hidden="true"></i><span>مرزا انجینئر جہلمی</span></a></li>
+          <li class="dropdown-item"><a href="prn.html" class="dropdown-link"><i class="fas fa-book-open" aria-hidden="true"></i><span>پیر نصیر الدین نصیر</span></a></li>
+          <li class="dropdown-item"><a href="rfz.html" class="dropdown-link"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>ردِ روافض</span></a></li>
         </ul>
       </li>
-
       <li class="nav-item has-dropdown" data-priority="4">
         <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="desktopMovementsMenu">
-          <i class="fas fa-flag" aria-hidden="true"></i>
-          <span>تحاریک</span>
-          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          <i class="fas fa-flag" aria-hidden="true"></i><span>تحاریک</span><i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
         </button>
-
-        <ul class="dropdown-menu" id="desktopMovementsMenu" aria-label="تحاریک">
-          <li class="dropdown-item">
-            <a href="tlp.html" class="dropdown-link">
-              <i class="fas fa-bullhorn" aria-hidden="true"></i>
-              <span>تحریک لبیک پاکستان</span>
-            </a>
-          </li>
-          <li class="dropdown-item">
-            <a href="dei.html" class="dropdown-link">
-              <i class="fas fa-mosque" aria-hidden="true"></i>
-              <span>دعوت اسلامی</span>
-            </a>
-          </li>
+        <ul class="dropdown-menu" id="desktopMovementsMenu">
+          <li class="dropdown-item"><a href="tlp.html" class="dropdown-link"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>تحریک لبیک پاکستان</span></a></li>
+          <li class="dropdown-item"><a href="dei.html" class="dropdown-link"><i class="fas fa-mosque" aria-hidden="true"></i><span>دعوت اسلامی</span></a></li>
         </ul>
       </li>
-
       <li class="nav-item has-dropdown" data-priority="5">
         <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="desktopSocialIssuesMenu">
-          <i class="fas fa-users" aria-hidden="true"></i>
-          <span>معاشرتی مسائل</span>
-          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          <i class="fas fa-users" aria-hidden="true"></i><span>معاشرتی مسائل</span><i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
         </button>
-
-        <ul class="dropdown-menu" id="desktopSocialIssuesMenu" aria-label="معاشرتی مسائل">
-          <li class="dropdown-item">
-            <a href="pol.html" class="dropdown-link">
-              <i class="fas fa-syringe" aria-hidden="true"></i>
-              <span>پولیو ویکسینیشن</span>
-            </a>
-          </li>
-          <li class="dropdown-item">
-            <a href="eng.html" class="dropdown-link">
-              <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-              <span>انگریزی تعلیم</span>
-            </a>
-          </li>
-          <li class="dropdown-item">
-            <a href="dem.html" class="dropdown-link">
-              <i class="fas fa-landmark" aria-hidden="true"></i>
-              <span>جمہوریت</span>
-            </a>
-          </li>
-          <li class="dropdown-item">
-            <a href="tv.html" class="dropdown-link">
-              <i class="fas fa-tv" aria-hidden="true"></i>
-              <span>ذرائع ابلاغ</span>
-            </a>
-          </li>
+        <ul class="dropdown-menu" id="desktopSocialIssuesMenu">
+          <li class="dropdown-item"><a href="pol.html" class="dropdown-link"><i class="fas fa-syringe" aria-hidden="true"></i><span>پولیو ویکسینیشن</span></a></li>
+          <li class="dropdown-item"><a href="eng.html" class="dropdown-link"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>انگریزی تعلیم</span></a></li>
+          <li class="dropdown-item"><a href="dem.html" class="dropdown-link"><i class="fas fa-landmark" aria-hidden="true"></i><span>جمہوریت</span></a></li>
+          <li class="dropdown-item"><a href="tv.html" class="dropdown-link"><i class="fas fa-tv" aria-hidden="true"></i><span>ذرائع ابلاغ</span></a></li>
         </ul>
       </li>
-
-      <li class="nav-item" data-priority="6">
-        <a href="../index.html" class="nav-link nav-link--home">
-          <i class="fas fa-home" aria-hidden="true"></i>
-          <span>فکرِ حق ہوم</span>
-        </a>
-      </li>
+      <li class="nav-item" data-priority="6"><a href="../index.html" class="nav-link nav-link--home"><i class="fas fa-home" aria-hidden="true"></i><span>فکرِ حق ہوم</span></a></li>
     </ul>
 
-    <!-- موبائل ٹوگل بٹن -->
     <div class="nav-actions">
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
         <span class="hamburger-lines" aria-hidden="true">
@@ -229,27 +132,15 @@
     </div>
   </nav>
 
-  <!-- موبائل بیک ڈراپ اور ڈراپ ڈاؤن مینیو -->
+  <!-- موبائل مینو -->
   <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
-  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن" aria-hidden="true">
     <ul class="mobile-nav-links">
-      <li>
-        <a href="./index.html" class="mobile-link active" aria-current="page">
-          <i class="fas fa-video" aria-hidden="true"></i>
-          <span>ویڈیو صفحہ اول</span>
-        </a>
-      </li>
-      <li>
-        <a href="./all.html" class="mobile-link">
-          <i class="fas fa-film" aria-hidden="true"></i>
-          <span>تمام ویڈیو حوالہ جات</span>
-        </a>
-      </li>
-
+      <li><a href="./index.html" class="mobile-link active" aria-current="page"><i class="fas fa-video" aria-hidden="true"></i><span>ویڈیو صفحہ اول</span></a></li>
+      <li><a href="./all.html" class="mobile-link"><i class="fas fa-film" aria-hidden="true"></i><span>تمام ویڈیو حوالہ جات</span></a></li>
       <li class="mobile-group is-open">
         <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true" aria-controls="mobileFitneSubmenu">
-          <span><i class="fas fa-shield-halved" aria-hidden="true"></i> ردِّ باطل و فتنے</span>
-          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          <span><i class="fas fa-shield-halved" aria-hidden="true"></i> ردِّ باطل و فتنے</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
         </button>
         <div class="mobile-submenu-wrapper" id="mobileFitneSubmenu">
           <ul class="mobile-submenu">
@@ -259,11 +150,9 @@
           </ul>
         </div>
       </li>
-
       <li class="mobile-group is-open">
         <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true" aria-controls="mobileMovementsSubmenu">
-          <span><i class="fas fa-flag" aria-hidden="true"></i> تحاریک</span>
-          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          <span><i class="fas fa-flag" aria-hidden="true"></i> تحاریک</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
         </button>
         <div class="mobile-submenu-wrapper" id="mobileMovementsSubmenu">
           <ul class="mobile-submenu">
@@ -272,11 +161,9 @@
           </ul>
         </div>
       </li>
-
       <li class="mobile-group is-open">
         <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true" aria-controls="mobileSocialIssuesSubmenu">
-          <span><i class="fas fa-users" aria-hidden="true"></i> معاشرتی مسائل</span>
-          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          <span><i class="fas fa-users" aria-hidden="true"></i> معاشرتی مسائل</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
         </button>
         <div class="mobile-submenu-wrapper" id="mobileSocialIssuesSubmenu">
           <ul class="mobile-submenu">
@@ -287,13 +174,7 @@
           </ul>
         </div>
       </li>
-
-      <li>
-        <a href="../index.html" class="mobile-link">
-          <i class="fas fa-home" aria-hidden="true"></i>
-          <span>فکرِ حق ہوم</span>
-        </a>
-      </li>
+      <li><a href="../index.html" class="mobile-link"><i class="fas fa-home" aria-hidden="true"></i><span>فکرِ حق ہوم</span></a></li>
     </ul>
   </nav>
 </header>
@@ -304,17 +185,12 @@
     <div class="hero-content fade-up">
       <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
       <div class="badge"><i class="fas fa-circle-play" aria-hidden="true"></i> مستند علمی و تحقیقی مخزن</div>
-
       <div class="fh-hero-logo-wrap">
-        <img src="../icon-512.png" alt="فکر حق ویڈیو حوالہ جات لوگو" class="fh-hero-logo-img" width="250" height="250" loading="eager">
+        <img src="../icon-512.png" alt="فکر حق ویڈیو حوالہ جات لوگو" class="fh-hero-logo-img" width="250" height="250">
       </div>
-
       <h1>ویڈیو حوالہ جات</h1>
       <p class="tagline">ابطال، ردِّ شبہات اور فکری و معاشرتی مسائل پر جامع کلپس</p>
-      <p>
-        طویل خطابات اور مناظرات سے منتخب شدہ مستند ویڈیو حوالہ جات کو موضوعاتی کیٹاگریز میں ترتیب دیا گیا ہے تاکہ محققین، خطباء اور قارئین مطلوبہ دلیل تک فوراً پہنچ سکیں۔
-      </p>
-
+      <p>طویل خطابات اور مناظرات سے منتخب شدہ مستند ویڈیو حوالہ جات کو موضوعاتی کیٹاگریز میں ترتیب دیا گیا ہے تاکہ محققین، خطباء اور قارئین مطلوبہ دلیل تک فوراً پہنچ سکیں۔</p>
       <div class="hero-buttons">
         <a href="all.html" class="btn-3d"><i class="fas fa-film" aria-hidden="true"></i> تمام ویڈیو دیکھیں</a>
         <a href="#video-sections" class="btn-3d outline"><i class="fas fa-layer-group" aria-hidden="true"></i> کیٹاگریز ملاحظہ کریں</a>
@@ -322,7 +198,7 @@
     </div>
   </section>
 
-  <!-- کیٹاگریز اور کارڈز -->
+  <!-- کیٹاگریز اور فلٹر -->
   <section id="video-sections">
     <div class="container">
       <div class="section-title">
@@ -330,17 +206,14 @@
         <p>مطلوبہ کیٹاگری منتخب کریں یا تمام ذخیرے کا براہِ راست مطالعہ کیجیے</p>
       </div>
 
-      <!-- فلٹر بار -->
-      <div class="fh-video-toolbar" role="tablist" aria-label="ویڈیو کیٹاگری فلٹر">
-        <button type="button" class="fh-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">سب شعبے (10)</button>
-        <button type="button" class="fh-filter-btn" data-filter="fitne" role="tab" aria-selected="false">ردِّ باطل و فتنے (3)</button>
-        <button type="button" class="fh-filter-btn" data-filter="movements" role="tab" aria-selected="false">تحاریک و جماعتیں (2)</button>
-        <button type="button" class="fh-filter-btn" data-filter="social" role="tab" aria-selected="false">معاشرتی و فکری مسائل (4)</button>
+      <div class="fh-video-toolbar" aria-label="ویڈیو کیٹاگری فلٹر">
+        <button type="button" class="fh-filter-btn is-active" data-filter="all" aria-pressed="true">سب شعبے (10)</button>
+        <button type="button" class="fh-filter-btn" data-filter="fitne" aria-pressed="false">ردِّ باطل و فتنے (3)</button>
+        <button type="button" class="fh-filter-btn" data-filter="movements" aria-pressed="false">تحاریک و جماعتیں (2)</button>
+        <button type="button" class="fh-filter-btn" data-filter="social" aria-pressed="false">معاشرتی و فکری مسائل (4)</button>
       </div>
 
       <div class="categories-grid fh-hub-grid">
-
-        <!-- 0. تمام ویڈیو -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="all">
           <div class="fh-card-body">
             <div>
@@ -349,13 +222,10 @@
               <h3>تمام ویڈیو حوالہ جات</h3>
               <p>مخزن میں شامل تمام ابطال، علمی تردیدات اور فکری و تحقیقی حوالہ جات پر مشتمل ویڈیو کلپس کا مکمل ذخیرہ۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="all.html" class="btn-3d fh-hub-btn"><i class="fas fa-play-circle" aria-hidden="true"></i> تمام ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="all.html" class="btn-3d fh-hub-btn"><i class="fas fa-play-circle" aria-hidden="true"></i> تمام ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 1. مرزا انجینئر جہلمی -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="fitne">
           <div class="fh-card-body">
             <div>
@@ -364,13 +234,10 @@
               <h3>مرزا انجینئر جہلمی کے متعلق</h3>
               <p>بیانات، دعوؤں اور شبہات کے ابطال، مناظراتی دلائل اور اکابر و علماءِ اہلسنت کے مستند رد پر مشتمل کلپس۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="imr.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="imr.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 2. پیر نصیر الدین نصیر -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="fitne">
           <div class="fh-card-body">
             <div>
@@ -379,13 +246,10 @@
               <h3>پیر نصیر الدین نصیر کے متعلق</h3>
               <p>منسوب یا پیش کیے جانے والے اشکالات و شبہات، علمی تجزیے اور تحقیقی حوالہ جات کا منظم مجموعہ۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="prn.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="prn.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 3. ردِ روافض -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="fitne">
           <div class="fh-card-body">
             <div>
@@ -394,37 +258,26 @@
               <h3>ردِ روافض کے متعلق</h3>
               <p>رافضی عقائد و شبہات کے ابطال، تحفظِ ناموسِ صحابہؓ و اہلِ بیتؓ اور مستند تاریخی و روایتی دلائل۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="rfz.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="rfz.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 4. تحریک لبیک پاکستان -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="movements">
           <div class="fh-card-body">
             <div>
               <span class="fh-cat-badge">تحاریک و جماعتیں</span>
               <div class="cat-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 20h10"></path>
-                  <path d="M5 20v-6h4v6"></path>
-                  <path d="M7 14V4l13 5"></path>
-                  <path d="M7 7l10 3"></path>
-                  <path d="M18 9v6"></path>
-                  <circle cx="18" cy="16" r="1.5"></circle>
+                  <path d="M2 20h10"></path><path d="M5 20v-6h4v6"></path><path d="M7 14V4l13 5"></path><path d="M7 7l10 3"></path><path d="M18 9v6"></path><circle cx="18" cy="16" r="1.5"></circle>
                 </svg>
               </div>
               <h3>تحریکِ لبیک پاکستان کے متعلق</h3>
               <p>دعوؤں، مواقف اور فکری و عملی پہلوؤں پر ابطال، تنقیدی جائزے اور مستند دلائل پر مبنی ویڈیو حوالہ جات۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="tlp.html" class="btn-3d fh-hub-btn"><i class="fas fa-bullhorn" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="tlp.html" class="btn-3d fh-hub-btn"><i class="fas fa-bullhorn" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 5. دعوت اسلامی -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="movements">
           <div class="fh-card-body">
             <div>
@@ -433,13 +286,10 @@
               <h3>دعوتِ اسلامی کے متعلق</h3>
               <p>منہج، تنظیمی امور اور علمی و شرعی حوالے سے زیرِ بحث نکات پر تحقیقی ویڈیو حوالہ جات۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="dei.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="dei.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 6. پولیو ویکسینیشن -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="social">
           <div class="fh-card-body">
             <div>
@@ -448,13 +298,10 @@
               <h3>پولیو ویکسینیشن</h3>
               <p>طبی، شرعی اور معاشرتی پہلوؤں سے متعلق علماء کے بیانات اور تحقیقی حوالہ جات کا مجموعہ۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="pol.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="pol.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 7. انگریزی تعلیم -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="social">
           <div class="fh-card-body">
             <div>
@@ -463,13 +310,10 @@
               <h3>انگریزی تعلیم و نصاب</h3>
               <p>تعلیمی نظام، فکری اثرات اور دینی و دنیاوی توازن پر مستند علمی ملاحظات و حوالہ جات۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="eng.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="eng.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 8. جمہوریت -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="social">
           <div class="fh-card-body">
             <div>
@@ -478,13 +322,10 @@
               <h3>جمہوریت و نظامِ سیاست</h3>
               <p>شرعی اصولوں، حاکمیتِ الٰہیہ اور عصری سیاسی نظام کے تقابلی جائزے پر ویڈیو حوالہ جات۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="dem.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="dem.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
 
-        <!-- 9. ذرائع ابلاغ -->
         <article class="cat-card fh-hub-card fh-cat-card" data-group="social">
           <div class="fh-card-body">
             <div>
@@ -493,17 +334,14 @@
               <h3>ذرائع ابلاغ و میڈیا</h3>
               <p>ٹی وی، سوشل میڈیا اور ڈیجیٹل فتنے کے اخلاقی و شرعی پہلوؤں پر رہنما ویڈیو کلپس۔</p>
             </div>
-            <div class="fh-card-action">
-              <a href="tv.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a>
-            </div>
+            <div class="fh-card-action"><a href="tv.html" class="btn-3d fh-hub-btn"><i class="fas fa-video" aria-hidden="true"></i> متعلقہ ویڈیو دیکھیں</a></div>
           </div>
         </article>
-
       </div>
     </div>
   </section>
 
-  <!-- مقصدِ ترتیب و تعارف -->
+  <!-- تعارف اور شماریات -->
   <section id="about-videos" aria-labelledby="about-heading">
     <div class="container">
       <div class="about-section">
@@ -511,9 +349,7 @@
           <h2 id="about-heading">مقصدِ ترتیب و فوری رسائی</h2>
           <p>تحقیق، استدلال اور منظم حوالہ جاتی رہنمائی</p>
         </div>
-        <p>
-          <strong>فکرِ حق ویڈیو حوالہ جات</strong> کا بنیادی مقصد قارئین و ناظرین کو طویل بیانات میں سے مطلوبہ موضوع کے عین مطابق مختصر، جامع اور مستند ویڈیو حوالہ جات فراہم کرنا ہے، تاکہ حقائق کی تحقیق اور علمی رہنمائی بآسانی میسر آ سکے۔
-        </p>
+        <p><strong>فکرِ حق ویڈیو حوالہ جات</strong> کا بنیادی مقصد قارئین و ناظرین کو طویل بیانات میں سے مطلوبہ موضوع کے عین مطابق مختصر، جامع اور مستند ویڈیو حوالہ جات فراہم کرنا ہے، تاکہ حقائق کی تحقیق اور علمی رہنمائی بآسانی میسر آ سکے۔</p>
 
         <div class="fh-cta-row">
           <a href="all.html" class="btn-3d small"><i class="fas fa-film" aria-hidden="true"></i> تمام ویڈیو</a>
@@ -525,68 +361,41 @@
         </div>
 
         <div class="stats">
-          <div class="stat-box">
-            <div class="stat-num">10</div>
-            <div class="stat-label">منظم ویڈیو شعبہ جات</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">100%</div>
-            <div class="stat-label">مستند حوالہ جاتی کلپس</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">فوری</div>
-            <div class="stat-label">فلٹر اور موضوع وار رسائی</div>
-          </div>
+          <div class="stat-box"><div class="stat-num">10</div><div class="stat-label">منظم ویڈیو شعبہ جات</div></div>
+          <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">مستند حوالہ جاتی کلپس</div></div>
+          <div class="stat-box"><div class="stat-num">فوری</div><div class="stat-label">فلٹر اور موضوع وار رسائی</div></div>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
-  <div class="fh-footer-inner" id="fhpage-footer-inner-box">
-    <div class="fh-footer-brand" id="fhpage-footer-brand-box">
-      <h3 class="fh-footer-title" id="fhpage-footer-brand-title">فکر حق</h3>
-      <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
+<!-- فوتر اور لائیو کاؤنٹر -->
+<footer class="fh-footer" id="fhpage-custom-footer">
+  <div class="fh-footer-inner">
+    <div class="fh-footer-brand">
+      <h3 class="fh-footer-title">فکر حق</h3>
+      <p class="fh-footer-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
     </div>
 
-    <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
-      <div class="fh-stat-pill" id="fhpage-total-visits-pill">
-        <span class="fh-stat-label" id="fhpage-total-visits-label">کُل زائرین</span>
-        <strong class="fh-stat-value" id="fhpage-total-visits-count">0</strong>
-      </div>
-      <div class="fh-stat-pill" id="fhpage-page-visits-pill">
-        <span class="fh-stat-label" id="fhpage-page-visits-label">اس صفحے کے زائرین</span>
-        <strong class="fh-stat-value" id="fhpage-page-visits-count">0</strong>
-      </div>
-      <div class="fh-stat-pill" id="fhpage-total-views-pill">
-        <span class="fh-stat-label" id="fhpage-total-views-label">کُل ملاحظات</span>
-        <strong class="fh-stat-value" id="fhpage-total-views-count">0</strong>
-      </div>
-      <div class="fh-stat-pill" id="fhpage-page-views-pill">
-        <span class="fh-stat-label" id="fhpage-page-views-label">اس صفحے کے ملاحظات</span>
-        <strong class="fh-stat-value" id="fhpage-page-views-count">0</strong>
-      </div>
-      <div class="fh-stat-pill fh-stat-live" id="fhpage-live-total-pill">
-        <span class="fh-stat-label" id="fhpage-live-total-label">ویب سائٹ پر آن لائن</span>
-        <strong class="fh-stat-value" id="fhpage-live-total-count">...</strong>
-      </div>
-      <div class="fh-stat-pill fh-stat-live" id="fhpage-live-page-pill">
-        <span class="fh-stat-label" id="fhpage-live-page-label">اس صفحے پر آن لائن زائرین</span>
-        <strong class="fh-stat-value" id="fhpage-live-page-count">...</strong>
-      </div>
+    <div class="fh-footer-stats" aria-label="وزٹ شماریات">
+      <div class="fh-stat-pill"><span class="fh-stat-label">کُل زائرین</span><strong class="fh-stat-value" id="fhpage-total-visits-count">0</strong></div>
+      <div class="fh-stat-pill"><span class="fh-stat-label">اس صفحے کے زائرین</span><strong class="fh-stat-value" id="fhpage-page-visits-count">0</strong></div>
+      <div class="fh-stat-pill"><span class="fh-stat-label">کُل ملاحظات</span><strong class="fh-stat-value" id="fhpage-total-views-count">0</strong></div>
+      <div class="fh-stat-pill"><span class="fh-stat-label">اس صفحے کے ملاحظات</span><strong class="fh-stat-value" id="fhpage-page-views-count">0</strong></div>
+      <div class="fh-stat-pill fh-stat-live"><span class="fh-stat-label">ویب سائٹ پر آن لائن</span><strong class="fh-stat-value" id="fhpage-live-total-count">...</strong></div>
+      <div class="fh-stat-pill fh-stat-live"><span class="fh-stat-label">اس صفحے پر آن لائن زائرین</span><strong class="fh-stat-value" id="fhpage-live-page-count">...</strong></div>
     </div>
 
-    <div class="fh-footer-bottom" id="fhpage-footer-bottom-bar">
-      <p class="fh-copyright" id="fhpage-copyright-text">
-        &copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکر حق</strong> — جملہ حقوق محفوظ ہیں۔
-      </p>
+    <div class="fh-footer-bottom">
+      <p class="fh-copyright">&copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکر حق</strong> — جملہ حقوق محفوظ ہیں۔</p>
     </div>
   </div>
 </footer>
 
+<!-- کیٹاگری فلٹر اسکرپٹ -->
 <script>
-  (function () {
+  (() => {
     const buttons = document.querySelectorAll('.fh-filter-btn');
     const cards = document.querySelectorAll('.fh-cat-card');
     if (!buttons.length || !cards.length) return;
@@ -597,14 +406,10 @@
         buttons.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
+          b.setAttribute('aria-pressed', String(active));
         });
         cards.forEach((card) => {
-          if (filter === 'all') {
-            card.hidden = false;
-            return;
-          }
-          card.hidden = card.dataset.group !== filter;
+          card.hidden = filter !== 'all' && card.dataset.group !== filter;
         });
       });
     });
