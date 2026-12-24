@@ -925,7 +925,7 @@ a.new-tag,
 }
 
 /* ===== پریمیم تقسیم کرنے کی لکیر ===== */
-hr {
+hr.divider {
   border: 0;
   height: 2px;
   width: min(90%, 720px);
