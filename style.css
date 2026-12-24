@@ -942,32 +942,29 @@ a.new-tag,
   border-radius: 999px;
 }
 
-/* ===== پریمیم کارڈ ہیڈنگ سٹائل (Center) ===== */
+/* ===== پریمیم کارڈ ہیڈنگ سٹائل (مطلوبہ صفات کے ساتھ) ===== */
 .fh-heading {
   position: relative;
-  display: table;
-  margin: 2rem auto 2.5rem auto;
-  padding: 1.15rem 3rem 1.35rem 3rem;
-  text-align: center;
-  
+  display: block;
+  margin: 0 auto 20px auto;
+  padding: 0;
+  border-radius: 20px;
+  direction: ltr;
+  unicode-bidi: embed;
+  width: 100%;
+  max-width: 700px;
+  box-sizing: border-box;
+
   /* پریمیم کریم کارڈ بیک گراؤنڈ اور بارڈر */
   background: var(--cream);
   border: 1px solid var(--pink-2);
-  border-radius: 18px;
-  
-  /* گہرا اور پریمیم 3D سایہ (Eleveted Card Effect) */
+
+  /* گہرا اور پریمیم 3D سایہ */
   box-shadow: var(--top-highlight), var(--elevated-shadow);
-  
-  /* فونٹ اور ٹیکسٹ سیٹنگز */
-  font-family: inherit;
-  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
-  font-weight: 800;
-  line-height: 1.4;
-  color: var(--dark);
-  
+
   overflow: hidden;
-  transition: transform 0.45s var(--ease-smooth), 
-              box-shadow 0.45s var(--ease-smooth), 
+  transition: transform 0.45s var(--ease-smooth),
+              box-shadow 0.45s var(--ease-smooth),
               border-color 0.45s var(--ease-smooth);
 }
 
@@ -980,6 +977,22 @@ a.new-tag,
   right: 0;
   height: 4px;
   background: var(--gradient-main);
+  z-index: 2;
+}
+
+/* کارڈ کے اندر اردو/RTL ٹیکسٹ اور متوازن پیڈنگ */
+.fh-heading > span {
+  display: block;
+  direction: rtl;
+  unicode-bidi: isolate;
+  padding: 1.15rem 2.25rem 1.45rem 2.25rem;
+  text-align: center;
+  font-family: inherit;
+  font-size: clamp(1.35rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--dark);
+  box-sizing: border-box;
 }
 
 /* ہیڈنگ کے نیچے درمیان میں خوبصورت گریڈینٹ لائن */
@@ -989,7 +1002,7 @@ a.new-tag,
   bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 55px;
+  width: 60px;
   height: 3.5px;
   border-radius: 50px;
   background: var(--gradient-premium);
@@ -997,7 +1010,7 @@ a.new-tag,
   transition: width 0.5s var(--ease-smooth);
 }
 
-/* ماؤس لے جانے (Hover) پر پریمیم کارڈ اینیمیشن */
+/* ہوور پر پریمیم کارڈ اینیمیشن */
 .fh-heading:hover {
   transform: translateY(-4px);
   border-color: var(--pink-3);
@@ -1005,13 +1018,12 @@ a.new-tag,
 }
 
 .fh-heading:hover::after {
-  width: 95px;
+  width: 110px;
 }
 
-/* موبائل اسکرین کے لیے بہترین پیڈنگ */
+/* موبائل اسکرین کے لیے پیڈنگ */
 @media (max-width: 600px) {
-  .fh-heading {
-    padding: 0.9rem 1.8rem 1.2rem 1.8rem;
-    border-radius: 14px;
+  .fh-heading > span {
+    padding: 0.95rem 1.25rem 1.3rem 1.25rem;
   }
 }
