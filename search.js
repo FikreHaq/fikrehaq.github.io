@@ -1,4 +1,4 @@
-Document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function() {
     const ROOT_CONTAINER_SELECTOR = 'body'; 
 
     const fileIcons = {
