@@ -106,7 +106,7 @@
       </a>
     </div>
 
-    <!-- ڈیسک ٹاپ نیویگیشن لنکس (بغیر تکرار) -->
+    <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
     <ul class="nav-links" id="desktopNavLinks">
       <li class="nav-item" data-priority="1">
         <a href="./index.html" class="nav-link active" aria-current="page">
@@ -152,13 +152,13 @@
       </li>
 
       <li class="nav-item has-dropdown" data-priority="4">
-        <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="desktopTopicsMenu">
-          <i class="fas fa-layer-group" aria-hidden="true"></i>
-          <span>تحاریک و معاشرتی مسائل</span>
+        <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="desktopMovementsMenu">
+          <i class="fas fa-flag" aria-hidden="true"></i>
+          <span>تحاریک</span>
           <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
         </button>
 
-        <ul class="dropdown-menu" id="desktopTopicsMenu" aria-label="تحاریک و معاشرتی مسائل">
+        <ul class="dropdown-menu" id="desktopMovementsMenu" aria-label="تحاریک">
           <li class="dropdown-item">
             <a href="tlp.html" class="dropdown-link">
               <i class="fas fa-bullhorn" aria-hidden="true"></i>
@@ -171,6 +171,17 @@
               <span>دعوت اسلامی</span>
             </a>
           </li>
+        </ul>
+      </li>
+
+      <li class="nav-item has-dropdown" data-priority="5">
+        <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="desktopSocialIssuesMenu">
+          <i class="fas fa-users" aria-hidden="true"></i>
+          <span>معاشرتی مسائل</span>
+          <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+        </button>
+
+        <ul class="dropdown-menu" id="desktopSocialIssuesMenu" aria-label="معاشرتی مسائل">
           <li class="dropdown-item">
             <a href="pol.html" class="dropdown-link">
               <i class="fas fa-syringe" aria-hidden="true"></i>
@@ -198,7 +209,7 @@
         </ul>
       </li>
 
-      <li class="nav-item" data-priority="5">
+      <li class="nav-item" data-priority="6">
         <a href="../index.html" class="nav-link nav-link--home">
           <i class="fas fa-home" aria-hidden="true"></i>
           <span>فکرِ حق ہوم</span>
@@ -250,14 +261,25 @@
       </li>
 
       <li class="mobile-group is-open">
-        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true" aria-controls="mobileTopicsSubmenu">
-          <span><i class="fas fa-layer-group" aria-hidden="true"></i> تحاریک و معاشرتی مسائل</span>
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true" aria-controls="mobileMovementsSubmenu">
+          <span><i class="fas fa-flag" aria-hidden="true"></i> تحاریک</span>
           <i class="fas fa-chevron-down" aria-hidden="true"></i>
         </button>
-        <div class="mobile-submenu-wrapper" id="mobileTopicsSubmenu">
+        <div class="mobile-submenu-wrapper" id="mobileMovementsSubmenu">
           <ul class="mobile-submenu">
             <li><a href="tlp.html" class="mobile-link"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>تحریک لبیک پاکستان</span></a></li>
             <li><a href="dei.html" class="mobile-link"><i class="fas fa-mosque" aria-hidden="true"></i><span>دعوت اسلامی</span></a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="mobile-group is-open">
+        <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="true" aria-controls="mobileSocialIssuesSubmenu">
+          <span><i class="fas fa-users" aria-hidden="true"></i> معاشرتی مسائل</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-submenu-wrapper" id="mobileSocialIssuesSubmenu">
+          <ul class="mobile-submenu">
             <li><a href="pol.html" class="mobile-link"><i class="fas fa-syringe" aria-hidden="true"></i><span>پولیو ویکسینیشن</span></a></li>
             <li><a href="eng.html" class="mobile-link"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>انگریزی تعلیم</span></a></li>
             <li><a href="dem.html" class="mobile-link"><i class="fas fa-landmark" aria-hidden="true"></i><span>جمہوریت</span></a></li>
