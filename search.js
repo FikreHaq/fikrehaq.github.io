@@ -99,9 +99,9 @@ document.addEventListener("DOMContentLoaded", function() {
                         if (isCompressLink || ["ZIP", "RAR", "7Z", "TAR", "GZ", "ISO"].includes(fileExt)) {
                             categoryType = "zip"; iconHtml = fileIcons.ZIP; matchedCategory = true;
                             if (isCompressLink && fileExt === "LINK") fileExt = "ZIP";
-                        } else if (["MP3", "WAV", "M4A", "WMA", "AMR", "OGG"].includes(fileExt)) {
+                        } else if (["MP3", "WAV", "M4A", "WMA", "AMR", "OGG", "AAC"].includes(fileExt)) {
                             categoryType = "audio"; iconHtml = fileIcons.AUDIO; matchedCategory = true;
-                        } else if (["MP4", "MKV", "AVI", "MOV", "WMV", "FLV", "3GP"].includes(fileExt)) {
+                        } else if (["MP4", "MKV", "AVI", "MOV", "WMV", "FLV", "3GP", "WEBM"].includes(fileExt)) {
                             categoryType = "video"; iconHtml = fileIcons.VIDEO; matchedCategory = true;
                         } else if (fileExt === "PDF") {
                             categoryType = "pdf"; iconHtml = fileIcons.PDF; matchedCategory = true;
