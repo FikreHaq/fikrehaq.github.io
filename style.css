@@ -942,18 +942,20 @@ a.new-tag,
   border-radius: 999px;
 }
 
-/* ===== پریمیم کارڈ ہیڈنگ سٹائل (مطلوبہ صفات کے ساتھ) ===== */
+/* ===== پریمیم کارڈ ہیڈنگ سٹائل (متوازن اونچائی اور سینٹر) ===== */
 .fh-heading {
   position: relative;
   display: block;
   margin: 0 auto 20px auto;
-  padding: 0;
+  padding: 1.35rem 2.25rem 1.65rem 2.25rem;
+  min-height: 88px;
   border-radius: 20px;
   direction: ltr;
   unicode-bidi: embed;
   width: 100%;
   max-width: 700px;
   box-sizing: border-box;
+  text-align: center;
 
   /* پریمیم کریم کارڈ بیک گراؤنڈ اور بارڈر */
   background: var(--cream);
@@ -961,6 +963,13 @@ a.new-tag,
 
   /* گہرا اور پریمیم 3D سایہ */
   box-shadow: var(--top-highlight), var(--elevated-shadow);
+
+  /* متن کی ترتیب اور نستعلیق کے لیے مناسب اونچائی */
+  font-family: inherit;
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--dark);
 
   overflow: hidden;
   transition: transform 0.45s var(--ease-smooth),
@@ -975,38 +984,31 @@ a.new-tag,
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 4.5px;
   background: var(--gradient-main);
   z-index: 2;
 }
 
-/* کارڈ کے اندر اردو/RTL ٹیکسٹ اور متوازن پیڈنگ */
+/* اگر اندر span ہو تو اس کی سمت اور سانس لینے کی جگہ برقرار رہے */
 .fh-heading > span {
   display: block;
   direction: rtl;
   unicode-bidi: isolate;
-  padding: 1.15rem 2.25rem 1.45rem 2.25rem;
   text-align: center;
-  font-family: inherit;
-  font-size: clamp(1.35rem, 2.8vw, 2.15rem);
-  font-weight: 800;
-  line-height: 1.45;
-  color: var(--dark);
-  box-sizing: border-box;
 }
 
 /* ہیڈنگ کے نیچے درمیان میں خوبصورت گریڈینٹ لائن */
 .fh-heading::after {
   content: "";
   position: absolute;
-  bottom: 10px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  width: 60px;
-  height: 3.5px;
+  width: 72px;
+  height: 4px;
   border-radius: 50px;
   background: var(--gradient-premium);
-  box-shadow: 0 2px 6px var(--shadow-pink);
+  box-shadow: 0 2px 8px var(--shadow-pink);
   transition: width 0.5s var(--ease-smooth);
 }
 
@@ -1018,12 +1020,14 @@ a.new-tag,
 }
 
 .fh-heading:hover::after {
-  width: 110px;
+  width: 135px;
 }
 
-/* موبائل اسکرین کے لیے پیڈنگ */
+/* موبائل اسکرین کے لیے پیڈنگ اور اونچائی */
 @media (max-width: 600px) {
-  .fh-heading > span {
-    padding: 0.95rem 1.25rem 1.3rem 1.25rem;
+  .fh-heading {
+    min-height: 76px;
+    padding: 1.1rem 1.25rem 1.45rem 1.25rem;
+    line-height: 1.65;
   }
 }
