@@ -564,3 +564,151 @@
     z-index: 1990;
   }
 }
+
+/* ===== پریمیم سرکاری چینلز و حسابات کارڈ ===== */
+.fh-social-premium-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #FFFFFF 0%, #FDF8F2 58%, #F5E6D3 100%);
+  border: 1px solid rgba(212, 165, 116, 0.58);
+  border-radius: 28px;
+  padding: 36px 28px;
+  margin-top: 28px;
+  box-shadow: var(--top-highlight), var(--elevated-shadow);
+}
+
+.fh-social-premium-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--gradient-main);
+}
+
+.fh-social-premium-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.fh-social-premium-head .badge {
+  margin-bottom: 14px;
+}
+
+.fh-social-premium-head h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+  color: var(--brown-3);
+  margin-bottom: 8px;
+}
+
+.fh-social-premium-head p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--brown-2);
+  font-size: 1rem;
+  line-height: 1.95;
+}
+
+.fh-social-premium-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.fh-social-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF9F4 100%);
+  border: 1px solid rgba(212, 165, 116, 0.48);
+  box-shadow:
+    var(--top-highlight),
+    0 10px 22px -6px rgba(61, 40, 23, 0.12);
+  color: var(--dark);
+  transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth), border-color 0.25s ease;
+}
+
+.fh-social-tile:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--pink-3);
+  box-shadow: var(--top-highlight), var(--elevated-hover);
+}
+
+.fh-social-tile-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  color: #ffffff;
+  box-shadow: 0 8px 16px -4px rgba(61, 40, 23, 0.24);
+}
+
+.fh-social-tile.is-whatsapp .fh-social-tile-icon {
+  background: linear-gradient(135deg, #25D366 0%, #16A34A 100%);
+}
+
+.fh-social-tile.is-facebook .fh-social-tile-icon {
+  background: linear-gradient(135deg, #1877F2 0%, #1D4ED8 100%);
+}
+
+.fh-social-tile.is-telegram .fh-social-tile-icon {
+  background: linear-gradient(135deg, #2AABEE 0%, #1B87C4 100%);
+}
+
+.fh-social-tile.is-instagram .fh-social-tile-icon {
+  background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%);
+}
+
+.fh-social-tile.is-x .fh-social-tile-icon {
+  background: linear-gradient(135deg, #2D2A26 0%, #111111 100%);
+}
+
+.fh-social-tile-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.fh-social-tile-text strong {
+  color: var(--brown-3);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.fh-social-tile-text small {
+  color: var(--brown-2);
+  font-size: 0.85rem;
+}
+
+.fh-social-tile-arrow {
+  color: var(--brown-1);
+  font-size: 0.9rem;
+  transition: transform 0.25s var(--ease-smooth), color 0.25s ease;
+}
+
+.fh-social-tile:hover .fh-social-tile-arrow {
+  transform: translate3d(-3px, -2px, 0);
+  color: var(--brown-3);
+}
+
+@media (max-width: 600px) {
+  .fh-social-premium-card {
+    padding: 26px 18px;
+    border-radius: 22px;
+  }
+
+  .fh-social-premium-grid {
+    grid-template-columns: 1fr;
+  }
+}
