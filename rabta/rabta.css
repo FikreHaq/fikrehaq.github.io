@@ -541,3 +541,26 @@
     padding: 22px 16px;
   }
 }
+
+@media (max-width: 750px) {
+  #siteNavbar.navbar {
+    z-index: 2000;
+    isolation: isolate;
+  }
+
+  #siteNavbar .mobile-dropdown.is-open {
+    z-index: 2050;
+    pointer-events: auto;
+  }
+
+  #siteNavbar .mobile-dropdown .mobile-link,
+  #siteNavbar .mobile-dropdown .mobile-link * {
+    pointer-events: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  #mobileBackdrop.is-open {
+    z-index: 1990;
+  }
+}
