@@ -1,37 +1,12 @@
-:root {
-  --pink-1: #F5E6D3;
-  --pink-2: #E8C9B0;
-  --pink-3: #D4A574;
-  --brown-1: #B8866B;
-  --brown-2: #8B5E3C;
-  --brown-3: #6B4423;
-  --gold: #C9A88A;
-  --cream: #FBF4EC;
-  --dark: #3D2817;
-  --shadow-pink: rgba(184, 134, 107, 0.35);
-  --shadow-brown: rgba(107, 68, 35, 0.45);
-  --gradient-main: linear-gradient(135deg, #D4A574 0%, #B8866B 50%, #8B5E3C 100%);
-  --gradient-soft: linear-gradient(135deg, #F5E6D3 0%, #E8C9B0 100%);
-  --gradient-premium: linear-gradient(135deg, #C9A88A 0%, #D4A574 50%, #B8866B 100%);
-}
-
-body {
-  font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
-  color: var(--dark);
-  background-color: var(--cream);
-  line-height: 2.1;
-  overflow-x: hidden;
-}
-
-/* صفحہ رابطہ کا بالائی حصہ */
+/* ===== صفحہ رابطہ اسٹائل (فکر حق تھیم سے ہم آہنگ) ===== */
 .contact-hero {
   background: linear-gradient(135deg, var(--dark) 0%, var(--brown-3) 55%, var(--brown-2) 100%);
   color: var(--cream);
-  padding: 68px 20px 56px;
+  padding: 72px 20px 64px;
   text-align: center;
   position: relative;
   border-bottom: 4px solid var(--pink-3);
-  box-shadow: 0 10px 28px var(--shadow-brown);
+  box-shadow: 0 12px 30px var(--shadow-brown);
 }
 
 .contact-hero-inner {
@@ -54,25 +29,45 @@ body {
 }
 
 .contact-hero h1 {
-  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-family: 'Amiri', serif;
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
   font-weight: 700;
   margin: 8px 0 12px;
   color: var(--cream);
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .contact-hero p {
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   color: var(--pink-1);
-  max-width: 640px;
-  margin: 0 auto;
-  line-height: 2.1;
+  max-width: 650px;
+  margin: 0 auto 22px;
+  line-height: 2.05;
 }
 
-/* مرکزی رابطہ سیکشن */
+.contact-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  color: var(--cream);
+  background: rgba(245, 230, 211, 0.12);
+  border: 1px solid rgba(232, 201, 176, 0.35);
+}
+
+/* مرکزی لے آؤٹ */
 .contact-main-section {
-  max-width: 1080px;
-  margin: -34px auto 60px;
+  max-width: 1120px;
+  margin: -34px auto 64px;
   padding: 0 18px;
   position: relative;
   z-index: 2;
@@ -87,19 +82,20 @@ body {
 
 /* رہنمائی کارڈ */
 .contact-info-card {
-  background: var(--gradient-soft);
-  border: 1px solid var(--pink-3);
-  border-radius: 20px;
+  background: linear-gradient(165deg, #FFFFFF 0%, #FDF8F2 55%, #F5E6D3 100%);
+  border: 1px solid rgba(212, 165, 116, 0.65);
+  border-radius: 22px;
   padding: 28px 24px;
-  box-shadow: 0 12px 30px var(--shadow-pink);
+  box-shadow: var(--top-highlight), var(--elevated-shadow);
 }
 
 .contact-info-card h2 {
-  font-size: 1.45rem;
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
   color: var(--dark);
   margin: 0 0 10px;
   padding-bottom: 12px;
-  border-bottom: 2px solid var(--pink-3);
+  border-bottom: 2px solid var(--pink-2);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -124,18 +120,18 @@ body {
 .contact-point-item {
   background: var(--cream);
   border: 1px solid var(--pink-2);
-  border-radius: 14px;
+  border-radius: 15px;
   padding: 14px 16px;
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), border-color 0.25s ease;
 }
 
 .contact-point-item:hover {
   transform: translateY(-2px);
   border-color: var(--brown-2);
-  box-shadow: 0 6px 18px var(--shadow-pink);
+  box-shadow: 0 8px 20px var(--shadow-pink);
 }
 
 .contact-point-icon {
@@ -149,7 +145,7 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 1.05rem;
-  box-shadow: 0 4px 12px var(--shadow-pink);
+  box-shadow: 0 5px 12px var(--shadow-pink);
 }
 
 .contact-point-title {
@@ -167,11 +163,11 @@ body {
   line-height: 1.9;
 }
 
-/* سرکاری چینلز باکس */
+/* سرکاری چینلز */
 .contact-channels-box {
-  margin-top: 20px;
+  margin-top: 22px;
   padding-top: 18px;
-  border-top: 1.5px solid var(--pink-3);
+  border-top: 1.5px solid var(--pink-2);
 }
 
 .contact-channels-box h3 {
@@ -201,14 +197,23 @@ body {
   text-decoration: none;
   font-size: 0.92rem;
   font-weight: 600;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.contact-channel-link i {
+.contact-channel-link span {
+  flex: 1;
+}
+
+.contact-channel-link i:first-child {
   width: 24px;
   text-align: center;
   color: var(--brown-2);
   font-size: 1.05rem;
+}
+
+.contact-link-arrow {
+  font-size: 0.78rem;
+  opacity: 0.65;
 }
 
 .contact-channel-link:hover {
@@ -220,26 +225,57 @@ body {
 
 .contact-channel-link:hover i {
   color: var(--cream);
+  opacity: 1;
+}
+
+.contact-handle-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: rgba(251, 244, 236, 0.85);
+  border: 1px dashed var(--brown-1);
 }
 
 .contact-handle-note {
-  margin: 12px 0 0;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: rgba(251, 244, 236, 0.72);
-  border: 1px dashed var(--brown-1);
+  margin: 0;
   color: var(--brown-3);
   font-size: 0.86rem;
-  line-height: 1.85;
 }
 
-/* پیغام بھیجنے کا کارڈ */
-.contact-form-card {
-  background: var(--cream);
+.fh-copy-handle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 8px;
   border: 1px solid var(--pink-3);
-  border-radius: 20px;
+  background: var(--cream);
+  color: var(--brown-3);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.fh-copy-handle-btn:hover,
+.fh-copy-handle-btn.is-copied {
+  background: var(--gradient-main);
+  color: var(--cream);
+  border-color: var(--brown-3);
+}
+
+/* فارم کارڈ */
+.contact-form-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--cream) 100%);
+  border: 1px solid rgba(212, 165, 116, 0.68);
+  border-radius: 22px;
   padding: 32px 28px;
-  box-shadow: 0 14px 34px var(--shadow-brown);
+  box-shadow: var(--top-highlight), var(--elevated-hover);
 }
 
 .contact-form-header {
@@ -250,7 +286,8 @@ body {
 }
 
 .contact-form-header h2 {
-  font-size: 1.55rem;
+  font-family: 'Amiri', serif;
+  font-size: 1.6rem;
   color: var(--brown-3);
   margin: 0 0 6px;
 }
@@ -261,8 +298,38 @@ body {
   font-size: 0.98rem;
 }
 
+.fh-honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.req-mark {
+  color: var(--brown-3);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .fh-contact-form .form-group {
   margin-bottom: 18px;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.char-counter {
+  font-size: 0.82rem;
+  color: var(--brown-2);
+  direction: ltr;
 }
 
 .fh-contact-form label {
@@ -285,9 +352,8 @@ body {
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.85;
-  box-sizing: border-box;
   outline: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
 }
 
 .fh-contact-form select {
@@ -304,19 +370,24 @@ body {
 .fh-contact-form input:focus,
 .fh-contact-form select:focus,
 .fh-contact-form textarea:focus {
-  background-color: var(--cream);
+  background-color: #FFFFFF;
   border-color: var(--brown-2);
   box-shadow: 0 0 0 4px var(--shadow-pink);
 }
 
+.fh-contact-form .is-invalid {
+  border-color: #9b2c2c !important;
+  box-shadow: 0 0 0 3px rgba(155, 44, 44, 0.16) !important;
+}
+
 .fh-contact-form textarea {
-  min-height: 145px;
+  min-height: 150px;
   resize: vertical;
 }
 
 .form-help-text {
   display: block;
-  margin-top: 6px;
+  margin: -10px 0 18px;
   color: var(--brown-2);
   font-size: 0.86rem;
   line-height: 1.8;
@@ -330,7 +401,7 @@ body {
   background: var(--gradient-main);
   color: var(--cream);
   font-family: inherit;
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -344,11 +415,10 @@ body {
 .fh-submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   filter: brightness(1.04);
-  box-shadow: 0 12px 24px var(--shadow-brown);
 }
 
 .fh-submit-btn:disabled {
-  opacity: 0.75;
+  opacity: 0.72;
   cursor: not-allowed;
 }
 
@@ -361,73 +431,6 @@ body {
   color: var(--brown-3);
   font-size: 0.9rem;
   line-height: 1.85;
-}
-
-/* شکریہ پیغام کا باکس */
-.fh-thank-you-box {
-  display: none;
-  text-align: center;
-  background: var(--gradient-soft);
-  border: 1.5px solid var(--pink-3);
-  border-radius: 18px;
-  padding: 32px 22px;
-  margin-top: 10px;
-  box-shadow: 0 8px 22px var(--shadow-pink);
-  animation: fhFadeSlide 0.35s ease;
-}
-
-.fh-thank-you-box.is-visible {
-  display: block;
-}
-
-.fh-thank-you-icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  background: var(--gradient-main);
-  color: var(--cream);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.7rem;
-  box-shadow: 0 8px 20px var(--shadow-brown);
-}
-
-.fh-thank-you-box h3 {
-  color: var(--dark);
-  font-size: 1.45rem;
-  margin: 0 0 8px;
-}
-
-.fh-thank-you-box p {
-  color: var(--brown-3);
-  margin: 0 0 20px;
-  font-size: 0.98rem;
-  line-height: 2;
-}
-
-.fh-send-another-btn {
-  padding: 11px 22px;
-  border: 1.5px solid var(--brown-2);
-  border-radius: 11px;
-  background: var(--cream);
-  color: var(--brown-3);
-  font-family: inherit;
-  font-size: 0.98rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.fh-send-another-btn:hover {
-  background: var(--gradient-main);
-  color: var(--cream);
-  border-color: var(--brown-3);
-  transform: translateY(-1px);
 }
 
 .fh-status-alert {
@@ -447,19 +450,77 @@ body {
   display: block;
 }
 
-@keyframes fhFadeSlide {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* شکریہ پیغام */
+.fh-thank-you-box {
+  display: none;
+  text-align: center;
+  background: var(--gradient-soft);
+  border: 1.5px solid var(--pink-3);
+  border-radius: 18px;
+  padding: 34px 24px;
+  box-shadow: 0 10px 24px var(--shadow-pink);
+  animation: fhFadeSlide 0.35s var(--ease-smooth);
 }
 
-/* موبائل اور ٹیبلیٹ ریسپانسیو ترتیب */
-@media (max-width: 860px) {
+.fh-thank-you-box.is-visible {
+  display: block;
+}
+
+.fh-thank-you-icon {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--gradient-main);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  box-shadow: 0 8px 20px var(--shadow-brown);
+}
+
+.fh-thank-you-box h3 {
+  color: var(--dark);
+  font-size: 1.45rem;
+  margin: 0 0 8px;
+}
+
+.fh-thank-you-box p {
+  color: var(--brown-3);
+  margin: 0 0 22px;
+  font-size: 0.98rem;
+  line-height: 2;
+}
+
+.fh-send-another-btn {
+  padding: 11px 22px;
+  border: 1.5px solid var(--brown-2);
+  border-radius: 11px;
+  background: var(--cream);
+  color: var(--brown-3);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.fh-send-another-btn:hover {
+  background: var(--gradient-main);
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+@keyframes fhFadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
   .contact-layout {
     grid-template-columns: 1fr;
   }
@@ -467,9 +528,16 @@ body {
   .contact-main-section {
     margin-top: -24px;
   }
+}
+
+@media (max-width: 600px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 
   .contact-form-card,
   .contact-info-card {
-    padding: 24px 18px;
+    padding: 22px 16px;
   }
 }
