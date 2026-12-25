@@ -85,7 +85,7 @@ body {
   align-items: start;
 }
 
-/* رہنمائی کارڈ (بغیر فون اور ای میل کے) */
+/* رہنمائی کارڈ */
 .contact-info-card {
   background: var(--gradient-soft);
   border: 1px solid var(--pink-3);
@@ -165,6 +165,72 @@ body {
   font-size: 0.92rem;
   margin: 0;
   line-height: 1.9;
+}
+
+/* سرکاری چینلز باکس */
+.contact-channels-box {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--pink-3);
+}
+
+.contact-channels-box h3 {
+  font-size: 1.12rem;
+  color: var(--brown-3);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-channel-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.contact-channel-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--pink-3);
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-channel-link i {
+  width: 24px;
+  text-align: center;
+  color: var(--brown-2);
+  font-size: 1.05rem;
+}
+
+.contact-channel-link:hover {
+  transform: translateX(-3px);
+  background: var(--gradient-main);
+  color: var(--cream);
+  border-color: var(--brown-3);
+}
+
+.contact-channel-link:hover i {
+  color: var(--cream);
+}
+
+.contact-handle-note {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(251, 244, 236, 0.72);
+  border: 1px dashed var(--brown-1);
+  color: var(--brown-3);
+  font-size: 0.86rem;
+  line-height: 1.85;
 }
 
 /* پیغام بھیجنے کا کارڈ */
@@ -297,7 +363,7 @@ body {
   line-height: 1.85;
 }
 
-/* شکریہ پیغام کا باکس (صفحے کے اندر ظاہر ہونے والا) */
+/* شکریہ پیغام کا باکس */
 .fh-thank-you-box {
   display: none;
   text-align: center;
