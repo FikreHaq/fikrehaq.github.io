@@ -641,3 +641,56 @@ footer {
     bottom: 16px;
   }
 }
+
+/* ===== فوٹر قانونی لنکس — ہائی کنٹراسٹ اور قطعی اوور رائیڈ ===== */
+.fh-footer .fh-footer-bottom .fh-footer-legal {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px 16px !important;
+  width: 100% !important;
+  margin: 0 auto 14px !important;
+  padding: 12px 16px !important;
+  border-radius: 14px !important;
+  background: rgba(251, 244, 236, 0.12) !important;
+  border: 1px solid rgba(232, 201, 176, 0.45) !important;
+}
+
+.fh-footer .fh-footer-bottom .fh-footer-legal a.fh-footer-legal-pill,
+.fh-footer .fh-footer-bottom .fh-footer-legal a.fh-footer-legal-pill:visited {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 9px 20px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #FBF4EC 0%, #E8C9B0 100%) !important;
+  color: #3D2817 !important;
+  border: 1.5px solid #D4A574 !important;
+  text-decoration: none !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  line-height: 1.8 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+.fh-footer .fh-footer-bottom .fh-footer-legal a.fh-footer-legal-pill .fh-footer-legal-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #8B5E3C 0%, #6B4423 100%) !important;
+  color: #FBF4EC !important;
+  font-size: 0.85rem !important;
+  flex-shrink: 0 !important;
+}
+
+.fh-footer .fh-footer-bottom .fh-footer-legal a.fh-footer-legal-pill:hover,
+.fh-footer .fh-footer-bottom .fh-footer-legal a.fh-footer-legal-pill:focus-visible {
+  background: #FFFFFF !important;
+  color: #3D2817 !important;
+  border-color: #FBF4EC !important;
+  transform: translateY(-2px) !important;
+}
