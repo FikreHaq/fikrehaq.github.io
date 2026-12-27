@@ -497,3 +497,42 @@
     animation: none;
   }
 }
+
+/* ===== یونیفائیڈ لنکس بٹنز کی پیشہ ورانہ ترتیب ===== */
+.fh-unified-links {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+/* بڑی اسکرینز پر دونوں بٹن آمنے سامنے */
+@media (min-width: 600px) {
+  .fh-unified-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* بٹن کے اندرونی مواد کی RTL ترتیب */
+.fh-unified-link-btn {
+  justify-content: flex-start !important; /* دائیں سے شروع */
+  text-align: right;
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+}
+
+/* بٹن کے اندر پہلے آئیکن اور متن کے درمیان فاصلہ */
+.fh-unified-link-btn i:first-child {
+  margin-left: 10px;
+}
+
+/* RTL تیر کو بائیں جانب (End) پر خودکار طریقے سے دھکیلنا */
+.fh-unified-link-btn .fh-rtl-arrow {
+  margin-right: auto;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ہور کرنے پر تیر میں ہلکی سی بائیں جانب حرکت (Professional Interactive Feel) */
+.fh-unified-link-btn:hover .fh-rtl-arrow {
+  transform: translateX(-4px);
+}
