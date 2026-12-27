@@ -337,52 +337,61 @@
 
 <!-- Unified Legal Consent & PWA Install Popup -->
 <div class="fh-unified-backdrop" id="fhUnifiedBackdrop" role="dialog" aria-modal="true" aria-labelledby="fhConsentTitle" hidden>
-  <div class="fh-unified-modal" dir="rtl" lang="ur">
-    <div class="fh-unified-header">
-      <div class="fh-unified-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
-      <div>
-        <h2 class="fh-unified-title" id="fhConsentTitle">شرائط و ضوابط اور پرائیویسی پالیسی</h2>
-        <p class="fh-unified-subtitle">فکرِ حق ویب گاہ اور ایپ — لازمی منظوری</p>
+  <div class="fh-unified-modal-shell" dir="rtl" lang="ur">
+    <div class="fh-unified-modal" id="fhUnifiedModalScroll">
+      <div class="fh-unified-header">
+        <div class="fh-unified-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+        <div>
+          <h2 class="fh-unified-title" id="fhConsentTitle">شرائط و ضوابط اور پرائیویسی پالیسی</h2>
+          <p class="fh-unified-subtitle">فکرِ حق ویب گاہ اور ایپ — لازمی منظوری</p>
+        </div>
       </div>
+
+      <p class="fh-unified-text">
+        معزز قارئین و صارفین! فکرِ حق کے شرائط و ضوابط اور پرائیویسی پالیسی کو نئے تقاضوں اور مزید وضاحت کے ساتھ تازہ کر دیا گیا ہے۔ ویب گاہ اور ایپ کے محفوظ و باقاعدہ استعمال کے لیے دونوں دستاویزات کا مطالعہ، لنکس کی جانچ اور دونوں چیک باکسز کے ذریعے باضابطہ منظوری ضروری ہے۔
+      </p>
+
+      <div class="fh-unified-links">
+        <a href="https://FikreHaq.github.io/terms.html" target="_blank" rel="noopener noreferrer" class="fh-unified-link-card">
+          <span><i class="fas fa-file-contract" aria-hidden="true"></i> شرائط و ضوابط پڑھنے کے لیے</span>
+          <i class="fas fa-arrow-up-left-from-square" aria-hidden="true"></i>
+        </a>
+        <a href="https://FikreHaq.github.io/privacy.html" target="_blank" rel="noopener noreferrer" class="fh-unified-link-card">
+          <span><i class="fas fa-user-shield" aria-hidden="true"></i> پرائیویسی پالیسی پڑھنے کے لیے</span>
+          <i class="fas fa-arrow-up-left-from-square" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="fh-unified-checks">
+        <label class="fh-unified-check" for="fhTermsCheckbox">
+          <input type="checkbox" id="fhTermsCheckbox">
+          <span>میں نے <strong>شرائط و ضوابط</strong> بغور پڑھ اور سمجھ لیے ہیں، اور میں ان کی تمام شقوں سے مکمل و غیر مشروط اتفاق کا عہد کرتا ہوں۔</span>
+        </label>
+
+        <label class="fh-unified-check" for="fhPrivacyCheckbox">
+          <input type="checkbox" id="fhPrivacyCheckbox">
+          <span>میں نے <strong>پرائیویسی پالیسی</strong> بغور پڑھ اور سمجھ لی ہے، اور میں ڈیٹا و رازداری کے اصولوں سے مکمل اتفاق کا عہد کرتا ہوں۔</span>
+        </label>
+      </div>
+
+      <div class="fh-unified-actions">
+        <button type="button" class="btn-3d fh-unified-accept" id="fhConsentAcceptBtn" disabled>
+          <i class="fas fa-check-circle" aria-hidden="true"></i> دونوں قبول کریں اور آگے بڑھیں
+        </button>
+        <button type="button" class="fh-unified-decline" id="fhConsentDeclineBtn">
+          اتفاق نہیں
+        </button>
+      </div>
+
+      <p class="fh-unified-note" id="fhConsentNote" role="status" aria-live="polite"></p>
     </div>
 
-    <p class="fh-unified-text">
-      تمام احباب و قارئین کے لیے اطلاع ہے کہ فکرِ حق کے شرائط و ضوابط اور پرائیویسی پالیسی کو نئے تقاضوں کے ساتھ اپڈیٹ کر دیا گیا ہے۔ استعمال جاری رکھنے کے لیے دونوں دستاویزات کا مطالعہ اور منظوری درکار ہے۔
-    </p>
-
-    <div class="fh-unified-links">
-      <a href="https://FikreHaq.github.io/terms.html" target="_blank" rel="noopener noreferrer" class="fh-unified-link-card">
-        <span><i class="fas fa-file-contract" aria-hidden="true"></i> شرائط و ضوابط پڑھنے کے لیے</span>
-        <i class="fas fa-arrow-up-left-from-square" aria-hidden="true"></i>
-      </a>
-      <a href="https://FikreHaq.github.io/privacy.html" target="_blank" rel="noopener noreferrer" class="fh-unified-link-card">
-        <span><i class="fas fa-user-shield" aria-hidden="true"></i> پرائیویسی پالیسی پڑھنے کے لیے</span>
-        <i class="fas fa-arrow-up-left-from-square" aria-hidden="true"></i>
-      </a>
-    </div>
-
-    <div class="fh-unified-checks">
-      <label class="fh-unified-check" for="fhTermsCheckbox">
-        <input type="checkbox" id="fhTermsCheckbox">
-        <span>میں نے <strong>شرائط و ضوابط</strong> پڑھ اور سمجھ لیے ہیں، اور میں ان سے مکمل و غیر مشروط اتفاق کا وعدہ کرتا ہوں۔</span>
-      </label>
-
-      <label class="fh-unified-check" for="fhPrivacyCheckbox">
-        <input type="checkbox" id="fhPrivacyCheckbox">
-        <span>میں نے <strong>پرائیویسی پالیسی</strong> پڑھ اور سمجھ لی ہے، اور میں اس سے مکمل و غیر مشروط اتفاق کا وعدہ کرتا ہوں۔</span>
-      </label>
-    </div>
-
-    <div class="fh-unified-actions">
-      <button type="button" class="btn-3d fh-unified-accept" id="fhConsentAcceptBtn" disabled>
-        <i class="fas fa-check-circle" aria-hidden="true"></i> دونوں قبول کریں اور آگے بڑھیں
-      </button>
-      <button type="button" class="fh-unified-decline" id="fhConsentDeclineBtn">
-        اتفاق نہیں
-      </button>
-    </div>
-
-    <p class="fh-unified-note" id="fhConsentNote" role="status" aria-live="polite"></p>
+    <!-- پروفیشنل اسکرول اشارہ (جب نیچے مزید مواد موجود ہو) -->
+    <button type="button" class="fh-scroll-hint" id="fhModalScrollHint" aria-label="مزید پڑھنے کے لیے نیچے سکرول کریں">
+      <span class="fh-scroll-hint-dot" aria-hidden="true"></span>
+      <span>مزید پڑھنے، چیک کرنے اور لنکس کھولنے کے لیے نیچے سکرول کریں</span>
+      <i class="fas fa-angles-down" aria-hidden="true"></i>
+    </button>
   </div>
 </div>
 
