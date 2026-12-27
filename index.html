@@ -44,8 +44,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./pop.css">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./terms1.css">
 
   <script>
     (function () {
@@ -335,21 +335,72 @@
     </section>
   </main>
 
-  <!-- PWA Install Popup -->
-  <div id="fh-pwa-popup" class="fh-pwa-popup" style="display: none;" dir="rtl" lang="ur">
-    <button type="button" id="fh-pwa-popup-close" class="fh-pwa-popup-close" aria-label="بند کریں">&times;</button>
-    <div class="fh-pwa-popup-body">
-      <div class="fh-pwa-popup-icon"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></div>
-      <div class="fh-pwa-popup-text">
-        <strong>فکرِ حق موبائل ایپ انسٹال کریں</strong>
-        <span>تیز رفتار مطالعے اور فوری رسائی کے لیے ایپ اپنے فون میں محفوظ کریں۔</span>
+<!-- Unified Legal Consent & PWA Install Popup -->
+<div class="fh-unified-backdrop" id="fhUnifiedBackdrop" role="dialog" aria-modal="true" aria-labelledby="fhConsentTitle" hidden>
+  <div class="fh-unified-modal" dir="rtl" lang="ur">
+    <div class="fh-unified-header">
+      <div class="fh-unified-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+      <div>
+        <h2 class="fh-unified-title" id="fhConsentTitle">شرائط و ضوابط اور پرائیویسی پالیسی</h2>
+        <p class="fh-unified-subtitle">فکرِ حق ویب گاہ اور ایپ — لازمی منظوری</p>
       </div>
     </div>
-    <button type="button" id="fh-pwa-popup-install-btn" class="btn-3d fh-pwa-popup-btn">
-      فکرِ حق ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
-    </button>
-    <div class="fh-pwa-popup-progress"></div>
+
+    <p class="fh-unified-text">
+      تمام احباب و قارئین کے لیے اطلاع ہے کہ فکرِ حق کے شرائط و ضوابط اور پرائیویسی پالیسی کو نئے تقاضوں کے ساتھ اپڈیٹ کر دیا گیا ہے۔ استعمال جاری رکھنے کے لیے دونوں دستاویزات کا مطالعہ اور منظوری درکار ہے۔
+    </p>
+
+    <div class="fh-unified-links">
+      <a href="https://FikreHaq.github.io/terms.html" target="_blank" rel="noopener noreferrer" class="fh-unified-link-card">
+        <span><i class="fas fa-file-contract" aria-hidden="true"></i> شرائط و ضوابط پڑھنے کے لیے</span>
+        <i class="fas fa-arrow-up-left-from-square" aria-hidden="true"></i>
+      </a>
+      <a href="https://FikreHaq.github.io/privacy.html" target="_blank" rel="noopener noreferrer" class="fh-unified-link-card">
+        <span><i class="fas fa-user-shield" aria-hidden="true"></i> پرائیویسی پالیسی پڑھنے کے لیے</span>
+        <i class="fas fa-arrow-up-left-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="fh-unified-checks">
+      <label class="fh-unified-check" for="fhTermsCheckbox">
+        <input type="checkbox" id="fhTermsCheckbox">
+        <span>میں نے <strong>شرائط و ضوابط</strong> پڑھ اور سمجھ لیے ہیں، اور میں ان سے مکمل و غیر مشروط اتفاق کا وعدہ کرتا ہوں۔</span>
+      </label>
+
+      <label class="fh-unified-check" for="fhPrivacyCheckbox">
+        <input type="checkbox" id="fhPrivacyCheckbox">
+        <span>میں نے <strong>پرائیویسی پالیسی</strong> پڑھ اور سمجھ لی ہے، اور میں اس سے مکمل و غیر مشروط اتفاق کا وعدہ کرتا ہوں۔</span>
+      </label>
+    </div>
+
+    <div class="fh-unified-actions">
+      <button type="button" class="btn-3d fh-unified-accept" id="fhConsentAcceptBtn" disabled>
+        <i class="fas fa-check-circle" aria-hidden="true"></i> دونوں قبول کریں اور آگے بڑھیں
+      </button>
+      <button type="button" class="fh-unified-decline" id="fhConsentDeclineBtn">
+        اتفاق نہیں
+      </button>
+    </div>
+
+    <p class="fh-unified-note" id="fhConsentNote" role="status" aria-live="polite"></p>
   </div>
+</div>
+
+<!-- PWA Install Popup (منظوری کے بعد ظاہر ہونے والا) -->
+<div id="fh-pwa-popup" class="fh-pwa-popup" style="display: none;" dir="rtl" lang="ur">
+  <button type="button" id="fh-pwa-popup-close" class="fh-pwa-popup-close" aria-label="بند کریں">&times;</button>
+  <div class="fh-pwa-popup-body">
+    <div class="fh-pwa-popup-icon"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></div>
+    <div class="fh-pwa-popup-text">
+      <strong>فکرِ حق موبائل ایپ انسٹال کریں</strong>
+      <span>تیز رفتار مطالعے اور فوری رسائی کے لیے ایپ اپنے فون میں محفوظ کریں۔</span>
+    </div>
+  </div>
+  <button type="button" id="fh-pwa-popup-install-btn" class="btn-3d fh-pwa-popup-btn">
+    فکرِ حق ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
+  </button>
+  <div class="fh-pwa-popup-progress"></div>
+</div>
 
 <!-- FOOTER (محفوظ شدہ) -->
   <footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
@@ -428,7 +479,7 @@
   <script type="module" src="./counter.js"></script>
   <script src="./app.js"></script>
   <script src="./custom.js"></script>
-  <script src="./terms1.js"></script>
+  <script src="./pop.js"></script>
   <script>
     document.querySelectorAll('.fh-dumbbell-btn').forEach(function (btn) {
       btn.addEventListener('pointerdown', function () {
