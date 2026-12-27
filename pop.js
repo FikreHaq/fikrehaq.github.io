@@ -65,15 +65,15 @@
   }
 
   function initUnifiedFlow() {
-    // Consent UI
     const consentBackdrop = document.getElementById('fhUnifiedBackdrop');
+    const modalScrollEl = document.getElementById('fhUnifiedModalScroll');
+    const scrollHintBtn = document.getElementById('fhModalScrollHint');
     const termsCheckbox = document.getElementById('fhTermsCheckbox');
     const privacyCheckbox = document.getElementById('fhPrivacyCheckbox');
     const acceptBtn = document.getElementById('fhConsentAcceptBtn');
     const declineBtn = document.getElementById('fhConsentDeclineBtn');
     const noteEl = document.getElementById('fhConsentNote');
 
-    // PWA UI
     let deferredPrompt = null;
     let popupTimer = null;
     const installBtn = document.getElementById('installAppBtn');
@@ -81,6 +81,16 @@
     const popupEl = document.getElementById('fh-pwa-popup');
     const popupInstallBtn = document.getElementById('fh-pwa-popup-install-btn');
     const popupCloseBtn = document.getElementById('fh-pwa-popup-close');
+
+    function updateScrollHint() {
+      if (!modalScrollEl || !scrollHintBtn) return;
+      const remaining = modalScrollEl.scrollHeight - modalScrollEl.clientHeight - modalScrollEl.scrollTop;
+      const hasOverflow = modalScrollEl.scrollHeight > modalScrollEl.clientHeight + 16;
+      const atBottom = remaining <= 24;
+
+      modalScrollEl.classList.toggle('is-at-bottom', !hasOverflow || atBottom);
+      scrollHintBtn.classList.toggle('is-visible', hasOverflow && !atBottom);
+    }
 
     function syncBodyScrollLock() {
       const consentOpen = consentBackdrop && consentBackdrop.classList.contains('is-open');
@@ -93,12 +103,17 @@
       consentBackdrop.hidden = false;
       consentBackdrop.classList.add('is-open');
       syncBodyScrollLock();
+      requestAnimationFrame(() => {
+        updateScrollHint();
+        setTimeout(updateScrollHint, 120);
+      });
     }
 
     function closeConsentModal() {
       if (!consentBackdrop) return;
       consentBackdrop.classList.remove('is-open');
       consentBackdrop.hidden = true;
+      if (scrollHintBtn) scrollHintBtn.classList.remove('is-visible');
       syncBodyScrollLock();
     }
 
@@ -175,7 +190,20 @@
       }));
     }
 
-    // Consent Events
+    if (modalScrollEl) {
+      modalScrollEl.addEventListener('scroll', updateScrollHint, { passive: true });
+    }
+    window.addEventListener('resize', updateScrollHint, { passive: true });
+
+    if (scrollHintBtn && modalScrollEl) {
+      scrollHintBtn.addEventListener('click', () => {
+        modalScrollEl.scrollBy({
+          top: Math.max(220, Math.round(modalScrollEl.clientHeight * 0.72)),
+          behavior: 'smooth'
+        });
+      });
+    }
+
     if (consentBackdrop && termsCheckbox && privacyCheckbox && acceptBtn && declineBtn) {
       function syncConsentButton() {
         const bothChecked = termsCheckbox.checked && privacyCheckbox.checked;
@@ -213,7 +241,6 @@
       }
     }
 
-    // PWA Events
     if (popupCloseBtn) {
       popupCloseBtn.addEventListener('click', () => {
         if (popupTimer) {
