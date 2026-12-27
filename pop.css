@@ -1,15 +1,15 @@
-/* ===== یکجا قانونی منظوری پاپ اپ + اسکرول انڈیکیٹر ===== */
+/* ===== یکجا قانونی منظوری پاپ اپ (Consent Modal) ===== */
 .fh-unified-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100000;
-  background: rgba(61, 40, 23, 0.74);
+  background: rgba(61, 40, 23, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 16px;
   font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
 }
 
@@ -24,40 +24,41 @@
   position: relative;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(165deg, #FFFFFF 0%, #FDF9F4 58%, #F6E8D8 100%);
-  border: 1.5px solid var(--pink-3, #D4A574);
-  box-shadow:
-    var(--top-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.92)),
-    var(--elevated-hover, 0 24px 54px -8px rgba(61, 40, 23, 0.36));
   display: flex;
   flex-direction: column;
+  background: linear-gradient(165deg, #FFFFFF 0%, #FDF9F4 58%, #F6E8D8 100%);
+  color: var(--dark, #3D2817);
+  border: 1.5px solid var(--pink-3, #D4A574);
+  box-shadow: var(--top-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.92)), var(--elevated-hover, 0 24px 54px -8px rgba(61, 40, 23, 0.36));
+  text-align: right;
 }
 
 .fh-unified-modal-shell::before {
   content: "";
-  position: sticky;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
+  display: block;
+  width: 100%;
   height: 5px;
-  background: var(--gradient-main, linear-gradient(135deg, #D4A574 0%, #B8866B 50%, #8B5E3C 100%));
-  z-index: 5;
   flex-shrink: 0;
+  background: var(--gradient-main, linear-gradient(135deg, #D4A574 0%, #B8866B 50%, #8B5E3C 100%));
+  z-index: 3;
 }
 
 .fh-unified-modal {
   flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brown-2, #8B5E3C) rgba(212, 165, 116, 0.2);
-  color: var(--dark, #3D2817);
-  padding: 22px 20px 66px;
+  padding: 24px 24px 68px;
   text-align: right;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brown-2, #8B5E3C) rgba(212, 165, 116, 0.22);
 }
 
 .fh-unified-modal.is-at-bottom {
-  padding-bottom: 24px;
+  padding-bottom: 22px;
 }
 
 .fh-unified-header {
@@ -82,7 +83,7 @@
 
 .fh-unified-title {
   font-family: 'Amiri', serif;
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   font-weight: 700;
   color: var(--brown-3, #6B4423);
   margin: 0;
@@ -90,13 +91,13 @@
 }
 
 .fh-unified-subtitle {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--brown-2, #8B5E3C);
   margin: 0;
 }
 
 .fh-unified-text {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   line-height: 1.95;
   color: var(--dark, #3D2817);
   margin: 0 0 14px;
@@ -115,8 +116,8 @@
   gap: 10px;
   padding: 11px 14px;
   border-radius: 14px;
-  background: rgba(251, 244, 236, 0.96);
-  border: 1px solid rgba(212, 165, 116, 0.68);
+  background: rgba(251, 244, 236, 0.95);
+  border: 1px solid rgba(212, 165, 116, 0.65);
   text-decoration: none;
   color: var(--brown-3, #6B4423);
   font-weight: 700;
@@ -140,13 +141,13 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-radius: 14px;
-  background: rgba(245, 230, 211, 0.65);
-  border: 1px solid rgba(212, 165, 116, 0.58);
+  background: rgba(245, 230, 211, 0.62);
+  border: 1px solid rgba(212, 165, 116, 0.55);
   cursor: pointer;
   font-size: 0.92rem;
-  line-height: 1.88;
+  line-height: 1.85;
   color: var(--brown-3, #6B4423);
 }
 
@@ -198,13 +199,13 @@
   min-height: 1.4em;
 }
 
-/* پروفیشنل اسکرول اشارہ */
+/* اسکرول اشارہ (صرف اس وقت جب نیچے مزید مواد باقی ہو) */
 .fh-scroll-hint {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
-  z-index: 6;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -222,8 +223,8 @@
   box-shadow: 0 10px 24px rgba(61, 40, 23, 0.34);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform: translateY(8px);
+  transition: opacity 0.25s var(--ease-smooth, ease), transform 0.25s var(--ease-smooth, ease);
 }
 
 .fh-scroll-hint.is-visible {
@@ -251,13 +252,92 @@
   50% { transform: translateY(3px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fh-scroll-hint i {
-    animation: none;
-  }
+/* ===== فوٹر PWA سیکشن اور انسٹال پاپ اپ ===== */
+.fh-pwa-section {
+  width: 100%;
+  margin: 0;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(245, 230, 211, 0.11) 0%, rgba(184, 134, 107, 0.08) 100%);
+  border: 1px solid rgba(212, 165, 116, 0.36);
+  box-shadow: var(--top-highlight), var(--elevated-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
 }
 
-/* ===== PWA انسٹال پاپ اپ ===== */
+.fh-pwa-section:hover {
+  border-color: rgba(212, 165, 116, 0.58);
+  box-shadow: var(--top-highlight), var(--elevated-hover);
+}
+
+.fh-pwa-install-wrap {
+  width: 100%;
+  text-align: center;
+}
+
+.fh-pwa-install-wrap .btn-3d,
+.fh-pwa-popup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 244, 236, 0.45);
+  background: var(--gradient-main);
+  color: var(--cream);
+  font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.9;
+  cursor: pointer;
+  box-shadow: var(--top-highlight), 0 5px 0 var(--brown-3), var(--elevated-shadow);
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), filter 0.25s var(--ease-smooth);
+}
+
+.fh-pwa-install-wrap .btn-3d:hover,
+.fh-pwa-popup-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: var(--top-highlight), 0 7px 0 var(--brown-3), var(--elevated-hover);
+}
+
+.fh-pwa-install-wrap .btn-3d:active,
+.fh-pwa-popup-btn:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 var(--brown-3), 0 6px 14px var(--shadow-brown);
+}
+
+.fh-pwa-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  width: 100%;
+}
+
+.fh-pwa-stat-card {
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.22) 0%, rgba(139, 94, 60, 0.28) 100%);
+  border: 1px solid rgba(232, 201, 176, 0.45);
+  box-shadow: var(--top-highlight), 0 6px 16px rgba(61, 40, 23, 0.16);
+}
+
+.fh-pwa-stat-card:hover {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.3) 0%, rgba(139, 94, 60, 0.34) 100%);
+  box-shadow: var(--top-highlight), 0 10px 24px var(--shadow-brown);
+}
+
+.fh-pwa-stat-card .fh-stat-label i {
+  margin-left: 8px;
+  color: var(--pink-3);
+}
+
+.fh-pwa-stat-card .fh-stat-value {
+  color: var(--cream);
+}
+
 .fh-pwa-popup {
   position: fixed;
   bottom: 22px;
@@ -300,6 +380,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+}
+
+.fh-pwa-popup-close:hover {
+  background: var(--gradient-main);
+  border-color: var(--gold);
+  transform: scale(1.06);
 }
 
 .fh-pwa-popup-body {
@@ -321,6 +408,7 @@
   justify-content: center;
   font-size: 1.25rem;
   flex-shrink: 0;
+  box-shadow: var(--top-highlight);
 }
 
 .fh-pwa-popup-text {
@@ -368,6 +456,10 @@
     border-radius: 20px;
   }
 
+  .fh-unified-modal {
+    padding: 20px 16px 66px;
+  }
+
   .fh-unified-title {
     font-size: 1.28rem;
   }
@@ -377,8 +469,31 @@
     padding: 8px 12px;
   }
 
+  .fh-pwa-section {
+    padding: 16px 12px;
+  }
+
+  .fh-pwa-stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .fh-pwa-stat-card {
+    width: 100%;
+    max-width: 320px;
+    padding: 10px 18px;
+  }
+
   .fh-pwa-popup {
     right: 16px;
     bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fh-scroll-hint i {
+    animation: none;
   }
 }
