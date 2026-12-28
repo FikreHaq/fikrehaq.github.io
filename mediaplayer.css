@@ -196,54 +196,74 @@
     border-color: rgba(139, 94, 60, 0.35);
 }
 
-/* ===== Professional Audio Download Button ===== */
-.fh-audio-actions .fh-audio-download-btn {
+/* ===== Professional Audio Download Button (Fixed) ===== */
+.fh-audio-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding-top: 2px;
+}
+
+.fh-audio-actions .fh-audio-download-btn,
+a.fh-audio-download-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     flex: 0 0 auto !important;
     width: auto !important;
-    min-width: 142px !important;
+    min-width: 138px !important;
     max-width: 100% !important;
     height: 36px !important;
-    padding: 0 18px !important;
+    padding: 0 16px !important;
     gap: 7px !important;
-    font-size: 0.84rem !important;
-    font-weight: 600 !important;
-    line-height: 1 !important;
     border-radius: 999px !important;
-    background: var(--gradient-main) !important;
-    color: var(--cream) !important;
-    border: 1px solid rgba(107, 68, 35, 0.45) !important;
+    background: linear-gradient(135deg, #D99B26 0%, #9E5E1B 100%) !important;
+    color: #FFF9EE !important;
+    border: 1px solid rgba(110, 62, 18, 0.55) !important;
     box-shadow:
-        var(--top-highlight),
-        0 6px 14px -3px var(--shadow-brown) !important;
+        inset 0 1px 0 rgba(255, 250, 235, 0.55),
+        0 6px 14px -4px rgba(61, 40, 23, 0.32) !important;
+    text-decoration: none !important;
     white-space: nowrap !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    transition:
+        transform 0.2s var(--ease-smooth),
+        box-shadow 0.22s var(--ease-smooth),
+        filter 0.2s var(--ease-smooth) !important;
+}
+
+.fh-audio-actions .fh-audio-download-btn span {
+    display: inline-block !important;
+    font-family: var(--font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.2px;
+    color: #FFF9EE !important;
 }
 
 .fh-audio-actions .fh-audio-download-btn i {
-    font-size: 0.86em !important;
-    color: var(--cream) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 12px !important;
     line-height: 1 !important;
+    color: #FFF9EE !important;
+    flex-shrink: 0;
 }
 
 .fh-audio-actions .fh-audio-download-btn:hover {
-    transform: translateY(-2px) !important;
-    background: var(--gradient-premium) !important;
-    color: var(--dark) !important;
-    border-color: var(--brown-2) !important;
+    transform: translateY(-1.5px) !important;
+    filter: brightness(1.06);
     box-shadow:
-        var(--top-highlight),
-        var(--elevated-hover) !important;
-}
-
-.fh-audio-actions .fh-audio-download-btn:hover i {
-    transform: translateY(1px) !important;
-    color: var(--dark) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 10px 20px -5px rgba(61, 40, 23, 0.38) !important;
 }
 
 .fh-audio-actions .fh-audio-download-btn:active {
     transform: translateY(0) scale(0.97) !important;
-    box-shadow:
-        var(--top-highlight),
-        0 3px 8px -2px var(--shadow-brown) !important;
 }
 
 .fh-audio-actions .fh-audio-download-btn:focus-visible {
