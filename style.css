@@ -5,41 +5,55 @@
 @import url('social.css');
 @import url('footer.css');
 
-/* ===== بنیادی رنگ اور متغیرات (CSS Variables) ===== */
+/* ===== فکر حق - ہم آہنگ پریمیم متغیرات (مکمل، بغیر تکرار) ===== */
 :root {
-  /* لوگو کی سنہری روشنی اور ہلکے شیڈز (پہلے pink-1 تا pink-3) */
-  --pink-1: #FFF5E0;   /* کتاب کے صفحات جیسا ہلکا سنہری کریم */
-  --pink-2: #FDE08D;   /* چمکدار ہلکا گولڈ (Light Gold Highlight) */
-  --pink-3: #E5A93C;   /* لوگو کا مرکزی سنہری رنگ (Rich Gold) */
+  /* بنیادی رنگ اور شیڈز (5% متوازن ہلکے + پروفیشنل براؤن) */
+  --pink-1: #F3E4CA;
+  --pink-2: #E8C97E;
+  --pink-3: #D49B38;
+  --brown-1: #A66624;
+  --brown-2: #7A471D;
+  --brown-3: #5A3518;
+  --gold: #C78A28;
+  --cream: #F6ECE0;
+  --dark: #3D2817;
 
-  /* لوگو کے بھورے اور امبر شیڈز */
-  --brown-1: #B86E1E;  /* چمکدار کانسی / امبر (Warm Amber) */
-  --brown-2: #6E3B0F;  /* پس منظر کا گہرا بھورا رنگ (Deep Bronze) */
-  --brown-3: #3D1F08;  /* دوات اور کپڑے کا گہرا شیڈ (Dark Espresso) */
+  /* سائے (بغیر سیاہی کے نرم براؤن و گولڈ) */
+  --shadow-pink: rgba(212, 155, 56, 0.22);
+  --shadow-brown: rgba(90, 53, 24, 0.28);
 
-  /* اضافی اور مرکزی رنگ */
-  --gold: #D49424;     /* قلم اور خطاطی کا خالص سونا (Antique Gold) */
-  --cream: #FFFDF7;    /* صاف و شفاف ہلکا کریم بیک گراؤنڈ */
-  --dark: #1F0F04;     /* لوگو کے کونوں جیسا گہرا چاکلیٹی سیاہ */
-
-  /* سائے (Shadows) */
-  --shadow-pink: rgba(229, 169, 60, 0.28);   /* ہلکا سنہری سایہ (Glow) */
-  --shadow-brown: rgba(31, 15, 4, 0.42);     /* گہرا بھورا سایہ */
-
-  /* گریڈینٹس (Gradients) */
-  --gradient-main: linear-gradient(135deg, #FDE08D 0%, #D49424 50%, #6E3B0F 100%);
-  --gradient-soft: linear-gradient(135deg, #FFFDF7 0%, #FFF5E0 100%);
-  --gradient-premium: linear-gradient(135deg, #FDE08D 0%, #E5A93C 45%, #B86E1E 100%);
+  /* گریڈینٹس (ہلکا حصہ 5% گہرا، گہرا حصہ پروفیشنل براؤن) */
+  --gradient-main: linear-gradient(135deg, #E2B659 0%, #B87924 52%, #6B4423 100%);
+  --gradient-soft: linear-gradient(135deg, #F5E9DA 0%, #E7D2B8 100%);
+  --gradient-premium: linear-gradient(135deg, #E5BE6B 0%, #C98B2B 50%, #8A5421 100%);
 
   /* ہائی لائٹ اور ایلیویشن */
-  --top-highlight: inset 0 1px 0 rgba(255, 245, 224, 0.85);
+  --top-highlight: inset 0 1px 0 rgba(246, 236, 224, 0.85);
   --elevated-shadow:
-    0 14px 32px -4px rgba(31, 15, 4, 0.14),
-    0 6px 14px -2px rgba(110, 59, 15, 0.10);
+    0 14px 32px -4px rgba(61, 40, 23, 0.12),
+    0 6px 14px -2px rgba(122, 71, 29, 0.09);
   --elevated-hover:
-    0 24px 48px -6px rgba(31, 15, 4, 0.24),
-    0 10px 22px -4px rgba(184, 110, 30, 0.18);
+    0 24px 48px -6px rgba(61, 40, 23, 0.18),
+    0 10px 22px -4px rgba(166, 102, 36, 0.14);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* فونٹس، سطح اور ٹیکسٹ */
+  --font-global: 'Noto Nastaliq Urdu', 'Amiri', serif;
+  --font-card:   'Gulzar', 'Noto Nastaliq Urdu', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --text-main: var(--dark);
+  --bg-surface: rgba(246, 236, 224, 0.94);
+
+  /* فائل اقسام کے ہم آہنگ تھیم رنگ */
+  --theme-pdf: #6B4423;
+  --theme-audio: #D49B38;
+  --theme-video: #4A2F1B;
+  --theme-image: #A66624;
+  --theme-gif: #E5C272;
+  --theme-zip: #3D2817;
+  --theme-docs: #7A471D;
+  --theme-google: #C78A28;
+  --theme-other: #8F5822;
 }
 
 /* ===== بنیادی ترتیبات (Reset & Base) ===== */
