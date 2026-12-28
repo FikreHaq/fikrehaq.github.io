@@ -6,27 +6,18 @@
   font-display: swap;
 }
 
-/* فکر حق - پریمیم سرچ تھیم (صرف نئے / باقی ماندہ متغیرات) */
+/* فکر حق - اپ ڈیٹ شدہ اضافی تھیم رنگ (بغیر تکرار) */
 :root {
-    /* فونٹس */
-    --font-global: 'Noto Nastaliq Urdu', 'Amiri', serif;
-    --font-card:   'Gulzar', 'Noto Nastaliq Urdu', serif;
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-    /* ٹیکسٹ اور سطح */
-    --text-main: var(--dark);
-    --bg-surface: rgba(255, 253, 247, 0.94);
-
-    /* فائل اقسام کے تھیم رنگ (لوگو کے گولڈ، امبر اور براؤن سے ہم آہنگ) */
-    --theme-pdf: #6E3B0F;
-    --theme-audio: #E5A93C;
-    --theme-video: #3D1F08;
-    --theme-image: #B86E1E;
-    --theme-gif: #FDE08D;
-    --theme-zip: #1F0F04;
-    --theme-docs: #8B4A14;
-    --theme-google: #D49424;
-    --theme-other: #A8641B;
+    /* فائل اقسام کے تھیم رنگ - مزید نکھارے ہوئے شیڈز */
+    --theme-pdf: #7A4110;
+    --theme-audio: #EAB343;
+    --theme-video: #422109;
+    --theme-image: #C27622;
+    --theme-gif: #FFE69C;
+    --theme-zip: #261205;
+    --theme-docs: #965017;
+    --theme-google: #DC9D2B;
+    --theme-other: #B26B1F;
 }
 
 /* ========================================================
