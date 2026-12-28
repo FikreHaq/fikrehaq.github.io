@@ -47,34 +47,6 @@
   <link rel="stylesheet" href="./pop.css">
   <link rel="stylesheet" href="./style.css">
 
-  <script>
-    (function () {
-      function markIconsReady() {
-        document.documentElement.classList.add('fa-loaded');
-      }
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(markIconsReady).catch(markIconsReady);
-      } else {
-        markIconsReady();
-      }
-      setTimeout(markIconsReady, 1500);
-    })();
-  </script>
-
-  <style>
-    html:not(.fa-loaded) .fa,
-    html:not(.fa-loaded) .fas,
-    html:not(.fa-loaded) .far,
-    html:not(.fa-loaded) .fab,
-    html:not(.fa-loaded) .fa-solid,
-    html:not(.fa-loaded) .fa-regular,
-    html:not(.fa-loaded) .fa-brands {
-      opacity: 0;
-    }
-    .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands {
-      transition: opacity 0.2s ease-in;
-    }
-  </style>
 </head>
 <body>
   <header class="navbar" id="top">
