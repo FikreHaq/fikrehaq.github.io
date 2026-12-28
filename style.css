@@ -5,36 +5,36 @@
 @import url('social.css');
 @import url('footer.css');
 
-/* ===== فکر حق - ہم آہنگ پریمیم متغیرات (مکمل، بغیر تکرار) ===== */
+/* ===== فکر حق - چمکدار گولڈ براؤن پریمیم متغیرات (مکمل، بغیر تکرار) ===== */
 :root {
-  /* بنیادی رنگ اور شیڈز (5% متوازن ہلکے + پروفیشنل براؤن) */
-  --pink-1: #F3E4CA;
-  --pink-2: #E8C97E;
-  --pink-3: #D49B38;
-  --brown-1: #A66624;
-  --brown-2: #7A471D;
-  --brown-3: #5A3518;
-  --gold: #C78A28;
-  --cream: #F6ECE0;
-  --dark: #3D2817;
+  /* بنیادی گولڈ براؤن رنگ اور شیڈز */
+  --pink-1: #F7E8CC;
+  --pink-2: #F0CC7A;
+  --pink-3: #E3A734;
+  --brown-1: #B87222;
+  --brown-2: #864D1D;
+  --brown-3: #633A18;
+  --gold: #DCA02B;
+  --cream: #FAF1E4;
+  --dark: #3F2918;
 
-  /* سائے (بغیر سیاہی کے نرم براؤن و گولڈ) */
-  --shadow-pink: rgba(212, 155, 56, 0.22);
-  --shadow-brown: rgba(90, 53, 24, 0.28);
+  /* چمکدار سائے (بغیر سیاہی کے گرم گولڈ و براؤن) */
+  --shadow-pink: rgba(227, 167, 52, 0.30);
+  --shadow-brown: rgba(99, 58, 24, 0.30);
 
-  /* گریڈینٹس (ہلکا حصہ 5% گہرا، گہرا حصہ پروفیشنل براؤن) */
-  --gradient-main: linear-gradient(135deg, #E2B659 0%, #B87924 52%, #6B4423 100%);
-  --gradient-soft: linear-gradient(135deg, #F5E9DA 0%, #E7D2B8 100%);
-  --gradient-premium: linear-gradient(135deg, #E5BE6B 0%, #C98B2B 50%, #8A5421 100%);
+  /* چمکدار گریڈینٹس */
+  --gradient-main: linear-gradient(135deg, #F3CE76 0%, #D49324 52%, #754319 100%);
+  --gradient-soft: linear-gradient(135deg, #FAF1E4 0%, #EED6B5 100%);
+  --gradient-premium: linear-gradient(135deg, #F6D88B 0%, #DF9F2B 48%, #9A5B20 100%);
 
   /* ہائی لائٹ اور ایلیویشن */
-  --top-highlight: inset 0 1px 0 rgba(246, 236, 224, 0.85);
+  --top-highlight: inset 0 1px 0 rgba(255, 250, 240, 0.94);
   --elevated-shadow:
-    0 14px 32px -4px rgba(61, 40, 23, 0.12),
-    0 6px 14px -2px rgba(122, 71, 29, 0.09);
+    0 14px 32px -4px rgba(63, 41, 24, 0.13),
+    0 6px 14px -2px rgba(184, 114, 34, 0.12);
   --elevated-hover:
-    0 24px 48px -6px rgba(61, 40, 23, 0.18),
-    0 10px 22px -4px rgba(166, 102, 36, 0.14);
+    0 24px 48px -6px rgba(63, 41, 24, 0.20),
+    0 10px 22px -4px rgba(227, 167, 52, 0.20);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* فونٹس، سطح اور ٹیکسٹ */
@@ -42,18 +42,18 @@
   --font-card:   'Gulzar', 'Noto Nastaliq Urdu', serif;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --text-main: var(--dark);
-  --bg-surface: rgba(246, 236, 224, 0.94);
+  --bg-surface: rgba(250, 241, 228, 0.95);
 
-  /* فائل اقسام کے ہم آہنگ تھیم رنگ */
-  --theme-pdf: #6B4423;
-  --theme-audio: #D49B38;
-  --theme-video: #4A2F1B;
-  --theme-image: #A66624;
-  --theme-gif: #E5C272;
-  --theme-zip: #3D2817;
-  --theme-docs: #7A471D;
-  --theme-google: #C78A28;
-  --theme-other: #8F5822;
+  /* فائل اقسام کے ہم آہنگ چمکدار تھیم رنگ */
+  --theme-pdf: #754319;
+  --theme-audio: #E3A734;
+  --theme-video: #4E311B;
+  --theme-image: #B87222;
+  --theme-gif: #F2CE7A;
+  --theme-zip: #3F2918;
+  --theme-docs: #864D1D;
+  --theme-google: #DCA02B;
+  --theme-other: #9E6022;
 }
 
 /* ===== بنیادی ترتیبات (Reset & Base) ===== */
