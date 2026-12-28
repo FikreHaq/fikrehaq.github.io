@@ -6,46 +6,27 @@
   font-display: swap;
 }
 
-/* ========================================================
-   فکر حق - پریمیم سرچ تھیم (ہائی پرفارمنس 1200+ کارڈز ورژن)
-   ======================================================== */
-
+/* فکر حق - پریمیم سرچ تھیم (صرف نئے / باقی ماندہ متغیرات) */
 :root {
+    /* فونٹس */
     --font-global: 'Noto Nastaliq Urdu', 'Amiri', serif;
     --font-card:   'Gulzar', 'Noto Nastaliq Urdu', serif;
     --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --dark: #3D2817;
-    --brown-1: #A67C5C;
-    --brown-2: #8B5E3C;
-    --brown-3: #6B4423;
-    --pink-1: #F5E6D3;
-    --pink-3: #E8C9B0;
-    --gradient-main: linear-gradient(135deg, #8B5E3C 0%, #6B4423 100%);
-    --gradient-soft: linear-gradient(135deg, #FBF4EC 0%, #F5E6D3 100%);
-    --shadow-pink: rgba(212, 165, 116, 0.22);
-    --shadow-brown: rgba(107, 68, 35, 0.22);
+
+    /* ٹیکسٹ اور سطح */
     --text-main: var(--dark);
-    --bg-surface: rgba(255, 255, 255, 0.92);
+    --bg-surface: rgba(255, 253, 247, 0.94);
 
-    --theme-pdf: #8B5E3C;
-    --theme-audio: #D4A574;
-    --theme-video: #6B4423;
-    --theme-image: #B8866B;
-    --theme-gif: #C9A88A;
-    --theme-zip: #6B4423;
-    --theme-docs: #8B5E3C;
-    --theme-google: #B8866B;
-    --theme-other: #A67C5C;
-
-    /* اوپر ابھرے ہوئے باکسز کے لیے نرم ایلیویشن شیڈو متغیرات */
-    --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-    --elevated-shadow:
-        0 14px 32px -4px rgba(61, 40, 23, 0.12),
-        0 6px 14px -2px rgba(139, 94, 60, 0.08);
-    --elevated-hover:
-        0 24px 48px -6px rgba(61, 40, 23, 0.19),
-        0 10px 22px -4px rgba(139, 94, 60, 0.14);
-    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    /* فائل اقسام کے تھیم رنگ (لوگو کے گولڈ، امبر اور براؤن سے ہم آہنگ) */
+    --theme-pdf: #6E3B0F;
+    --theme-audio: #E5A93C;
+    --theme-video: #3D1F08;
+    --theme-image: #B86E1E;
+    --theme-gif: #FDE08D;
+    --theme-zip: #1F0F04;
+    --theme-docs: #8B4A14;
+    --theme-google: #D49424;
+    --theme-other: #A8641B;
 }
 
 /* ========================================================
