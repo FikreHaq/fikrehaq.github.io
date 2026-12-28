@@ -48,239 +48,268 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
-<header class="navbar" id="top">
-  <nav class="nav-container" aria-label="اہم نیویگیشن">
-    <!-- لوگو (ڈیسک ٹاپ) -->
-    <div class="logo" aria-label="فکر حق صفحہ اول">
-    <a href="../index.html">
-      <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
-    </a>
-      <a href="index.html">
-      <span class="logo-text">فکر حق - امام الغیرت</span>
-    </a>
-    </div>
-    
-    <!-- Desktop Links (ZIP فائلوں کے لنکس بھی شامل) -->
-    <ul class="nav-links" role="menubar" id="desktopNavLinks">
-      <li class="nav-item" role="none" data-priority="1">
-        <a href="index.html" class="nav-link active" role="menuitem"><i class="fas fa-mosque" aria-hidden="true"></i> امام الغیرت</a>
-      </li>
-      <li class="nav-item" role="none" data-priority="2">
-        <a href="nb.html" class="nav-link" role="menuitem"><i class="fas fa-microphone-lines" aria-hidden="true"></i> نئے بیانات</a>
-      </li>
-      <li class="nav-item" role="none" data-priority="3">
-        <a href="sb.html" class="nav-link" role="menuitem"><i class="fas fa-book-open-reader" aria-hidden="true"></i> سابقہ بیانات</a>
-      </li>
-      <li class="nav-item" role="none" data-priority="4">
-        <a href="guf.html" class="nav-link" role="menuitem"><i class="fas fa-comments" aria-hidden="true"></i> گفتگوئیں</a>
-      </li>
-      <li class="nav-item" role="none" data-priority="5">
-        <a href="sk.html" class="nav-link" role="menuitem"><i class="fas fa-feather-pointed" aria-hidden="true"></i> سابقہ کلام</a>
-      </li>
-      <li class="nav-item" role="none" data-priority="6">
-        <a href="nbzip.html" class="nav-link" role="menuitem"><i class="fas fa-file-zipper" aria-hidden="true"></i> نئے بیانات (Zip)</a>
-      </li>
-      <li class="nav-item" role="none" data-priority="7">
-        <a href="sbzip.html" class="nav-link" role="menuitem"><i class="fas fa-box-archive" aria-hidden="true"></i> سابقہ بیانات (Zip)</a>
-      </li>
-    </ul>
-
-    <!-- Mobile Menu Button -->
-    <div class="nav-actions">
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
-        <span class="hamburger-lines" aria-hidden="true">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- موبائل ہیڈر ڈراپ ڈاؤن مینیو (بغیر دوسرے لوگو اور کراس بٹن کے) -->
-  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
-  <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
-    <ul class="mobile-nav-links">
-      <li>
-        <a href="index.html" class="mobile-link active">
-          <i class="fas fa-mosque" aria-hidden="true"></i>
-          <span>امام الغیرت</span>
+  <!-- NAVBAR -->
+  <header class="navbar" id="top">
+    <nav class="nav-container" aria-label="اہم نیویگیشن">
+      <!-- لوگو (ڈیسک ٹاپ) -->
+      <div class="logo" aria-label="فکر حق صفحہ اول">
+        <a href="../index.html">
+          <img src="../icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
         </a>
-      </li>
-      <li>
-        <a href="nb.html" class="mobile-link">
-          <i class="fas fa-microphone-lines" aria-hidden="true"></i>
-          <span>نئے بیانات</span>
+        <a href="index.html">
+          <span class="logo-text">فکر حق - امام الغیرت</span>
         </a>
-      </li>
-      <li>
-        <a href="sb.html" class="mobile-link">
-          <i class="fas fa-book-open-reader" aria-hidden="true"></i>
-          <span>سابقہ بیانات</span>
-        </a>
-      </li>
-      <li>
-        <a href="guf.html" class="mobile-link">
-          <i class="fas fa-comments" aria-hidden="true"></i>
-          <span>گفتگوئیں</span>
-        </a>
-      </li>
-      <li>
-        <a href="sk.html" class="mobile-link">
-          <i class="fas fa-feather-pointed" aria-hidden="true"></i>
-          <span>سابقہ کلام</span>
-        </a>
-      </li>
-      <li>
-        <a href="nbzip.html" class="mobile-link">
-          <i class="fas fa-file-zipper" aria-hidden="true"></i>
-          <span>نئے بیانات (Zip)</span>
-        </a>
-      </li>
-      <li>
-        <a href="sbzip.html" class="mobile-link">
-          <i class="fas fa-box-archive" aria-hidden="true"></i>
-          <span>سابقہ بیانات (Zip)</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
-</header>
+      </div>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-content fade-up">
-    <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-    <div class="salam">
-      اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللهِ<br>
-      وَعَلٰی اٰلِکَ وَاَصْحٰبِکَ یَا حَبِیْبَ اللهِ
-    </div>
-    <div class="badge"><i class="fas fa-star"></i> اہلسنت و جماعت</div>
-    <h1>فکرحق</h1>
-    <div class="tagline">علماء حق اہلسنت کے بیانات کا مرکز</div>
-    <p>ہماری کاوش ہے کہ اہلسنت و جماعت کے علماء کرام کے علمی و دینی بیانات کو ایک پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔</p>
-    <div class="hero-buttons">
-      <a href="#bayan" class="btn-3d"><i class="fas fa-play-circle"></i> بیانات ملاحظہ کریں</a>
-    </div>
-  </div>
-</section>
+      <!-- Desktop Links (ZIP فائلوں کے لنکس بھی شامل) -->
+      <ul class="nav-links" role="menubar" id="desktopNavLinks">
+        <li class="nav-item" role="none" data-priority="1">
+          <a href="index.html" class="nav-link active" role="menuitem"><i class="fas fa-mosque" aria-hidden="true"></i> امام الغیرت</a>
+        </li>
+        <li class="nav-item" role="none" data-priority="2">
+          <a href="nb.html" class="nav-link" role="menuitem"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> نئے بیانات</a>
+        </li>
+        <li class="nav-item" role="none" data-priority="3">
+          <a href="sb.html" class="nav-link" role="menuitem"><i class="fas fa-book-open-reader" aria-hidden="true"></i> سابقہ بیانات</a>
+        </li>
+        <li class="nav-item" role="none" data-priority="4">
+          <a href="guf.html" class="nav-link" role="menuitem"><i class="fas fa-comments" aria-hidden="true"></i> گفتگوئیں</a>
+        </li>
+        <li class="nav-item" role="none" data-priority="5">
+          <a href="sk.html" class="nav-link" role="menuitem"><i class="fas fa-feather-pointed" aria-hidden="true"></i> سابقہ کلام</a>
+        </li>
+        <li class="nav-item" role="none" data-priority="6">
+          <a href="nbzip.html" class="nav-link" role="menuitem"><i class="fas fa-file-zipper" aria-hidden="true"></i> نئے بیانات (Zip)</a>
+        </li>
+        <li class="nav-item" role="none" data-priority="7">
+          <a href="sbzip.html" class="nav-link" role="menuitem"><i class="fas fa-box-archive" aria-hidden="true"></i> سابقہ بیانات (Zip)</a>
+        </li>
+      </ul>
 
-<!-- SCHOLAR PROFILE & NAVIGATION SECTION -->
-<section id="bayan" class="container" style="padding: 60px 30px; text-align: center;">
-  
-  <!-- Scholar Card -->
-  <div class="scholar-card" style="max-width: 500px; margin: 0 auto 50px auto;">
-    <div class="scholar-avatar">
-      <span class="avatar-title">امام الغیرت</span>
-    </div>
-    <span class="scholar-role">محدث لاہوری</span>
-    <p class="scholar-name">مفکر اسلام حضرت علامہ مولانا مفتی فضل احمد چشتی صاحب مدظلہ العالی</p>
-    <p class="scholar-desc">علمی و دینی بیانات کا مجموعہ</p>
-    
-    <a href="#bayanat" class="btn-3d" style="margin-top: 10px;">
-      بیانات ملاحظہ کریں <i class="fas fa-arrow-left"></i>
-    </a>
-  </div>
+      <!-- Mobile Menu Button -->
+      <div class="nav-actions">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </nav>
 
-  <!-- Section Title -->
-  <div id="bayanat" class="section-title">
-    <h2>بیانات کے زمرہ جات</h2>
-    <p>اپنی پسند کے مطابق زمرہ منتخب کریں</p>
-  </div>
+    <!-- موبائل ہیڈر ڈراپ ڈاؤن مینیو -->
+    <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+    <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن ڈراپ ڈاؤن" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li>
+          <a href="index.html" class="mobile-link active">
+            <i class="fas fa-mosque" aria-hidden="true"></i>
+            <span>امام الغیرت</span>
+          </a>
+        </li>
+        <li>
+          <a href="nb.html" class="mobile-link">
+            <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+            <span>نئے بیانات</span>
+          </a>
+        </li>
+        <li>
+          <a href="sb.html" class="mobile-link">
+            <i class="fas fa-book-open-reader" aria-hidden="true"></i>
+            <span>سابقہ بیانات</span>
+          </a>
+        </li>
+        <li>
+          <a href="guf.html" class="mobile-link">
+            <i class="fas fa-comments" aria-hidden="true"></i>
+            <span>گفتگوئیں</span>
+          </a>
+        </li>
+        <li>
+          <a href="sk.html" class="mobile-link">
+            <i class="fas fa-feather-pointed" aria-hidden="true"></i>
+            <span>سابقہ کلام</span>
+          </a>
+        </li>
+        <li>
+          <a href="nbzip.html" class="mobile-link">
+            <i class="fas fa-file-zipper" aria-hidden="true"></i>
+            <span>نئے بیانات (Zip)</span>
+          </a>
+        </li>
+        <li>
+          <a href="sbzip.html" class="mobile-link">
+            <i class="fas fa-box-archive" aria-hidden="true"></i>
+            <span>سابقہ بیانات (Zip)</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- Buttons Grid -->
-  <div class="category-buttons-grid">
-    <a href="nb.html" class="btn-3d">
-      <i class="fas fa-microphone-lines"></i>
-      <span>نئے بیانات</span>
-    </a>
-    
-    <a href="nbzip.html" class="btn-3d outline">
-      <i class="fas fa-file-zipper"></i>
-      <span>نئے بیانات (Zip)</span>
-    </a>
-    
-    <a href="sb.html" class="btn-3d">
-      <i class="fas fa-book-open-reader"></i>
-      <span>سابقہ بیانات</span>
-    </a>
-    
-    <a href="sbzip.html" class="btn-3d outline">
-      <i class="fas fa-box-archive"></i>
-      <span>سابقہ بیانات (Zip)</span>
-    </a>
-    
-    <a href="guf.html" class="btn-3d">
-      <i class="fas fa-comments"></i>
-      <span>گفتگوئیں</span>
-    </a>
-    
-    <a href="sk.html" class="btn-3d outline">
-      <i class="fas fa-feather-pointed"></i>
-      <span>سابقہ کلام</span>
-    </a>
-  </div>
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content fade-up">
+        <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <div class="salam">
+          اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللهِ<br>
+          وَعَلٰی اٰلِکَ وَاَصْحٰبِکَ یَا حَبِیْبَ اللهِ
+        </div>
+        <div class="badge"><i class="fas fa-star" aria-hidden="true"></i> اہلسنت و جماعت</div>
+        <h1>فکرِ حق</h1>
+        <div class="tagline">علماءِ حق اہلسنت کے بیانات کا مرکز</div>
+        <p class="hero-desc">
+          ہماری کاوش ہے کہ اہلسنت و جماعت کے علماءِ کرام کے علمی و دینی بیانات کو ایک منظم پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔
+        </p>
+        <div class="hero-buttons">
+          <a href="#bayan" class="btn-3d"><i class="fas fa-play-circle" aria-hidden="true"></i> بیانات ملاحظہ کریں</a>
+          <a href="#bayanat" class="btn-3d outline"><i class="fas fa-layer-group" aria-hidden="true"></i> زمرہ جات</a>
+        </div>
+      </div>
+    </section>
 
-</section>
-    
-<!-- FOOTER -->
-<footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
+    <!-- SCHOLAR PROFILE & NAVIGATION SECTION -->
+    <section id="bayan">
+      <div class="container">
+        <!-- Scholar Card -->
+        <div class="scholars-grid" style="margin-bottom: 44px;">
+          <article class="scholar-card">
+            <div class="scholar-avatar">
+              <span class="avatar-title">امام الغیرت</span>
+            </div>
+            <span class="scholar-role">محدث لاہوری</span>
+            <h2 class="scholar-name">مفکر اسلام حضرت علامہ مولانا مفتی فضل احمد چشتی صاحب مدظلہ العالیٰ</h2>
+            <p class="scholar-desc">علمی، فکری و دینی بیانات، گفتگوئیں، منظوم کلام اور محفوظ مجموعات کا منظم مخزن۔</p>
+            <a href="#bayanat" class="btn-3d small">
+              بیانات ملاحظہ کریں <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            </a>
+          </article>
+        </div>
+
+        <!-- Section Title -->
+        <div id="bayanat" class="section-title">
+          <h2>بیانات کے زمرہ جات</h2>
+          <p>اپنی ضرورت اور پسند کے مطابق متعلقہ زمرہ منتخب کریں</p>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="categories-grid fh-hub-grid">
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></div>
+              <h3>نئے بیانات</h3>
+              <p>تازہ ترین خطابات، دروس اور نئے شامل کیے گئے بیانات کا مجموعہ۔</p>
+            </div>
+            <a href="nb.html" class="btn-3d fh-hub-btn"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> نئے بیانات</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-file-zipper" aria-hidden="true"></i></div>
+              <h3>نئے بیانات (Zip)</h3>
+              <p>نئے بیانات کے محفوظ پیکجز اور آسان ڈاؤن لوڈ کے لیے زپ مجموعہ۔</p>
+            </div>
+            <a href="nbzip.html" class="btn-3d outline fh-hub-btn"><i class="fas fa-file-zipper" aria-hidden="true"></i> نئے بیانات (Zip)</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-book-open-reader" aria-hidden="true"></i></div>
+              <h3>سابقہ بیانات</h3>
+              <p>گزشتہ ادوار کے مستند علمی خطابات اور اصلاحی دروس کا ذخیرہ۔</p>
+            </div>
+            <a href="sb.html" class="btn-3d fh-hub-btn"><i class="fas fa-book-open-reader" aria-hidden="true"></i> سابقہ بیانات</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-box-archive" aria-hidden="true"></i></div>
+              <h3>سابقہ بیانات (Zip)</h3>
+              <p>سابقہ بیانات کے منظم آرکائیو پیکجز اور ڈاؤن لوڈ فائلیں۔</p>
+            </div>
+            <a href="sbzip.html" class="btn-3d outline fh-hub-btn"><i class="fas fa-box-archive" aria-hidden="true"></i> سابقہ بیانات (Zip)</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-comments" aria-hidden="true"></i></div>
+              <h3>گفتگوئیں</h3>
+              <p>فکری نشستیں، سوالات کے جوابات اور اہم علمی گفتگوئیں۔</p>
+            </div>
+            <a href="guf.html" class="btn-3d fh-hub-btn"><i class="fas fa-comments" aria-hidden="true"></i> گفتگوئیں</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-feather-pointed" aria-hidden="true"></i></div>
+              <h3>سابقہ کلام</h3>
+              <p>منتخب منظوم کلام، اشعار اور روحانی مضامین کا مجموعہ۔</p>
+            </div>
+            <a href="sk.html" class="btn-3d outline fh-hub-btn"><i class="fas fa-feather-pointed" aria-hidden="true"></i> سابقہ کلام</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
     <div class="fh-footer-inner" id="fhpage-footer-inner-box">
-        <div class="fh-footer-brand" id="fhpage-footer-brand-box">
-            <h3 class="fh-footer-title" id="fhpage-footer-brand-title">فکر حق</h3>
-            <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
+      <div class="fh-footer-brand" id="fhpage-footer-brand-box">
+        <h3 class="fh-footer-title" id="fhpage-footer-brand-title">فکرِ حق</h3>
+        <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
+      </div>
+
+      <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
+        <!-- 1. سیشن کے مطابق کُل وزٹس -->
+        <div class="fh-stat-pill" id="fhpage-total-visits-pill">
+          <span class="fh-stat-label" id="fhpage-total-visits-label">کُل زائرین</span>
+          <strong class="fh-stat-value" id="fhpage-total-visits-count">0</strong>
         </div>
 
-        <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
-            <!-- 1. سیشن کے مطابق کُل وزٹس -->
-            <div class="fh-stat-pill" id="fhpage-total-visits-pill">
-                <span class="fh-stat-label" id="fhpage-total-visits-label">کُل زائرین</span>
-                <strong class="fh-stat-value" id="fhpage-total-visits-count">0</strong>
-            </div>
-
-            <!-- 2. سیشن کے مطابق اس صفحے کے وزٹس -->
-            <div class="fh-stat-pill" id="fhpage-page-visits-pill">
-                <span class="fh-stat-label" id="fhpage-page-visits-label">اس صفحے کے زائرین</span>
-                <strong class="fh-stat-value" id="fhpage-page-visits-count">0</strong>
-            </div>
-
-            <!-- 3. نیا خانہ: ہر اوپن/ریفریش پر بڑھنے والے کُل ملاحظات -->
-            <div class="fh-stat-pill" id="fhpage-total-views-pill">
-                <span class="fh-stat-label" id="fhpage-total-views-label">کُل ملاحظات</span>
-                <strong class="fh-stat-value" id="fhpage-total-views-count">0</strong>
-            </div>
-
-            <!-- 4. نیا خانہ: ہر اوپن/ریفریش پر بڑھنے والے اس صفحے کے ملاحظات -->
-            <div class="fh-stat-pill" id="fhpage-page-views-pill">
-                <span class="fh-stat-label" id="fhpage-page-views-label">اس صفحے کے ملاحظات</span>
-                <strong class="fh-stat-value" id="fhpage-page-views-count">0</strong>
-            </div>
- 
-            <!-- 5. نیا خانہ: پوری ویب سائٹ پر براہِ راست موجود افراد -->
-            <div class="fh-stat-pill fh-stat-live" id="fhpage-live-total-pill">
-                <span class="fh-stat-label" id="fhpage-live-total-label">ویب سائٹ پر آن لائن</span>
-                <strong class="fh-stat-value" id="fhpage-live-total-count">...</strong>
-            </div>
-
-            <!-- 6. نیا خانہ: اس صفحے پر براہِ راست موجود افراد -->
-            <div class="fh-stat-pill fh-stat-live" id="fhpage-live-page-pill">
-                <span class="fh-stat-label" id="fhpage-live-page-label">اس صفحے پر آن لائن زائرین</span>
-                <strong class="fh-stat-value" id="fhpage-live-page-count">...</strong>
-            </div>
+        <!-- 2. سیشن کے مطابق اس صفحے کے وزٹس -->
+        <div class="fh-stat-pill" id="fhpage-page-visits-pill">
+          <span class="fh-stat-label" id="fhpage-page-visits-label">اس صفحے کے زائرین</span>
+          <strong class="fh-stat-value" id="fhpage-page-visits-count">0</strong>
         </div>
 
-        <div class="fh-footer-bottom" id="fhpage-footer-bottom-bar">
-            <p class="fh-copyright" id="fhpage-copyright-text">
-                &copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکر حق</strong> — جملہ حقوق محفوظ ہیں۔
-            </p>
+        <!-- 3. ہر اوپن/ریفریش پر بڑھنے والے کُل ملاحظات -->
+        <div class="fh-stat-pill" id="fhpage-total-views-pill">
+          <span class="fh-stat-label" id="fhpage-total-views-label">کُل ملاحظات</span>
+          <strong class="fh-stat-value" id="fhpage-total-views-count">0</strong>
         </div>
+
+        <!-- 4. ہر اوپن/ریفریش پر بڑھنے والے اس صفحے کے ملاحظات -->
+        <div class="fh-stat-pill" id="fhpage-page-views-pill">
+          <span class="fh-stat-label" id="fhpage-page-views-label">اس صفحے کے ملاحظات</span>
+          <strong class="fh-stat-value" id="fhpage-page-views-count">0</strong>
+        </div>
+
+        <!-- 5. پوری ویب سائٹ پر براہِ راست موجود افراد -->
+        <div class="fh-stat-pill fh-stat-live" id="fhpage-live-total-pill">
+          <span class="fh-stat-label" id="fhpage-live-total-label">ویب سائٹ پر آن لائن</span>
+          <strong class="fh-stat-value" id="fhpage-live-total-count">...</strong>
+        </div>
+
+        <!-- 6. اس صفحے پر براہِ راست موجود افراد -->
+        <div class="fh-stat-pill fh-stat-live" id="fhpage-live-page-pill">
+          <span class="fh-stat-label" id="fhpage-live-page-label">اس صفحے پر آن لائن زائرین</span>
+          <strong class="fh-stat-value" id="fhpage-live-page-count">...</strong>
+        </div>
+      </div>
+
+      <div class="fh-footer-bottom" id="fhpage-footer-bottom-bar">
+        <p class="fh-copyright" id="fhpage-copyright-text">
+          &copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکرِ حق</strong> — جملہ حقوق محفوظ ہیں۔
+        </p>
+      </div>
     </div>
-</footer>
-  
+  </footer>
+
   <script src="../header-nav.js"></script>
   <script type="module" src="../counter.js"></script>
   <script src="../custom.js"></script>
-  
 </body>
 </html>
