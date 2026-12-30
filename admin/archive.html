@@ -266,7 +266,7 @@
     id="output"
     class="output-box"
     readonly
-    placeholder="یہاں تمام لنکس کی اصل میڈیا فائلوں کے خالص اردو عنوانات، دورانیہ/صفحات، سائز، زمرہ وار زپ لنکس اور ہائپر لنکس تیار ہوں گے..."
+    placeholder="یہاں تمام لنکس کی اصل میڈیا فائلوں کے خالص اردو عنوانات، دورانیہ، سائز، زمرہ وار زپ لنکس اور ہائپر لنکس تیار ہوں گے..."
   ></textarea>
 
   <button type="button" id="copyBtn" class="btn-copy" onclick="copyActiveTabHtml()">
@@ -564,7 +564,7 @@
     const countStr = String(Math.max(0, Math.round(count))).padStart(3, '0');
     const gb = (Number(totalBytes) || 0) / (1024 * 1024 * 1024);
     const gbStr = gb < 10 ? "0" + gb.toFixed(2) : gb.toFixed(2);
-    return `${countStr}  |  ${gbStr} GB`;
+    return `${countStr} | ${gbStr} GB`;
   }
 
   function getExtension(filePath) {
@@ -589,12 +589,6 @@
     const mins = Math.floor((rounded % 3600) / 60);
     const secs = rounded % 60;
     return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-  }
-
-  function parsePositivePages(val) {
-    if (val === undefined || val === null) return 0;
-    const num = Number(String(val).replace(/[^\d.]/g, ''));
-    return Number.isFinite(num) && num > 0 ? Math.round(num) : 0;
   }
 
   function probeSingleMediaElement(url, kind, useCors, timeoutMs) {
@@ -660,43 +654,12 @@
     return finalDur;
   }
 
-  async function probePdfPageCountOnline(url, timeoutMs = 3000) {
-    try {
-      const res = await fetchWithTimeout(url, { headers: { Range: 'bytes=0-65535' } }, timeoutMs);
-      if (!res.ok && res.status !== 206) return 0;
-      const buf = await res.arrayBuffer();
-      const text = new TextDecoder('latin1').decode(buf);
-      const countMatches = [...text.matchAll(/\/Count\s+(\d+)/g)];
-      if (countMatches.length > 0) {
-        const maxCount = Math.max(...countMatches.map(m => Number(m[1]) || 0));
-        if (maxCount > 0) return maxCount;
-      }
-      const pageTypeMatches = text.match(/\/Type\s*\/Page\b/g);
-      return pageTypeMatches ? pageTypeMatches.length : 0;
-    } catch (_) {
-      return 0;
-    }
-  }
-
-  async function buildMetaLine(file, fileUrl, metaObj, ext, sizeStr) {
+  async function buildMetaLine(file, fileUrl, ext, sizeStr) {
     if (AUDIO_EXTS.has(ext) || VIDEO_EXTS.has(ext)) {
       const kind = VIDEO_EXTS.has(ext) ? 'video' : 'audio';
       const durationStr = await resolveMediaDuration(file, fileUrl, kind);
-      return `${durationStr}  |  ${sizeStr}`;
+      return `${durationStr} | ${sizeStr}`;
     }
-
-    if (PDF_EXTS.has(ext)) {
-      const metaPages =
-        parsePositivePages(file.pages) ||
-        parsePositivePages(file.pagecount) ||
-        parsePositivePages(file.imagecount) ||
-        parsePositivePages(metaObj && metaObj.imagecount) ||
-        parsePositivePages(metaObj && metaObj.pages);
-      const totalPages = metaPages > 0 ? metaPages : await probePdfPageCountOnline(fileUrl);
-      const pagesStr = totalPages > 0 ? `${String(totalPages).padStart(3, '0')} صفحات` : '000 صفحات';
-      return `${pagesStr}  |  ${sizeStr}`;
-    }
-
     return sizeStr;
   }
 
@@ -807,7 +770,6 @@
         if (!Array.isArray(data.files)) throw new Error('Invalid files');
         return {
           identifier,
-          metaObj: data.metadata || {},
           files: data.files.filter(file => isOriginalMedia(file, selectedCats))
         };
       });
@@ -852,7 +814,6 @@
             record,
             mediaTypeKey,
             file,
-            metaObj: res.metaObj,
             ext,
             sizeBytes,
             url: buildFileUrl(res.identifier, file.name),
@@ -874,8 +835,8 @@
         const sizeStr = formatSizeMB(entry.sizeBytes);
         const [urduTitle, metaLine] = await Promise.all([
           translateToPureUrdu(rawTitle),
-          buildMetaLine(entry.file, entry.url, entry.metaObj, entry.ext, sizeStr).catch(() => {
-            if (AUDIO_EXTS.has(entry.ext) || VIDEO_EXTS.has(entry.ext)) return `00:00:00  |  ${sizeStr}`;
+          buildMetaLine(entry.file, entry.url, entry.ext, sizeStr).catch(() => {
+            if (AUDIO_EXTS.has(entry.ext) || VIDEO_EXTS.has(entry.ext)) return `00:00:00 | ${sizeStr}`;
             return sizeStr;
           })
         ]);
