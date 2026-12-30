@@ -10,7 +10,7 @@
    1. سرچ بار ڈیزائن
    ======================================================== */
 .search-wrapper-main {
-    margin: 26px auto;
+    margin: 26px auto 50px auto;
     font-family: var(--font-card);
     width: 100%;
     max-width: 1040px;
