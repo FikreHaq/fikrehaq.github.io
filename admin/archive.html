@@ -185,6 +185,30 @@
     box-shadow: var(--top-highlight);
   }
 
+  .tabs-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    background: var(--pink-1);
+    color: var(--brown-3);
+    border: 1px solid var(--pink-3);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: var(--top-highlight);
+  }
+
+  .tab-btn.active {
+    background: var(--gradient-main);
+    color: var(--cream);
+    border-color: var(--brown-2);
+    box-shadow: var(--top-highlight), 0 6px 14px var(--shadow-brown);
+  }
+
   .output-box {
     width: 100%;
     height: 400px;
@@ -229,6 +253,15 @@
 
   <div id="status" class="status"></div>
 
+  <div class="tabs-bar" role="tablist" aria-label="نتائج کے ٹیبز">
+    <button type="button" id="tabFullBtn" class="tab-btn active" role="tab" aria-selected="true" onclick="switchOutputTab('full')">
+      مکمل فہرست
+    </button>
+    <button type="button" id="tabZipsBtn" class="tab-btn" role="tab" aria-selected="false" onclick="switchOutputTab('zips')">
+      زپ فائلیں
+    </button>
+  </div>
+
   <textarea
     id="output"
     class="output-box"
@@ -236,8 +269,8 @@
     placeholder="یہاں تمام لنکس کی اصل میڈیا فائلوں کے خالص اردو عنوانات، دورانیہ/صفحات، سائز، زمرہ وار زپ لنکس اور ہائپر لنکس تیار ہوں گے..."
   ></textarea>
 
-  <button type="button" id="copyBtn" class="btn-copy" onclick="copyHtmlList()">
-    مکمل HTML کوڈ کاپی کریں
+  <button type="button" id="copyBtn" class="btn-copy" onclick="copyActiveTabHtml()">
+    موجودہ ٹیب کا HTML کوڈ کاپی کریں
   </button>
 </div>
 
@@ -271,6 +304,10 @@
   const DUR_CACHE_KEY = 'archive_media_dur_cache_v1';
   const translationCache = new Map();
   const durationCache = new Map();
+
+  let activeTab = 'full';
+  let fullHtmlOutput = '';
+  let zipsHtmlOutput = '';
 
   (function loadCaches() {
     try {
@@ -324,6 +361,84 @@
     image: 'تصاویر کی زپ فائل',
     other: 'دیگر فائلوں کی زپ فائل'
   };
+
+  // Archive.org فارمیٹ میپنگ (کیپیٹل حروف میں)
+  const EXT_TO_ARCHIVE_FORMAT = {
+    mp3: 'VBR MP3',
+    wav: 'WAV',
+    flac: 'FLAC',
+    ogg: 'OGG VORBIS',
+    oga: 'OGG VORBIS',
+    m4a: 'APPLE LOSSLESS AUDIO',
+    aac: 'AAC',
+    wma: 'WMA',
+    opus: 'OPUS',
+    aiff: 'AIFF',
+    mp4: 'MPEG4',
+    mkv: 'MATROSKA',
+    avi: 'AVI',
+    mov: 'QUICKTIME',
+    wmv: 'WMV',
+    flv: 'FLASH VIDEO',
+    webm: 'WEBM',
+    m4v: 'MPEG4',
+    mpg: 'MPEG2',
+    mpeg: 'MPEG2',
+    '3gp': '3GP',
+    pdf: 'PDF',
+    jpg: 'JPEG',
+    jpeg: 'JPEG',
+    png: 'PNG',
+    gif: 'GIF',
+    webp: 'WEBP',
+    bmp: 'BMP',
+    tiff: 'TIFF',
+    tif: 'TIFF',
+    svg: 'SVG',
+    epub: 'EPUB',
+    mobi: 'MOBI',
+    djvu: 'DJVU',
+    txt: 'TEXT',
+    zip: 'ZIP'
+  };
+
+  function toArchiveFormatName(file, ext) {
+    if (file && typeof file.format === 'string' && file.format.trim()) {
+      return file.format.trim().toUpperCase();
+    }
+    const cleanExt = (ext || '').toLowerCase();
+    return EXT_TO_ARCHIVE_FORMAT[cleanExt] || cleanExt.toUpperCase();
+  }
+
+  function buildArchiveZipUrl(identifier, formatsSet) {
+    const encodedFormats = [...formatsSet]
+      .map(fmt => encodeURIComponent(String(fmt || '').trim().toUpperCase()))
+      .filter(Boolean)
+      .sort()
+      .join(',');
+    return `https://archive.org/compress/${encodeURIComponent(identifier)}/formats=${encodedFormats}`;
+  }
+
+  function switchOutputTab(tab) {
+    activeTab = tab;
+    const fullBtn = document.getElementById('tabFullBtn');
+    const zipsBtn = document.getElementById('tabZipsBtn');
+    const outputEl = document.getElementById('output');
+
+    if (tab === 'zips') {
+      zipsBtn.classList.add('active');
+      zipsBtn.setAttribute('aria-selected', 'true');
+      fullBtn.classList.remove('active');
+      fullBtn.setAttribute('aria-selected', 'false');
+      outputEl.value = zipsHtmlOutput;
+    } else {
+      fullBtn.classList.add('active');
+      fullBtn.setAttribute('aria-selected', 'true');
+      zipsBtn.classList.remove('active');
+      zipsBtn.setAttribute('aria-selected', 'false');
+      outputEl.value = fullHtmlOutput;
+    }
+  }
 
   const yieldFrame = () => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
@@ -452,11 +567,6 @@
     return `${countStr}  |  ${gbStr} GB`;
   }
 
-  function buildArchiveZipUrl(identifier, extsSet) {
-    const formats = [...extsSet].map(e => e.toLowerCase()).sort().join(',');
-    return `https://archive.org/compress/${encodeURIComponent(identifier)}/formats=${encodeURIComponent(formats)}`;
-  }
-
   function getExtension(filePath) {
     const dotIndex = (filePath || '').lastIndexOf('.');
     return dotIndex === -1 ? '' : filePath.slice(dotIndex + 1).toLowerCase();
@@ -508,20 +618,13 @@
         resolve(duration || '');
       };
 
-      const timer = setTimeout(() => {
-        const d = formatDuration(mediaEl.duration);
-        finish(d);
-      }, timeoutMs);
+      const timer = setTimeout(() => finish(formatDuration(mediaEl.duration)), timeoutMs);
 
       const onMeta = () => {
         const d = formatDuration(mediaEl.duration);
-        if (d) {
-          finish(d);
-        } else if (mediaEl.duration === Infinity) {
-          // بعض streams میں seek کے بعد duration درست ہوتا ہے
-          try {
-            mediaEl.currentTime = 1e7;
-          } catch (_) {}
+        if (d) finish(d);
+        else if (mediaEl.duration === Infinity) {
+          try { mediaEl.currentTime = 1e7; } catch (_) {}
         }
       };
 
@@ -537,7 +640,6 @@
   }
 
   async function resolveMediaDuration(file, fileUrl, kind) {
-    // 1. Metadata fields
     const metaDur =
       formatDuration(file.length) ||
       formatDuration(file.duration) ||
@@ -545,22 +647,16 @@
       formatDuration(file.runtime);
     if (metaDur) return metaDur;
 
-    // 2. Cache
     if (durationCache.has(fileUrl)) {
       const cached = durationCache.get(fileUrl);
       if (cached && cached !== '00:00:00') return cached;
     }
 
-    // 3. Online probe (first with CORS, fallback without CORS)
     let probed = await probeSingleMediaElement(fileUrl, kind, true, 6500);
-    if (!probed) {
-      probed = await probeSingleMediaElement(fileUrl, kind, false, 6500);
-    }
+    if (!probed) probed = await probeSingleMediaElement(fileUrl, kind, false, 6500);
 
     const finalDur = probed || '00:00:00';
-    if (finalDur !== '00:00:00') {
-      durationCache.set(fileUrl, finalDur);
-    }
+    if (finalDur !== '00:00:00') durationCache.set(fileUrl, finalDur);
     return finalDur;
   }
 
@@ -582,7 +678,6 @@
     }
   }
 
-  // ہمیشہ پہلے دورانیہ/صفحات، پھر ڈبل سپیس، پھر |، پھر ڈبل سپیس، پھر اصل سائز
   async function buildMetaLine(file, fileUrl, metaObj, ext, sizeStr) {
     if (AUDIO_EXTS.has(ext) || VIDEO_EXTS.has(ext)) {
       const kind = VIDEO_EXTS.has(ext) ? 'video' : 'audio';
@@ -690,7 +785,9 @@
     }
 
     generateBtn.disabled = true;
-    outputEl.value = "";
+    fullHtmlOutput = '';
+    zipsHtmlOutput = '';
+    outputEl.value = '';
     copyBtn.style.display = "none";
     statusEl.textContent = `شروع ہو رہا ہے... (0 / ${uniqueIds.length} لنکس)`;
     await yieldFrame();
@@ -728,7 +825,7 @@
         const record = {
           identifier: res.identifier,
           groups: new Map(),
-          allExts: new Set(),
+          allFormats: new Set(),
           totalCount: 0,
           totalBytes: 0
         };
@@ -738,14 +835,16 @@
           const ext = getExtension(file.name);
           const mediaTypeKey = getMediaTypeKey(ext);
           const sizeBytes = Number(file.size) || 0;
+          const fmtName = toArchiveFormatName(file, ext);
 
           if (!record.groups.has(mediaTypeKey)) {
-            record.groups.set(mediaTypeKey, { items: [], exts: new Set(), totalBytes: 0 });
+            record.groups.set(mediaTypeKey, { items: [], formats: new Set(), totalBytes: 0 });
           }
           const grp = record.groups.get(mediaTypeKey);
-          grp.exts.add(ext);
+          grp.formats.add(fmtName);
           grp.totalBytes += sizeBytes;
-          record.allExts.add(ext);
+
+          record.allFormats.add(fmtName);
           record.totalCount++;
           record.totalBytes += sizeBytes;
 
@@ -790,7 +889,9 @@
 
       persistCaches();
 
-      const htmlBlocks = [];
+      const fullBlocks = [];
+      const zipBlocks = [];
+
       for (const record of idRecords) {
         const sortedCatKeys = [...record.groups.keys()].sort(
           (a, b) => (MEDIA_TYPE_PRIORITY[a] || 99) - (MEDIA_TYPE_PRIORITY[b] || 99)
@@ -801,36 +902,40 @@
           grp.items.sort((a, b) => a.urduTitle.localeCompare(b.urduTitle, 'ur', { sensitivity: 'base' }));
 
           for (const item of grp.items) {
-            htmlBlocks.push(
+            fullBlocks.push(
               `${escapeHtmlAttr(item.metaLine)}<br>\n<a href="${escapeHtmlAttr(item.url)}" target="_blank">${escapeHtmlAttr(item.urduTitle)}</a>`
             );
           }
 
-          const catZipUrl = buildArchiveZipUrl(record.identifier, grp.exts);
+          const catZipUrl = buildArchiveZipUrl(record.identifier, grp.formats);
           const catSummary = formatCountAndGB(grp.items.length, grp.totalBytes);
           const catLabel = CATEGORY_ZIP_LABELS[catKey] || 'میڈیا فائلوں کی زپ فائل';
-          htmlBlocks.push(
-            `${escapeHtmlAttr(catSummary)}<br>\n<a href="${escapeHtmlAttr(catZipUrl)}" target="_blank">${escapeHtmlAttr(catLabel)}</a>`
-          );
+          const zipEntry = `${escapeHtmlAttr(catSummary)}<br>\n<a href="${escapeHtmlAttr(catZipUrl)}" target="_blank">${escapeHtmlAttr(catLabel)}</a>`;
+
+          fullBlocks.push(zipEntry);
+          zipBlocks.push(zipEntry);
         }
 
         if (sortedCatKeys.length >= 2) {
-          const allZipUrl = buildArchiveZipUrl(record.identifier, record.allExts);
+          const allZipUrl = buildArchiveZipUrl(record.identifier, record.allFormats);
           const allSummary = formatCountAndGB(record.totalCount, record.totalBytes);
-          htmlBlocks.push(
-            `${escapeHtmlAttr(allSummary)}<br>\n<a href="${escapeHtmlAttr(allZipUrl)}" target="_blank">تمام میڈیا فائلوں کی زپ فائل</a>`
-          );
+          const allZipEntry = `${escapeHtmlAttr(allSummary)}<br>\n<a href="${escapeHtmlAttr(allZipUrl)}" target="_blank">تمام میڈیا فائلوں کی زپ فائل</a>`;
+
+          fullBlocks.push(allZipEntry);
+          zipBlocks.push(allZipEntry);
         }
       }
 
-      outputEl.value = htmlBlocks.join('<br>\n');
+      fullHtmlOutput = fullBlocks.join('<br>\n');
+      zipsHtmlOutput = zipBlocks.join('<br>\n');
+      switchOutputTab(activeTab);
 
       const notes = [];
       if (skippedDuplicates > 0) notes.push(`${skippedDuplicates} مکرر آئی ڈی لنکس اسکپ کیے گئے`);
       if (failedLinks > 0) notes.push(`${failedLinks} لنکس میں ڈیٹا یا رسائی کا مسئلہ رہا`);
       const extraNote = notes.length > 0 ? ` (${notes.join('، ')})` : '';
 
-      statusEl.textContent = `کل ${flatEntries.length} اصل میڈیا فائلیں اور زپ لنکس تیار ہو گئے ہیں۔${extraNote}`;
+      statusEl.textContent = `کل ${flatEntries.length} اصل میڈیا فائلیں اور ${zipBlocks.length} زپ لنکس تیار ہو گئے ہیں۔${extraNote}`;
       copyBtn.style.display = "block";
     } catch (error) {
       statusEl.textContent = "خرابی: " + error.message;
@@ -839,26 +944,27 @@
     }
   }
 
-  function copyHtmlList() {
+  function copyActiveTabHtml() {
     const outputEl = document.getElementById('output');
     const statusEl = document.getElementById('status');
     const text = outputEl.value;
+    const label = activeTab === 'zips' ? 'زپ فائلوں' : 'مکمل فہرست';
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        statusEl.textContent = "مکمل HTML کوڈ کلپ بورڈ میں کاپی ہو گیا ہے!";
-      }).catch(() => fallbackCopy(outputEl, statusEl));
+        statusEl.textContent = `${label} کا HTML کوڈ کلپ بورڈ میں کاپی ہو گیا ہے!`;
+      }).catch(() => fallbackCopy(outputEl, statusEl, label));
     } else {
-      fallbackCopy(outputEl, statusEl);
+      fallbackCopy(outputEl, statusEl, label);
     }
   }
 
-  function fallbackCopy(outputEl, statusEl) {
+  function fallbackCopy(outputEl, statusEl, label) {
     outputEl.select();
     outputEl.setSelectionRange(0, outputEl.value.length);
     try {
       document.execCommand('copy');
-      statusEl.textContent = "مکمل HTML کوڈ کلپ بورڈ میں کاپی ہو گیا ہے!";
+      statusEl.textContent = `${label} کا HTML کوڈ کلپ بورڈ میں کاپی ہو گیا ہے!`;
     } catch (_) {
       statusEl.textContent = "براہ کرم کوڈ دستی طور پر کاپی کریں۔";
     }
