@@ -553,7 +553,7 @@
 }
 
 @media (max-width: 600px) {
-    .search-wrapper-main { margin: 16px auto; padding: 0 6px; }
+    .search-wrapper-main { margin: 16px auto 40px auto; padding: 0 6px; }
     .search-box { padding: 8px 12px; gap: 8px; border-radius: 12px; }
     .search-icon { width: 24px; height: 24px; font-size: 18px; }
     #smartSearch { font-size: 15.5px; }
