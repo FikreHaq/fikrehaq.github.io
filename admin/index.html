@@ -1,126 +1,155 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-  <!-- بنیادی سیٹنگز اور رسپانسیو ویو پورٹ (زوم کی مکمل آزادی کے ساتھ) -->
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-  <!-- PWA اور تھیم سیٹنگز -->
-  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#8B5E3C">
+
+  <!-- PWA & Icons -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="فکر حق">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
 
-  <!-- SEO اور سرچ انجن کی تصدیق -->
-  <meta name="google-site-verification" content="7onynVcSG8gVAsuqW90p96Qkv8xPO9CeQe1sKZ78bpc">
-  <title>فکرِ حق - علماءِ حق اہلسنت کے بیانات کا مرکز</title>
-  <meta name="description" content="فکرِ حق - اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا مرکزی پلیٹ فارم۔">
-
-  <!-- Open Graph Meta Tags (واٹس ایپ اور فیس بک پری ویو کے لیے) -->
-  <meta property="og:title" content="فکرِ حق - علماءِ حق اہلسنت کے بیانات کا مرکز">
-  <meta property="og:description" content="اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا مرکزی پلیٹ فارم۔">
-  <meta property="og:image" content="https://fikrehaq.github.io/icon-512.png">
-  <meta property="og:image:secure_url" content="https://fikrehaq.github.io/icon-512.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:url" content="https://fikrehaq.github.io/">
-  <meta property="og:type" content="website">
-
-  <!-- Twitter / Social Card Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="فکرِ حق - علماءِ حق اہلسنت کے بیانات کا مرکز">
-  <meta name="twitter:description" content="اہلسنت و جماعت کے جید علماءِ کرام کے علمی، دینی اور اصلاحی بیانات کا مرکزی پلیٹ فارم۔">
-  <meta name="twitter:image" content="https://fikrehaq.github.io/icon-512.png">
-
-  <!-- گوگل فونٹس (اردو کے بہترین فونٹس) -->
+  <!-- Fonts & Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome آئیکنز -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>
-  if (document.fonts) {
-    document.fonts.ready.then(function () {
-      document.documentElement.classList.add('fa-loaded');
-    });
-  } else {
-    document.documentElement.classList.add('fa-loaded');
-  }
-</script>
-
-  <!-- مرکزی اسٹائل شیٹس -->
+  <link rel="stylesheet" href="../pop.css">
   <link rel="stylesheet" href="../style.css">
-<style>
-/* فونٹ لوڈ ہونے تک آئیکنز کو چھپا کر رکھیں تاکہ ڈبے نظر نہ آئیں */
-html:not(.fa-loaded) .fa,
-html:not(.fa-loaded) .fas,
-html:not(.fa-loaded) .far,
-html:not(.fa-loaded) .fab,
-html:not(.fa-loaded) .fa-solid,
-html:not(.fa-loaded) .fa-regular,
-html:not(.fa-loaded) .fa-brands {
-  opacity: 0;
-}
 
-.fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands {
-  transition: opacity 0.2s ease-in;
-}
-
-</style>
 </head>
 <body>
+  <header class="navbar" id="top">
+    <nav class="nav-container" aria-label="اہم نیویگیشن">
+      <a href="#home" class="logo" aria-label="فکر حق">
+        <img src="./icon-512.png" alt="فکر حق لوگو" class="fh-brand-logo-img" width="50" height="50" loading="eager">
+        <span class="logo-text">فکر حق</span>
+      </a>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="nav-container">
-    <div class="logo">
-      <img src="https://fikrehaq.github.io/icon-512.png" alt="فکرِ حق لوگو" class="fh-brand-logo-img">
-      <span>فکرِ حق</span>
-    </div>
+      <ul class="nav-links" id="desktopNavLinks">
+        <li class="nav-item">
+          <a href="#home" class="nav-link active"><i class="fas fa-home" aria-hidden="true"></i> صفحہ اول</a>
+        </li>
 
-    <!-- Desktop Links -->
-    <ul class="nav-links">
-      <li><a href="#home">صفحہ اول</a></li>
-      <li><a href="rabta/index.html">رابطہ</a></li>
-    </ul>
+        <li class="nav-item has-dropdown">
+          <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <i class="fas fa-layer-group" aria-hidden="true"></i>
+            <span>مرکزی شعبہ جات</span>
+            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu" aria-label="مرکزی شعبہ جات مینیو">
+            <li class="dropdown-item"><a href="./bynat.html" class="dropdown-link"><i class="fas fa-headphones" aria-hidden="true"></i> تمام آڈیو بیانات</a></li>
+            <li class="dropdown-item"><a href="./topics/" class="dropdown-link"><i class="fas fa-folder-tree" aria-hidden="true"></i> تمام زمرہ جات</a></li>
+            <li class="dropdown-item"><a href="./pdf/" class="dropdown-link"><i class="fas fa-file-pdf" aria-hidden="true"></i> تمام کتب و رسائل</a></li>
+            <li class="dropdown-item"><a href="./video/" class="dropdown-link"><i class="fas fa-video" aria-hidden="true"></i> ویڈیو حوالہ جات</a></li>
+            <li class="dropdown-divider"></li>
+            <li class="dropdown-item"><a href="#main-sections" class="dropdown-link"><i class="fas fa-compass" aria-hidden="true"></i> تمام شعبہ جات دیکھیں</a></li>
+          </ul>
+        </li>
 
-    <a href="#scholars" class="btn-3d small">بیانات سنیں <i class="fas fa-headphones"></i></a>
-    
-    <!-- Mobile Menu Button -->
-    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں">
-      <i class="fas fa-bars" aria-hidden="true"></i>
-    </button>
-  </div>
-</nav>
+        <li class="nav-item has-dropdown">
+          <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <i class="fas fa-share-alt" aria-hidden="true"></i>
+            <span>چینلز و اعلانات</span>
+            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu" aria-label="چینلز و اعلانات مینیو">
+            <li class="dropdown-item"><a href="#whatsapp-channel" class="dropdown-link"><i class="fab fa-whatsapp" aria-hidden="true"></i> اعلامیۂ فکرِ حق</a></li>
+            <li class="dropdown-item"><a href="#facebook-page" class="dropdown-link"><i class="fab fa-facebook" aria-hidden="true"></i> فکرِ حق (فیس بک)</a></li>
+            <li class="dropdown-item"><a href="#channels" class="dropdown-link"><i class="fas fa-bullhorn" aria-hidden="true"></i> اعلانات</a></li>
+            <li class="dropdown-divider"></li>
+            <li class="dropdown-item"><a href="app/index.html" class="dropdown-link"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> ایپ اپڈیٹ</a></li>
+          </ul>
+        </li>
 
-<!-- MOBILE SIDEBAR -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<aside class="mobile-sidebar" id="mobileSidebar" aria-label="موبائل مینو">
-  <div class="sidebar-header">
-    <div class="logo">
-      <img src="https://fikrehaq.github.io/icon-512.png" alt="فکرِ حق لوگو" class="fh-brand-logo-img fh-sidebar-logo-img">
-      <span>فکرِ حق</span>
-    </div>
-    <button type="button" class="close-sidebar" id="closeSidebar" aria-label="مینو بند کریں">
-      <i class="fas fa-times" aria-hidden="true"></i>
-    </button>
-  </div>
+        <li class="nav-item has-dropdown">
+          <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <i class="fas fa-scale-balanced" aria-hidden="true"></i>
+            <span>قانونی صفحات</span>
+            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu" aria-label="قانونی صفحات مینیو">
+            <li class="dropdown-item"><a href="./terms.html" class="dropdown-link"><i class="fas fa-file-contract" aria-hidden="true"></i> شرائط و ضوابط</a></li>
+            <li class="dropdown-item"><a href="./privacy.html" class="dropdown-link"><i class="fas fa-shield-halved" aria-hidden="true"></i> پرائیویسی پالیسی</a></li>
+          </ul>
+        </li>
 
-  <ul class="mobile-nav-links">
-    <li><a href="#home" class="mobile-link"><i class="fas fa-home" aria-hidden="true"></i> صفحہ اول</a></li>
-    <li><a href="rabta/index.html" class="mobile-link"><i class="fas fa-envelope" aria-hidden="true"></i> رابطہ</a></li>
-  </ul>
+        <li class="nav-item"><a href="#about" class="nav-link"><i class="fas fa-info-circle" aria-hidden="true"></i> تعارف</a></li>
+        <li class="nav-item"><a href="rabta/index.html" class="nav-link"><i class="fas fa-envelope" aria-hidden="true"></i> رابطہ</a></li>
+      </ul>
 
-  <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--pink-3); text-align: center;">
-    <a href="#scholars" class="btn-3d small" style="width: 100%; justify-content: center;">
-      بیانات سنیں <i class="fas fa-headphones"></i>
-    </a>
-  </div>
-</aside>
+      <div class="nav-actions">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="مینو کھولیں" aria-expanded="false" aria-controls="mobileDropdownMenu">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </nav>
 
-    <!-- HERO -->
+    <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+    <nav class="mobile-dropdown" id="mobileDropdownMenu" aria-label="موبائل نیویگیشن" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-link active"><i class="fas fa-home" aria-hidden="true"></i><span>صفحہ اول</span></a></li>
+
+        <li class="mobile-group">
+          <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+            <span><i class="fas fa-layer-group" aria-hidden="true"></i> مرکزی شعبہ جات</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-submenu-wrapper">
+            <ul class="mobile-submenu">
+              <li><a href="./bynat.html" class="mobile-link"><i class="fas fa-headphones" aria-hidden="true"></i><span>تمام آڈیو بیانات</span></a></li>
+              <li><a href="./topics/" class="mobile-link"><i class="fas fa-folder-tree" aria-hidden="true"></i><span>تمام زمرہ جات</span></a></li>
+              <li><a href="./pdf/" class="mobile-link"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>تمام کتب و رسائل</span></a></li>
+              <li><a href="./video/" class="mobile-link"><i class="fas fa-video" aria-hidden="true"></i><span>ویڈیو حوالہ جات</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="mobile-group">
+          <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+            <span><i class="fas fa-share-alt" aria-hidden="true"></i> چینلز و اعلانات</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-submenu-wrapper">
+            <ul class="mobile-submenu">
+              <li><a href="#whatsapp-channel" class="mobile-link"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>اعلامیۂ فکرِ حق</span></a></li>
+              <li><a href="#facebook-page" class="mobile-link"><i class="fab fa-facebook" aria-hidden="true"></i><span>فکرِ حق (فیس بک)</span></a></li>
+              <li><a href="#channels" class="mobile-link"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>اعلانات</span></a></li>
+              <li><a href="app/index.html" class="mobile-link"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span>ایپ اپڈیٹ</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="mobile-group">
+          <button type="button" class="mobile-group-title mobile-submenu-toggle" aria-expanded="false">
+            <span><i class="fas fa-scale-balanced" aria-hidden="true"></i> قانونی صفحات</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-submenu-wrapper">
+            <ul class="mobile-submenu">
+              <li><a href="./terms.html" class="mobile-link"><i class="fas fa-file-contract" aria-hidden="true"></i><span>شرائط و ضوابط</span></a></li>
+              <li><a href="./privacy.html" class="mobile-link"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>پرائیویسی پالیسی</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li><a href="#about" class="mobile-link"><i class="fas fa-info-circle" aria-hidden="true"></i><span>تعارف</span></a></li>
+        <li><a href="rabta/index.html" class="mobile-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>رابطہ</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
     <section class="hero" id="home">
       <div class="hero-content fade-up">
         <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
@@ -129,124 +158,276 @@ html:not(.fa-loaded) .fa-brands {
           وَعَلٰی اٰلِکَ وَاَصْحٰبِکَ یَا حَبِیْبَ اللهِ
         </div>
         <div class="badge"><i class="fas fa-star" aria-hidden="true"></i> اہلسنت و جماعت</div>
-        
+
         <div class="fh-hero-logo-wrap">
-  <img src="https://fikrehaq.github.io/icon-512.png" alt="فکرِ حق مرکزی لوگو" class="fh-hero-logo-img">
+          <img src="./icon-512.png" alt="فکرِ حق مرکزی لوگو" class="fh-hero-logo-img">
         </div>
-        
-        <h1>فکرِ حق</h1>
-        <p class="tagline">علماءِ حق اہلسنت کے بیانات کا مرکز</p>
+
+        <h1>فکر حق</h1>
+        <p class="tagline">علماءِ حق اہلسنت کے علمی و تحقیقی ذخیرے کا مرکز</p>
         <p class="hero-desc">
-          ہماری کاوش ہے کہ اہلسنت و جماعت کے علماءِ کرام کے علمی و دینی بیانات کو ایک منظم پلیٹ فارم پر جمع کیا جائے تاکہ عوام الناس کو دینِ حق کی سمجھ آسان ہو۔
+          اہلسنت و جماعت کے علماءِ کرام کے مستند صوتی بیانات، موضوعاتی زمرہ جات، تحقیقی کتب اور ویڈیو حوالہ جات کا ایک منظم اور جامع مخزن۔
         </p>
         <div class="hero-buttons">
-          <a href="#scholars" class="btn-3d">
-            <i class="fas fa-play-circle" aria-hidden="true"></i> بیانات ملاحظہ کریں
+          <a href="#main-sections" class="btn-3d"><i class="fas fa-compass" aria-hidden="true"></i> علمی مخزن ملاحظہ کریں</a>
+          <a href="#about" class="btn-3d outline"><i class="fas fa-info-circle" aria-hidden="true"></i> تعارف</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="main-sections">
+      <div class="container">
+        <div class="section-title">
+          <h2>مرکزی شعبہ جات</h2>
+          <p>اپنی مطلوبہ صنف کا انتخاب کریں اور اندرونِ صفحہ مکمل زمرہ جات تک رسائی حاصل کریں</p>
+        </div>
+
+        <div class="categories-grid fh-hub-grid">
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-microphone-lines" aria-hidden="true"></i></div>
+              <h3>صوتی بیانات 1</h3>
+              <p>علماءِ حق اہلسنت کے تمام علمی، اصلاحی اور فکری خطابات و سلسلہ وار دروس کا مکمل آڈیو مخزن۔</p>
+            </div>
+            <a href="./archive.html" class="btn-3d fh-hub-btn"><i class="fas fa-headphones" aria-hidden="true"></i> تمام آڈیو بیانات</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+              <h3>موضوعاتی زمرہ جات 2</h3>
+              <p>توحید و رسالت، ختمِ نبوت، فضائلِ صحابہؓ، تزکیۂ نفس اور اصلاحِ معاشرہ سمیت تمام موضوعات کی الگ الگ فہرست۔</p>
+            </div>
+            <a href="./armedia.html" class="btn-3d fh-hub-btn"><i class="fas fa-folder-tree" aria-hidden="true"></i> تمام زمرہ جات</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-book-open" aria-hidden="true"></i></div>
+              <h3>مکتبہ کتب و رسائل</h3>
+              <p>عقائد، فقہ، تاریخ، سیرت اور فکری موضوعات پر مستند تحقیقی کتب، رسائل اور منظوم کلام کا مطالعہ و ڈاؤن لوڈ۔</p>
+            </div>
+            <a href="./pdf/" class="btn-3d fh-hub-btn"><i class="fas fa-file-pdf" aria-hidden="true"></i> تمام کتب و رسائل</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-video" aria-hidden="true"></i></div>
+              <h3>ویڈیو حوالہ جات</h3>
+              <p>ذرائع ابلاغ، نظامِ تعلیم، جمہوریت اور اہم عصری و فکری مباحث پر منتخب ویڈیو کلپس اور حوالہ جات کا ذخیرہ۔</p>
+            </div>
+            <a href="./video/" class="btn-3d fh-hub-btn"><i class="fas fa-play-circle" aria-hidden="true"></i> ویڈیو حوالہ جات</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-section fh-about-pro">
+          <div class="section-title">
+            <h2 id="about-heading">فکرِ حق کے بارے میں</h2>
+            <p>ایک غیر تجارتی علمی، فکری و تحقیقی مرکز اور دینی امانت</p>
+          </div>
+
+          <p class="about-desc">
+            <strong>فکرِ حق</strong> (<a href="https://FikreHaq.github.io" style="color: var(--brown-2); text-decoration: underline;">FikreHaq.github.io</a>) ایک مکمل طور پر غیر تجارتی اور غیر منافع بخش علمی، فکری و تحقیقی مخزن ہے۔ اس کا بنیادی مقصد کسی مادی منفعت یا شہرت کے بجائے حق و صداقت کی نشر و اشاعت، فکری بیداری اور دینی شعور کا فروغ ہے، تاکہ فکری انتشار کے اس دور میں قارئین اور سامعین کو علمائے حق اہلسنت کے مستند بیانات، کتب، رسائل اور باطل فتنوں کے خلاف مدلل حوالہ جات یکجا اور منظم صورت میں میسر آ سکیں۔
+          </p>
+
+          <div class="fh-about-grid">
+            <div class="fh-about-card">
+              <h3><i class="fas fa-compass" aria-hidden="true"></i> اہم مقاصد اور فکری خطوط</h3>
+              <ul class="fh-about-list">
+                <li><strong>باطل فتنوں کا تعاقب اور رد:</strong> عصرِ حاضر کے فتنوں کے خلاف مستند دلائل و حوالہ جات پیش کرنا اور اہلِ علم کی تحقیقات کو عام فہم انداز میں قابلِ رسائی بنانا۔</li>
+                <li><strong>دشمنانِ اسلام کی حقیقت آشکاری:</strong> اسلام اور امتِ مسلمہ کے خلاف سرگرم سازشوں اور فکری حملوں کو علمی و تاریخی شواہد کے ساتھ بے نقاب کرنا۔</li>
+                <li><strong>فتنۂ فرنگ سے آگاہی:</strong> مغربی تہذیبی و فکری یلغار سے عوام الناس کو باخبر رکھنا اور انہیں اپنا دین، ایمان، ثقافت اور عزت محفوظ رکھنے کے لیے مؤثر رہنمائی فراہم کرنا۔</li>
+                <li><strong>غیرت، ادب اور کفر سے براءت:</strong> امت میں ایمانی غیرت، دینی حمیت اور باطل سے فکری و عملی مخالفت کا واضح اور مضبوط شعور اجاگر کرنا۔</li>
+              </ul>
+            </div>
+
+            <div class="fh-about-card">
+              <h3><i class="fas fa-shield-halved" aria-hidden="true"></i> تعلیمات کی بنیاد اور تقدس کا تحفظ</h3>
+              <p class="fh-about-card-intro">فکرِ حق پر پیش کیے جانے والے تمام بیانات، کتب اور حوالہ جات کی روح درج ذیل بنیادی اقدار اور مقدسات کے احترام پر استوار ہے:</p>
+              <ul class="fh-about-list">
+                <li>اللہ تعالیٰ جل جلالہ و عم نوالہ کے اسمائے گرامی اور صفاتِ عالیہ کا کامل ادب۔</li>
+                <li>تمام انبیاء کرام علیہم الصلوٰۃ والسلام کی تعظیم و توقیر۔</li>
+                <li>صحابہ کرام رضوان اللہ علیہم اجمعین کی ناموس، عظمت اور بلند مقام کا تحفظ۔</li>
+                <li>ائمہ کرام اور اولیاء کرام رحمہم اللہ تعالیٰ کا احترام اور ان کے علمی و روحانی ورثے کی پاسداری۔</li>
+                <li>حفاظتِ ایمان اور حفاظتِ غیرت کو ہر دنیاوی مصلحت پر مقدم رکھنا۔</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="fh-about-summary">
+            یہ مجموعہ کوئی تجارتی ادارہ نہیں بلکہ ایک <strong>فکری امانت</strong> ہے؛ جہاں علمی حوالہ جات، تحقیقی مواد اور ایمانی بصیرت کو ایک ہلکے، تیز رفتار اور ہر طبقے کے لیے قابلِ استعمال مرکز پر یکجا رکھا گیا ہے تاکہ طالبِ علم اور عام مسلمان دونوں اپنے عقیدے اور ایمان کا دفاع باخبر ہو کر کر سکیں۔
+          </p>
+
+          <div class="stats">
+            <div class="stat-box">
+              <div class="stat-num">5000+</div>
+              <div class="stat-label">بیانات</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">50+</div>
+              <div class="stat-label">علماءِ کرام</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">9</div>
+              <div class="stat-label">زمرہ جات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-label="رابطہ اور اپڈیٹ">
+      <div class="container">
+        <div class="section-title">
+          <h2>رابطہ اور اپڈیٹ</h2>
+          <p>پیغام رسانی، تجاویز اور ویب سائٹ و موبائل ایپ کے تازہ ترین نسخے تک رسائی</p>
+        </div>
+
+        <div class="categories-grid fh-hub-grid">
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+              <h3>رابطہ کیجیے</h3>
+              <p>علمی مواد، بیانات کی تصحیح، سوالات یا کسی بھی تجویز کے لیے براہِ راست رابطہ صفحے پر تشریف لائیں۔</p>
+            </div>
+            <a href="rabta/index.html" class="btn-3d fh-hub-btn"><i class="fas fa-envelope" aria-hidden="true"></i> رابطہ کیجیے</a>
+          </article>
+
+          <article class="cat-card fh-hub-card">
+            <div>
+              <div class="cat-icon"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></div>
+              <h3>ویب سائٹ اور ایپ اپڈیٹ</h3>
+              <p>تازہ ترین فیچرز، ایپ کی تنصیب اور ویب سائٹ کی نئی اپڈیٹس کی تفصیلات کے لیے متعلقہ صفحہ ملاحظہ کریں۔</p>
+            </div>
+            <a href="app/index.html" id="pwa-install" class="btn-3d fh-hub-btn"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> ویب سائٹ اور ایپ اپڈیٹ</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fh-social-section" id="channels" aria-label="سرکاری چینلز و اعلانات">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="announcements">سوشل میڈیا و اعلانات</h2>
+          <p>تازہ ترین اعلانات، اپڈیٹس اور اطلاعات ہمارے سرکاری سوشل میڈیا پلیٹ فارمز پر شائع کیے جاتے ہیں</p>
+        </div>
+
+        <div class="fh-social-wrapper">
+          <p class="fh-social-intro">
+            فکرِ حق کی نئی اپڈیٹس، اہم اعلانات، نئے بیانات اور انتظامی اطلاعات باقاعدگی سے ہمارے سرکاری سوشل میڈیا چینلز پر شائع کیے جاتے ہیں۔ براہِ کرم <strong>فکرِ حق</strong> فیس بک پیج کو فالو کیجیے اور <strong>اعلامیۂ فکرِ حق</strong> واٹس ایپ چینل کو ضرور جوائن کیجیے، ساتھ ہی نوٹیفیکیشن بیل آئیکن بھی فعال رکھیے تاکہ ہر اعلان بروقت آپ تک پہنچ سکے۔
+          </p>
+
+          <a href="https://www.facebook.com/FikreHaq?mibextid=ZbWKwL" id="facebook-page" target="_blank" rel="noopener noreferrer" class="fh-dumbbell-btn fh-fb-theme" aria-label="فکرِ حق فیس بک پیج">
+            <div class="fh-orb fh-orb-right"><img src="./icon-512.png" alt="فکرِ حق لوگو"></div>
+            <div class="fh-text-area"><span class="fh-title">فکرِ حق</span></div>
+            <div class="fh-orb fh-orb-left">
+              <svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+              </svg>
+            </div>
           </a>
-          <a href="#about" class="btn-3d outline">
-            <i class="fas fa-info-circle" aria-hidden="true"></i> مزید جانیں
+
+          <a href="https://whatsapp.com/channel/0029VbEmbcJFi8xae3c33W1A" id="whatsapp-channel" target="_blank" rel="noopener noreferrer" class="fh-dumbbell-btn fh-wa-theme" aria-label="اعلامیۂ فکرِ حق واٹس ایپ چینل">
+            <div class="fh-orb fh-orb-right"><img src="./icon-512.png" alt="فکرِ حق لوگو"></div>
+            <div class="fh-text-area"><span class="fh-title">اعلامیۂ فکرِ حق</span></div>
+            <div class="fh-orb fh-orb-left">
+              <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.553 4.19 1.605 6.017L.064 24l6.113-1.603a11.98 11.98 0 0 0 5.854 1.52h.005c6.645 0 12.03-5.386 12.03-12.031A11.954 11.954 0 0 0 20.542 3.52 11.953 11.953 0 0 0 12.031 0zm6.992 17.213c-.296.835-1.72 1.596-2.385 1.696-.614.092-1.391.131-2.244-.14-.517-.164-1.181-.383-2.032-.75-3.575-1.543-5.91-5.143-6.088-5.381-.179-.238-1.454-1.934-1.454-3.69 0-1.756.92-2.619 1.247-2.976.327-.357.713-.446.95-.446.238 0 .475.002.683.012.219.011.513-.083.802.613.297.714 1.01 2.469 1.099 2.648.089.178.148.386.03.624-.119.238-.178.386-.357.595-.178.208-.375.465-.535.624-.178.178-.364.371-.156.728.208.357.924 1.524 1.984 2.469 1.363 1.215 2.512 1.592 2.869 1.77.356.179.564.149.772-.089.208-.238.891-1.04 1.129-1.397.238-.357.475-.297.802-.178.327.119 2.079.981 2.435 1.159.357.179.594.268.683.417.089.148.089.862-.207 1.697z"/>
+              </svg>
+            </div>
           </a>
         </div>
       </div>
     </section>
-  
+
   </main>
 
-<section class="fh-social-section" aria-label="سوشل میڈیا لنکس">
-  <div class="fh-social-wrapper">
-    <p class="fh-social-intro">
-      سوشل میڈیا پر فکرِ حق کی بروقت اپڈیٹس کے لیے <strong>فکرِ حق</strong> فیس بک پیج کو فالو کیجیے اور <strong>اعلامیۂ فکرِ حق</strong> واٹس ایپ چینل کو ضرور جوائن کیجیے تاکہ اطلاعات بروقت پہنچیں؛ ساتھ ہی نوٹیفیکیشن بیل آئیکن بھی ضرور چالو کیجیے۔
-    </p>
+<!-- Unified Legal Consent & PWA Install Popup -->
+<div class="fh-unified-backdrop" id="fhUnifiedBackdrop" role="dialog" aria-modal="true" aria-labelledby="fhConsentTitle" hidden>
+  <div class="fh-unified-modal-shell" dir="rtl" lang="ur">
+    <div class="fh-unified-modal" id="fhUnifiedModalScroll">
+      <div class="fh-unified-header">
+        <div class="fh-unified-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+        <div>
+          <h2 class="fh-unified-title" id="fhConsentTitle">شرائط و ضوابط اور پرائیویسی پالیسی</h2>
+          <p class="fh-unified-subtitle">فکرِ حق ویب گاہ اور ایپ — لازمی منظوری</p>
+        </div>
+      </div>
 
-    <a href="https://www.facebook.com/FikreHaq?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="fh-dumbbell-btn fh-fb-theme" aria-label="فکرِ حق فیس بک پیج">
-      <div class="fh-orb fh-orb-right">
-        <img src="https://fikrehaq.github.io/icon-512.png" alt="فکرِ حق لوگو">
-      </div>
-      <div class="fh-text-area">
-        <span class="fh-title">فکرِ حق</span>
-      </div>
-      <div class="fh-orb fh-orb-left">
-        <svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
-        </svg>
-      </div>
-    </a>
+      <p class="fh-unified-text">
+        معزز قارئین و صارفین! فکرِ حق کے شرائط و ضوابط اور پرائیویسی پالیسی کو نئے تقاضوں اور مزید وضاحت کے ساتھ تازہ کر دیا گیا ہے۔ ویب گاہ اور ایپ کے محفوظ و باقاعدہ استعمال کے لیے دونوں دستاویزات کا مطالعہ، لنکس کی جانچ اور دونوں چیک باکسز کے ذریعے باضابطہ منظوری ضروری ہے۔
+      </p>
 
-    <a href="https://whatsapp.com/channel/0029VaCjK2OA89MeHf8w2N1b" target="_blank" rel="noopener noreferrer" class="fh-dumbbell-btn fh-wa-theme" aria-label="اعلامیۂ فکرِ حق واٹس ایپ چینل">
-      <div class="fh-orb fh-orb-right">
-        <img src="https://fikrehaq.github.io/icon-512.png" alt="فکرِ حق لوگو">
+      <div class="fh-unified-links">
+        <!-- شرائط و ضوابط کا بٹن (Primary) -->
+        <a href="https://FikreHaq.github.io/terms.html" target="_blank" rel="noopener noreferrer" class="btn-3d fh-unified-link-btn">
+          <i class="fas fa-file-contract" aria-hidden="true"></i>
+          <span>شرائط و ضوابط کا مطالعہ کریں</span>
+          <i class="fas fa-arrow-left fh-rtl-arrow" aria-hidden="true"></i>
+        </a>
+
+        <!-- پرائیویسی پالیسی کا بٹن (Outline / Secondary) -->
+        <a href="https://FikreHaq.github.io/privacy.html" target="_blank" rel="noopener noreferrer" class="btn-3d outline fh-unified-link-btn">
+          <i class="fas fa-user-shield" aria-hidden="true"></i>
+          <span>پرائیویسی پالیسی کا جائزہ لیں</span>
+          <i class="fas fa-arrow-left fh-rtl-arrow" aria-hidden="true"></i>
+        </a>
       </div>
-      <div class="fh-text-area">
-        <span class="fh-title">اعلامیۂ فکرِ حق</span>
+
+      <div class="fh-unified-checks">
+        <label class="fh-unified-check" for="fhTermsCheckbox">
+          <input type="checkbox" id="fhTermsCheckbox">
+          <span>میں نے <strong>شرائط و ضوابط</strong> بغور پڑھ اور سمجھ لیے ہیں، اور میں ان کی تمام شقوں سے مکمل و غیر مشروط اتفاق کا عہد کرتا ہوں۔</span>
+        </label>
+
+        <label class="fh-unified-check" for="fhPrivacyCheckbox">
+          <input type="checkbox" id="fhPrivacyCheckbox">
+          <span>میں نے <strong>پرائیویسی پالیسی</strong> بغور پڑھ اور سمجھ لی ہے، اور میں ڈیٹا و رازداری کے اصولوں سے مکمل اتفاق کا عہد کرتا ہوں۔</span>
+        </label>
       </div>
-      <div class="fh-orb fh-orb-left">
-        <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.553 4.19 1.605 6.017L.064 24l6.113-1.603a11.98 11.98 0 0 0 5.854 1.52h.005c6.645 0 12.03-5.386 12.03-12.031A11.954 11.954 0 0 0 20.542 3.52 11.953 11.953 0 0 0 12.031 0zm6.992 17.213c-.296.835-1.72 1.596-2.385 1.696-.614.092-1.391.131-2.244-.14-.517-.164-1.181-.383-2.032-.75-3.575-1.543-5.91-5.143-6.088-5.381-.179-.238-1.454-1.934-1.454-3.69 0-1.756.92-2.619 1.247-2.976.327-.357.713-.446.95-.446.238 0 .475.002.683.012.219.011.513-.083.802.613.297.714 1.01 2.469 1.099 2.648.089.178.148.386.03.624-.119.238-.178.386-.357.595-.178.208-.375.465-.535.624-.178.178-.364.371-.156.728.208.357.924 1.524 1.984 2.469 1.363 1.215 2.512 1.592 2.869 1.77.356.179.564.149.772-.089.208-.238.891-1.04 1.129-1.397.238-.357.475-.297.802-.178.327.119 2.079.981 2.435 1.159.357.179.594.268.683.417.089.148.089.862-.207 1.697z"/>
-        </svg>
+
+      <div class="fh-unified-actions">
+        <button type="button" class="btn-3d fh-unified-accept" id="fhConsentAcceptBtn" disabled>
+          <i class="fas fa-check-circle" aria-hidden="true"></i> دونوں قبول کریں اور آگے بڑھیں
+        </button>
+        <button type="button" class="fh-unified-decline" id="fhConsentDeclineBtn">
+          اتفاق نہیں
+        </button>
       </div>
-    </a>
+
+      <p class="fh-unified-note" id="fhConsentNote" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- پروفیشنل اسکرول اشارہ (جب نیچے مزید مواد موجود ہو) -->
+    <button type="button" class="fh-scroll-hint" id="fhModalScrollHint" aria-label="مزید پڑھنے کے لیے نیچے سکرول کریں">
+      <span class="fh-scroll-hint-dot" aria-hidden="true"></span>
+      <span>مزید پڑھنے، چیک کرنے اور لنکس کھولنے کے لیے نیچے سکرول کریں</span>
+      <i class="fas fa-angles-down" aria-hidden="true"></i>
+    </button>
   </div>
-</section>
+</div>
 
-<script>
-  document.querySelectorAll('.fh-dumbbell-btn').forEach(function (btn) {
-    btn.addEventListener('pointerdown', function () {
-      this.classList.add('is-pressed');
-    });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (evt) {
-      btn.addEventListener(evt, function () {
-        btn.classList.remove('is-pressed');
-      });
-    });
-  });
-</script>
-
-<!-- 1. 5 سیکنڈ کا خودکار انسٹال پاپ اپ (صرف غیر انسٹال صارفین کے لیے) -->
+<!-- PWA Install Popup (منظوری کے بعد ظاہر ہونے والا) -->
 <div id="fh-pwa-popup" class="fh-pwa-popup" style="display: none;" dir="rtl" lang="ur">
   <button type="button" id="fh-pwa-popup-close" class="fh-pwa-popup-close" aria-label="بند کریں">&times;</button>
   <div class="fh-pwa-popup-body">
-    <div class="fh-pwa-popup-icon">
-      <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
-    </div>
+    <div class="fh-pwa-popup-icon"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></div>
     <div class="fh-pwa-popup-text">
       <strong>فکرِ حق موبائل ایپ انسٹال کریں</strong>
       <span>تیز رفتار مطالعے اور فوری رسائی کے لیے ایپ اپنے فون میں محفوظ کریں۔</span>
     </div>
   </div>
   <button type="button" id="fh-pwa-popup-install-btn" class="btn-3d fh-pwa-popup-btn">
-    ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
+    فکرِ حق ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
   </button>
   <div class="fh-pwa-popup-progress"></div>
 </div>
 
-<!-- 2. صفحے کے آخر میں مستقل انسٹال بٹن اور ایپ کے اعداد و شمار -->
-<section class="fh-pwa-section" dir="rtl" lang="ur">
-  <!-- یہ بٹن صرف انہیں نظر آئے گا جنہوں نے ایپ انسٹال نہیں کی -->
-  <div id="fh-pwa-install-wrap" class="fh-pwa-install-wrap" style="display: none;">
-    <button type="button" id="installAppBtn" class="btn-3d" style="display: none;">
-      ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
-    </button>
-  </div>
-
-  <!-- ایپ انسٹال اور ایکٹو یوزرز کے پروفیشنل کاؤنٹر خانے -->
-  <div class="fh-pwa-stats-grid">
-    <div class="fh-stat-pill fh-pwa-stat-card">
-      <span class="fh-stat-label">
-        <i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> ایپ کی مجموعی تنصیبات
-      </span>
-      <span id="fhpage-app-total-installs-count" class="fh-stat-value">0</span>
-    </div>
-
-    <div class="fh-stat-pill fh-pwa-stat-card">
-      <span class="fh-stat-label">
-        <i class="fas fa-user-check" aria-hidden="true"></i> ایپ کے فعال صارفین
-      </span>
-      <span id="fhpage-app-active-users-count" class="fh-stat-value">0</span>
-    </div>
-  </div>
-</section>
-
-  <!-- FOOTER -->
+<!-- FOOTER (محفوظ شدہ) -->
   <footer class="fh-footer" id="fhpage-custom-footer" dir="rtl" lang="ur">
     <div class="fh-footer-inner" id="fhpage-footer-inner-box">
       <div class="fh-footer-brand" id="fhpage-footer-brand-box">
@@ -254,38 +435,51 @@ html:not(.fa-loaded) .fa-brands {
         <p class="fh-footer-desc" id="fhpage-footer-brand-desc">علمی، تحقیقی اور اصلاحی مواد کا منظم مخزن</p>
       </div>
 
+      <section class="fh-pwa-section" id="fhpage-footer-pwa-box" aria-label="ایپ شماریات اور تنصیب">
+        <div id="fh-pwa-install-wrap" class="fh-pwa-install-wrap" style="display: none;">
+          <button type="button" id="installAppBtn" class="btn-3d" style="display: none;">
+            فکرِ حق ایپ انسٹال کریں <i class="fas fa-download" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="fh-pwa-stats-grid" id="fhpage-pwa-stats-grid">
+          <div class="fh-stat-pill fh-pwa-stat-card" id="fhpage-app-total-installs-pill">
+            <span class="fh-stat-label" id="fhpage-app-total-installs-label">
+              <i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> ایپ کی مجموعی تنصیبات
+            </span>
+            <strong id="fhpage-app-total-installs-count" class="fh-stat-value">0</strong>
+          </div>
+
+          <div class="fh-stat-pill fh-pwa-stat-card" id="fhpage-app-active-users-pill">
+            <span class="fh-stat-label" id="fhpage-app-active-users-label">
+              <i class="fas fa-user-check" aria-hidden="true"></i> ایپ کے فعال صارفین
+            </span>
+            <strong id="fhpage-app-active-users-count" class="fh-stat-value">0</strong>
+          </div>
+        </div>
+      </section>
+
       <div class="fh-footer-stats" id="fhpage-footer-stats-box" aria-label="وزٹ شماریات">
-        <!-- 1. سیشن کے مطابق کُل زائرین -->
         <div class="fh-stat-pill" id="fhpage-total-visits-pill">
           <span class="fh-stat-label" id="fhpage-total-visits-label">کُل زائرین</span>
           <strong class="fh-stat-value" id="fhpage-total-visits-count">0</strong>
         </div>
-
-        <!-- 2. سیشن کے مطابق اس صفحے کے زائرین -->
         <div class="fh-stat-pill" id="fhpage-page-visits-pill">
           <span class="fh-stat-label" id="fhpage-page-visits-label">اس صفحے کے زائرین</span>
           <strong class="fh-stat-value" id="fhpage-page-visits-count">0</strong>
         </div>
-
-        <!-- 3. ہر اوپن/ریفریش پر بڑھنے والے کُل ملاحظات -->
         <div class="fh-stat-pill" id="fhpage-total-views-pill">
           <span class="fh-stat-label" id="fhpage-total-views-label">کُل ملاحظات</span>
           <strong class="fh-stat-value" id="fhpage-total-views-count">0</strong>
         </div>
-
-        <!-- 4. ہر اوپن/ریفریش پر بڑھنے والے اس صفحے کے ملاحظات -->
         <div class="fh-stat-pill" id="fhpage-page-views-pill">
           <span class="fh-stat-label" id="fhpage-page-views-label">اس صفحے کے ملاحظات</span>
           <strong class="fh-stat-value" id="fhpage-page-views-count">0</strong>
         </div>
-
-        <!-- 5. پوری ویب سائٹ پر براہِ راست موجود افراد -->
         <div class="fh-stat-pill fh-stat-live" id="fhpage-live-total-pill">
           <span class="fh-stat-label" id="fhpage-live-total-label">ویب سائٹ پر آن لائن</span>
           <strong class="fh-stat-value" id="fhpage-live-total-count">...</strong>
         </div>
-
-        <!-- 6. اس صفحے پر براہِ راست موجود افراد -->
         <div class="fh-stat-pill fh-stat-live" id="fhpage-live-page-pill">
           <span class="fh-stat-label" id="fhpage-live-page-label">اس صفحے پر آن لائن زائرین</span>
           <strong class="fh-stat-value" id="fhpage-live-page-count">...</strong>
@@ -293,6 +487,12 @@ html:not(.fa-loaded) .fa-brands {
       </div>
 
       <div class="fh-footer-bottom" id="fhpage-footer-bottom-bar">
+        <p class="fh-footer-legal-row">
+          <a href="https://FikreHaq.github.io/terms.html" class="fh-legal-link">شرائط و ضوابط</a>
+          <span class="fh-legal-sep" aria-hidden="true">·</span>
+          <a href="https://FikreHaq.github.io/privacy.html" class="fh-legal-link">پرائیویسی پالیسی</a>
+        </p>
+
         <p class="fh-copyright" id="fhpage-copyright-text">
           &copy; <span id="fhpage-copyright-year-val">2026</span> <strong>فکرِ حق</strong> — جملہ حقوق محفوظ ہیں۔
         </p>
@@ -300,10 +500,21 @@ html:not(.fa-loaded) .fa-brands {
     </div>
   </footer>
 
-  <!-- اسکرپٹس -->
+  <script src="../header-nav.js"></script>
   <script type="module" src="../counter.js"></script>
+  <script src="../pop.js"></script>
   <script src="../custom.js"></script>
-  <script src="../app.js" defer></script>
-  
+  <script>
+    document.querySelectorAll('.fh-dumbbell-btn').forEach(function (btn) {
+      btn.addEventListener('pointerdown', function () {
+        this.classList.add('is-pressed');
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (evt) {
+        btn.addEventListener(evt, function () {
+          btn.classList.remove('is-pressed');
+        });
+      });
+    });
+  </script>
 </body>
 </html>
