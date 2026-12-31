@@ -42,6 +42,8 @@ const FH_IDS = Object.freeze({
 });
 
 const ACTIVE_USER_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; // 30 دن تک ایپ استعمال کرنے والے صارفین
+const PRESENCE_TTL_MS = 2 * 60 * 1000; // 2 منٹ سے پرانا ڈیڈ/اسٹیل آن لائن ریکارڈ شمار نہ ہو
+const PRESENCE_HEARTBEAT_MS = 45 * 1000; // ہر 45 سیکنڈ بعد حاضری تازہ ہو
 const DEVICE_ID_KEY = "fh_pwa_device_uuid_v1";
 const INSTALLED_FLAG_KEY = "fh_pwa_installed_v1";
 
@@ -61,6 +63,9 @@ const db = getDatabase(app);
 
 let latestTotalInstalls = 0;
 let latestActiveUsers = 0;
+let latestSitePresenceRaw = 0;
+let latestPagesPresenceSum = 0;
+let liveTotalElRef = null;
 const syncInFlightByDevice = new Map();
 
 function sanitizeKey(str) {
@@ -139,6 +144,18 @@ function renderAppMetricsUI() {
 
     updateUI(installsEl, FH_IDS.cacheAppInstalls, normalizedInstalls);
     updateUI(activeEl, FH_IDS.cacheAppActive, latestActiveUsers);
+}
+
+function renderLiveTotalUI() {
+    if (!liveTotalElRef) return;
+    const combinedTotal = Math.max(latestPagesPresenceSum, latestSitePresenceRaw);
+    updateUI(liveTotalElRef, null, combinedTotal);
+}
+
+function isFreshPresenceItem(item, now = Date.now()) {
+    if (!item || item.online !== true) return false;
+    if (typeof item.updatedAt !== "number") return true;
+    return (now - item.updatedAt) <= PRESENCE_TTL_MS;
 }
 
 async function recordAppInstallAndHeartbeat(deviceId) {
@@ -275,9 +292,10 @@ function subscribeLivePresenceCount(presencePath, uiEl) {
         ref(db, presencePath),
         (snapshot) => {
             const data = snapshot.val();
+            const now = Date.now();
             let count = 0;
             if (data && typeof data === "object") {
-                count = Object.values(data).filter((item) => item && item.online === true).length;
+                count = Object.values(data).filter((item) => isFreshPresenceItem(item, now)).length;
             }
             updateUI(uiEl, null, count);
         },
@@ -287,12 +305,64 @@ function subscribeLivePresenceCount(presencePath, uiEl) {
     );
 }
 
+function subscribeSiteTotalPresence(uiEl) {
+    if (!uiEl) return;
+    liveTotalElRef = uiEl;
+
+    onValue(
+        ref(db, "presence/pages"),
+        (snapshot) => {
+            const pagesData = snapshot.val();
+            const now = Date.now();
+            let sum = 0;
+
+            if (pagesData && typeof pagesData === "object") {
+                for (const pageEntries of Object.values(pagesData)) {
+                    if (pageEntries && typeof pageEntries === "object") {
+                        sum += Object.values(pageEntries).filter((item) =>
+                            isFreshPresenceItem(item, now)
+                        ).length;
+                    }
+                }
+            }
+
+            latestPagesPresenceSum = sum;
+            renderLiveTotalUI();
+        },
+        (err) => {
+            console.error("[FH Counter] Pages total presence read failed:", err);
+        }
+    );
+
+    onValue(
+        ref(db, "presence/site"),
+        (snapshot) => {
+            const siteData = snapshot.val();
+            const now = Date.now();
+            let count = 0;
+
+            if (siteData && typeof siteData === "object") {
+                count = Object.values(siteData).filter((item) =>
+                    isFreshPresenceItem(item, now)
+                ).length;
+            }
+
+            latestSitePresenceRaw = count;
+            renderLiveTotalUI();
+        },
+        (err) => {
+            console.error("[FH Counter] Site presence read failed:", err);
+        }
+    );
+}
+
 function setupPresence(pageKey) {
     const connectedRef = ref(db, ".info/connected");
     const siteEntryRef = push(ref(db, "presence/site"));
     const pageEntryRef = push(ref(db, `presence/pages/${pageKey}`));
+    let heartbeatTimer = null;
 
-    const markOnline = () => {
+    const writePresence = () => {
         const data = { online: true, page: pageKey, updatedAt: Date.now() };
         onDisconnect(siteEntryRef).remove().catch(() => {});
         onDisconnect(pageEntryRef).remove().catch(() => {});
@@ -300,13 +370,35 @@ function setupPresence(pageKey) {
         set(pageEntryRef, data).catch((err) => console.error("[FH Counter] Page presence error:", err));
     };
 
+    const startHeartbeat = () => {
+        if (heartbeatTimer) return;
+        heartbeatTimer = setInterval(() => {
+            if (document.visibilityState === "visible") {
+                writePresence();
+            }
+        }, PRESENCE_HEARTBEAT_MS);
+    };
+
+    const stopHeartbeat = () => {
+        if (!heartbeatTimer) return;
+        clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+    };
+
+    const markOnline = () => {
+        writePresence();
+        startHeartbeat();
+    };
+
     const markOffline = () => {
+        stopHeartbeat();
         remove(siteEntryRef).catch(() => {});
         remove(pageEntryRef).catch(() => {});
     };
 
     onValue(connectedRef, (snap) => {
         if (snap.val() === true) markOnline();
+        else stopHeartbeat();
     });
 
     window.addEventListener("pagehide", markOffline);
@@ -396,7 +488,7 @@ async function runCounters() {
     subscribeLiveCount("views_total", totalViewsEl, totalViewsCacheKey);
     subscribeLiveCount(`views_${pageKey}`, pageViewsEl, pageViewsCacheKey);
 
-    subscribeLivePresenceCount("presence/site", liveTotalEl);
+    subscribeSiteTotalPresence(liveTotalEl);
     subscribeLivePresenceCount(`presence/pages/${pageKey}`, livePageEl);
     setupPresence(pageKey);
 
